@@ -26,6 +26,14 @@ export interface ResourceItem {
   source: string
   /** 验证日期 */
   verified: string
+  /** 上线日期，用于「最新」排序；新增资源时写成当天日期（首次上线那天） */
+  added: string
+  /**
+   * 热度权重 0-100，用于「最热」排序。
+   * 站内暂时没有访问统计，这里是编辑按「额度力度 × 适用面」给的人工初值；
+   * 接入点击统计后应换成真实数据。
+   */
+  heat: number
 }
 
 /**
@@ -47,6 +55,8 @@ export const resources: ResourceItem[] = [
     source: '上海 AI 实验室',
     verified: '2026-11-23',
     topics: ['找工具'],
+    added: '2026-11-23',
+    heat: 92,
   },
   {
     slug: 'modelscope-free-compute',
@@ -60,6 +70,8 @@ export const resources: ResourceItem[] = [
     source: '阿里巴巴',
     verified: '2026-11-23',
     topics: ['找算力'],
+    added: '2026-11-23',
+    heat: 88,
   },
   {
     slug: 'carsi-portal',
@@ -73,6 +85,8 @@ export const resources: ResourceItem[] = [
     source: 'CARSI',
     verified: '2026-11-23',
     topics: ['找文献'],
+    added: '2026-11-23',
+    heat: 74,
   },
   {
     slug: 'openalex-api',
@@ -86,6 +100,8 @@ export const resources: ResourceItem[] = [
     source: 'OurResearch',
     verified: '2026-11-23',
     topics: ['找数据'],
+    added: '2026-11-23',
+    heat: 64,
   },
   {
     slug: 'arxiv-api',
@@ -99,6 +115,8 @@ export const resources: ResourceItem[] = [
     source: 'arXiv',
     verified: '2026-11-23',
     topics: ['找数据'],
+    added: '2026-11-23',
+    heat: 68,
   },
   {
     slug: 'zhipu-free-models',
@@ -112,5 +130,7 @@ export const resources: ResourceItem[] = [
     source: '智谱 AI',
     verified: '2026-11-23',
     topics: ['找模型', '找 token'],
+    added: '2026-11-23',
+    heat: 85,
   }
 ]

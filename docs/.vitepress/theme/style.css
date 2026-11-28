@@ -1103,6 +1103,35 @@
   border-radius: 1px;
   background: var(--vp-c-brand-1);
 }
+/* 标签行右侧的排序档（最新 / 最热） */
+.res-sort {
+  display: flex;
+  gap: 0.35rem;
+  margin-left: auto;
+  padding-left: 1rem;
+}
+.res-sort-btn {
+  padding: 0.22rem 0.7rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.res-sort-btn:hover {
+  color: var(--vp-c-text-1);
+  border-color: var(--vp-c-text-3);
+}
+.res-sort-btn.is-active {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
 .res-tab-count {
   font-size: 0.68rem;
   font-weight: 400;

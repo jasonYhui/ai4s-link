@@ -8,6 +8,20 @@ const active = ref<string | null>(null)
 /** 搜索关键词；空串表示不筛选 */
 const keyword = ref('')
 
+/** 排序档：default 为数据原顺序，new 按上线日期，hot 按热度权重 */
+type SortKey = 'default' | 'new' | 'hot'
+const sort = ref<SortKey>('default')
+
+const sorts = [
+  { key: 'new' as const, label: '最新' },
+  { key: 'hot' as const, label: '最热' }
+]
+
+/** 再点一次已选中的档，回到默认顺序 */
+function toggleSort(key: SortKey) {
+  sort.value = sort.value === key ? 'default' : key
+}
+
 const tabs = computed(() => [
   { key: null as string | null, label: '全部', count: resources.length },
   ...topics.map((t) => ({
@@ -21,7 +35,7 @@ const tabs = computed(() => [
 /** 关键词在标题、定位、额度、提供方、分类、标签里匹配，忽略大小写与首尾空格 */
 const visible = computed(() => {
   const kw = keyword.value.trim().toLowerCase()
-  return resources.filter((r) => {
+  const list = resources.filter((r) => {
     if (active.value !== null && !r.topics.includes(active.value)) return false
     if (!kw) return true
     return [r.title, r.desc, r.quota, r.source, r.category, r.topics.join(' '), r.char]
@@ -29,6 +43,15 @@ const visible = computed(() => {
       .toLowerCase()
       .includes(kw)
   })
+
+  if (sort.value === 'new') {
+    // 同一天上线的按热度兜底，避免顺序随机
+    return [...list].sort((a, b) => b.added.localeCompare(a.added) || b.heat - a.heat)
+  }
+  if (sort.value === 'hot') {
+    return [...list].sort((a, b) => b.heat - a.heat)
+  }
+  return list
 })
 </script>
 
@@ -68,6 +91,20 @@ const visible = computed(() => {
       {{ t.label }}
       <span class="res-tab-count">{{ t.count }}</span>
     </button>
+
+    <span class="res-sort" role="group" aria-label="排序">
+      <button
+        v-for="s in sorts"
+        :key="s.key"
+        type="button"
+        class="res-sort-btn"
+        :class="{ 'is-active': sort === s.key }"
+        :aria-pressed="sort === s.key"
+        @click="toggleSort(s.key)"
+      >
+        {{ s.label }}
+      </button>
+    </span>
   </nav>
 
   <div v-if="visible.length" class="rlist">
