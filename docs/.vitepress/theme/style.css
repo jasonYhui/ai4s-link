@@ -631,6 +631,45 @@
 .ad-slide--community {
   background: linear-gradient(120deg, #f4f7ff 0%, #f6f4ff 50%, #fbfdff 100%);
 }
+/* 合作推广（Movan 哥德巴赫研究台）：沿用对方「纸张 + 墨绿 + 金」的配色 */
+.ad-slide--partner {
+  background: linear-gradient(120deg, #fffdf8 0%, #f8f5ec 55%, #f6f3ea 100%);
+}
+.ad-slide--partner .ad-headline {
+  color: #17231e;
+}
+.ad-slide--partner .ad-sub {
+  color: #424943;
+}
+.ad-slide--partner .ad-kicker {
+  color: #68736a;
+}
+.ad-slide--partner .ad-tag {
+  border-color: #cfc9b6;
+  color: #6b6455;
+}
+.ad-slide--partner .ad-chips span {
+  background: #f1ede0;
+  color: #4a5245;
+}
+.ad-slide--partner .ad-cta {
+  background: #1b3a2c;
+}
+.ad-slide--partner .ad-cta:hover {
+  background: #14241e;
+}
+/* 文字标记块（如 p+q）：替代 logo 的视觉锚点 */
+.ad-logo--mark {
+  display: grid;
+  place-items: center;
+  background: #e3c580;
+  color: #17231e;
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.02em;
+}
+
 .ad-slide:hover .ad-cta {
   filter: brightness(1.08);
 }

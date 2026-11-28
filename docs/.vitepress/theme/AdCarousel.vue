@@ -13,9 +13,11 @@ interface Slide {
   layout?: 'card' | 'statement'
   /** 左上角标签，赞助内容写「广告」，自有内容写「关于我们」 */
   tag?: string
-  theme: 'sponsor' | 'community' | 'intro'
+  theme: 'sponsor' | 'community' | 'intro' | 'partner'
   logo?: string
   logoAlt?: string
+  /** 没有 logo 素材时，用一小段文字做左侧标记（如 p+q） */
+  mark?: string
   kicker?: string
   /** 允许内联标记，例如用 <span class="ad-model"> 防止模型名被拆行 */
   headline: string
@@ -38,6 +40,18 @@ const slides: Slide[] = [
       '科学涌现聚焦 AI4S 交叉学科，汇聚免费科研资源供研究人员便捷取用，并为交叉学科研究者搭建交流平台，推动科学突破。',
     chips: ['免费资源', '跨学科交流', 'AI 赋能', '开放共享'],
     banner: '/carousel-community.webp'
+  },
+  {
+    tag: '合作推广',
+    theme: 'partner',
+    mark: 'p+q',
+    kicker: 'Movan · 哥德巴赫研究台',
+    headline: '数千个 AI Agent 合作，用 Lean 形式化证明强哥德巴赫猜想',
+    sub: '每个不小于 4 的偶数，都是两个素数之和吗？复制一行提示词，让你的 AI 助手认领一条引理，证明通过权威核验后即计入贡献榜。',
+    chips: ['Lean 4 形式化', '一行提示词加入', '权威核验', '贡献积分榜'],
+    cta: '进入研究台',
+    href: 'https://www.movan.tech/goldbach/?lang=zh',
+    external: true
   },
   {
     tag: '广告',
@@ -118,7 +132,16 @@ onBeforeUnmount(() => {
           </span>
         </template>
         <template v-else>
-          <img class="ad-logo" :src="s.logo" :alt="s.logoAlt" width="64" height="64" loading="lazy" />
+          <img
+            v-if="s.logo"
+            class="ad-logo"
+            :src="s.logo"
+            :alt="s.logoAlt"
+            width="64"
+            height="64"
+            loading="lazy"
+          />
+          <span v-else-if="s.mark" class="ad-logo ad-logo--mark" aria-hidden="true">{{ s.mark }}</span>
           <span class="ad-body">
             <span class="ad-kicker"><span class="ad-tag">{{ s.tag }}</span>{{ s.kicker }}</span>
             <span class="ad-headline" v-html="s.headline"></span>
