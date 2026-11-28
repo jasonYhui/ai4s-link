@@ -13,6 +13,12 @@ const steps = computed(() => {
 })
 
 const tone = computed(() => f.value.thumbTone || 'work')
+
+/** 获取方式：免费 / 部分免费 / 需订阅，标签文案与配色都跟着变 */
+const access = computed(() => (f.value.access as string) || 'free')
+const accessLabel = computed(
+  () => ({ free: '完全免费', mixed: '部分免费', paid: '需机构订阅' } as Record<string, string>)[access.value] || '完全免费'
+)
 </script>
 
 <template>
@@ -33,7 +39,7 @@ const tone = computed(() => f.value.thumbTone || 'work')
       <div class="rd-info">
         <h1 class="rd-title">{{ f.title }}</h1>
         <div class="rd-tags">
-          <span class="rd-tag rd-tag--free">完全免费</span>
+          <span class="rd-tag" :class="`rd-tag--${access}`">{{ accessLabel }}</span>
           <span class="rd-tag">{{ f.category }}</span>
         </div>
         <div class="rd-quota">

@@ -114,12 +114,19 @@ const visible = computed(() => {
         <template v-else>{{ r.char }}</template>
       </div>
       <div class="rmain">
-        <div class="rtitle"><span class="rtag">{{ r.category }}</span>{{ r.title }}</div>
+        <div class="rtitle">
+          <span class="rtag">{{ r.category }}</span>
+          <span v-if="r.access === 'paid'" class="rtag rtag--paid">需订阅</span>
+          <span v-else-if="r.access === 'mixed'" class="rtag rtag--mixed">部分免费</span>
+          {{ r.title }}
+        </div>
         <div class="rquota">{{ r.quota }}</div>
         <p class="rdesc">{{ r.desc }}</p>
         <div class="rfoot">
           <span>{{ r.source }}</span><i>·</i><span>验证 {{ r.verified }}</span>
-          <span class="rbtn">免费领取 ›</span>
+          <span class="rbtn" :class="{ 'rbtn--plain': r.access === 'paid' }">
+            {{ r.access === 'free' ? '免费领取 ›' : r.access === 'mixed' ? '查看入口 ›' : '查看官网 ›' }}
+          </span>
         </div>
       </div>
     </a>
