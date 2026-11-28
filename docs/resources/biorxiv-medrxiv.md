@@ -3,7 +3,7 @@ title: bioRxiv / medRxiv
 description: 生命科学与临床医学的预印本平台，新成果往往比期刊早半年。
 category: 预印本
 thumbChar: b
-logo: ''
+logo: '/logos/biorxiv-medrxiv.png'
 thumbTone: data
 access: free
 quota: 完全免费

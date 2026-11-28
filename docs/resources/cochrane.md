@@ -3,7 +3,7 @@ title: Cochrane Library
 description: 系统综述与临床证据的基准来源，判断「这个疗法到底有没有用」看这里。
 category: 学科库
 thumbChar: C
-logo: ''
+logo: '/logos/cochrane.png'
 thumbTone: work
 access: mixed
 quota: 摘要免费

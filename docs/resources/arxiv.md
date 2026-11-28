@@ -3,7 +3,7 @@ title: arXiv
 description: 物理、数学、CS 与量化生物的主库，AI4S 方向更新最快的地方。
 category: 预印本
 thumbChar: a
-logo: ''
+logo: '/logos/arxiv.png'
 thumbTone: data
 access: free
 quota: 完全免费

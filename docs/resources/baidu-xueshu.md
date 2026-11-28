@@ -3,7 +3,7 @@ title: 百度学术
 description: 中文文献的免费入口，能看引用关系与部分全文链接。
 category: 检索入口
 thumbChar: 百
-logo: ''
+logo: '/logos/baidu-xueshu.png'
 thumbTone: doc
 access: free
 quota: 免费使用

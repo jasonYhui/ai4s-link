@@ -3,7 +3,7 @@ title: 万方数据
 description: 中文期刊与学位论文库，标准文献与科技报告是它的特色。
 category: 中文库
 thumbChar: 万
-logo: ''
+logo: '/logos/wanfang.png'
 thumbTone: model
 access: paid
 quota: 需订阅

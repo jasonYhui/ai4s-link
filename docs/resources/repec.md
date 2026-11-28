@@ -3,7 +3,7 @@ title: RePEc / IDEAS
 description: 经济学的文献总索引，工作论文与期刊都收，免费。
 category: 学科库
 thumbChar: e
-logo: ''
+logo: '/logos/repec.png'
 thumbTone: work
 access: free
 quota: 完全免费

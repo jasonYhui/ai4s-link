@@ -3,7 +3,7 @@ title: PubChem
 description: 免费的化合物数据库，查结构、性质、活性与相关文献线索。
 category: 学科库
 thumbChar: P
-logo: ''
+logo: '/logos/pubchem.png'
 thumbTone: work
 access: free
 quota: 完全免费

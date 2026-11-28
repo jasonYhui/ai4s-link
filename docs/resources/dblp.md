@@ -3,7 +3,7 @@ title: dblp
 description: 计算机领域的书目数据库，查一个人发过哪些会议论文最准。
 category: 学科库
 thumbChar: d
-logo: ''
+logo: '/logos/dblp.png'
 thumbTone: work
 access: free
 quota: 完全免费

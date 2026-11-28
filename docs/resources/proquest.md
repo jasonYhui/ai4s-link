@@ -3,7 +3,7 @@ title: ProQuest
 description: 多学科数据库平台，博士论文全文的常见来源，需机构订阅。
 category: 学科库
 thumbChar: Q
-logo: ''
+logo: '/logos/proquest.png'
 thumbTone: work
 access: paid
 quota: 需机构订阅

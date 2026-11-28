@@ -3,7 +3,7 @@ title: PsycINFO
 description: 心理学的权威文摘库，需机构订阅，通常从 EBSCO 等平台进入。
 category: 学科库
 thumbChar: Ψ
-logo: ''
+logo: '/logos/psycinfo.png'
 thumbTone: work
 access: paid
 quota: 需机构订阅

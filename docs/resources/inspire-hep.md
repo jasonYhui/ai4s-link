@@ -3,7 +3,7 @@ title: INSPIRE-HEP
 description: 高能物理的文献与作者档案库，预印本收录很及时。
 category: 学科库
 thumbChar: I
-logo: ''
+logo: '/logos/inspire-hep.png'
 thumbTone: work
 access: free
 quota: 完全免费

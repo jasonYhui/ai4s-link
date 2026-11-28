@@ -3,7 +3,7 @@ title: 维普
 description: 中文科技期刊库，老刊回溯比另外两家好，需订阅。
 category: 中文库
 thumbChar: 维
-logo: ''
+logo: '/logos/cqvip.png'
 thumbTone: model
 access: paid
 quota: 需订阅

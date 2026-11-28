@@ -3,7 +3,7 @@ title: ChinaXiv
 description: 中科院的中文预印本平台，适合中文成果抢先发布与检索。
 category: 预印本
 thumbChar: 中
-logo: ''
+logo: '/logos/chinaxiv.png'
 thumbTone: data
 access: free
 quota: 完全免费

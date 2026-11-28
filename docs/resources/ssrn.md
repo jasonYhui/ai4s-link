@@ -3,7 +3,7 @@ title: SSRN
 description: 社科、法学、经济金融的工作论文库，很多正式发表前的版本在这里。
 category: 预印本
 thumbChar: s
-logo: ''
+logo: '/logos/ssrn.png'
 thumbTone: data
 access: mixed
 quota: 阅读免费

@@ -3,7 +3,7 @@ title: 中国知网 CNKI
 description: 中文期刊、学位论文与会议论文的主库，中文研究基本绕不开。
 category: 中文库
 thumbChar: 知
-logo: ''
+logo: '/logos/cnki.png'
 thumbTone: model
 access: paid
 quota: 需订阅（校园或个人）

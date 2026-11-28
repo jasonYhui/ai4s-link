@@ -3,7 +3,7 @@ title: HeinOnline
 description: 法学期刊与历史法律文献的全文库，需机构订阅。
 category: 学科库
 thumbChar: H
-logo: ''
+logo: '/logos/heinonline.png'
 thumbTone: work
 access: paid
 quota: 需机构订阅

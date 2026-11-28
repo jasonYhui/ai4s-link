@@ -3,7 +3,7 @@ title: zbMATH Open
 description: 数学文摘库（原 Zentralblatt），现已开放访问，含专家评论。
 category: 学科库
 thumbChar: z
-logo: ''
+logo: '/logos/zbmath.png'
 thumbTone: work
 access: free
 quota: 完全免费

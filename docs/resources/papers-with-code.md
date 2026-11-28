@@ -3,7 +3,7 @@ title: Papers with Code
 description: 把论文和开源实现、榜单对应起来的索引，做复现最省事。
 category: 预印本
 thumbChar: P
-logo: ''
+logo: '/logos/papers-with-code.png'
 thumbTone: data
 access: free
 quota: 完全免费

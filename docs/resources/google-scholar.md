@@ -3,7 +3,7 @@ title: Google Scholar
 description: 覆盖全学科的跨库检索入口，靠被引次数判断一篇论文的分量。
 category: 检索入口
 thumbChar: 谷
-logo: ''
+logo: '/logos/google-scholar.png'
 thumbTone: doc
 access: free
 quota: 免费使用

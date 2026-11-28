@@ -3,7 +3,7 @@ title: PubMed
 description: 生命医学领域的第一站，3,700 万+ 题录，带摘要与 MeSH 主题词。
 category: 学科库
 thumbChar: P
-logo: ''
+logo: '/logos/pubmed.png'
 thumbTone: work
 access: free
 quota: 免费使用

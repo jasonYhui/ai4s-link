@@ -3,7 +3,7 @@ title: ChemRxiv
 description: 化学预印本平台，由主要化学学会联合运营。
 category: 预印本
 thumbChar: c
-logo: ''
+logo: '/logos/chemrxiv.png'
 thumbTone: data
 access: free
 quota: 完全免费

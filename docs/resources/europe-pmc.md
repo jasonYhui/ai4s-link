@@ -3,7 +3,7 @@ title: Europe PMC
 description: PubMed 的欧洲版，额外聚合全文、预印本与专利信息。
 category: 学科库
 thumbChar: E
-logo: ''
+logo: '/logos/europe-pmc.png'
 thumbTone: work
 access: free
 quota: 免费使用

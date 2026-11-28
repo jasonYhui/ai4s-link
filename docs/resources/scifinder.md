@@ -3,7 +3,7 @@ title: SciFinder
 description: 化学领域最强的结构式与反应检索库，需学校或单位订阅。
 category: 学科库
 thumbChar: S
-logo: ''
+logo: '/logos/scifinder.png'
 thumbTone: work
 access: paid
 quota: 需机构订阅

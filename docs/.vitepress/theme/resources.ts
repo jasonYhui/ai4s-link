@@ -130,7 +130,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'google-scholar',
-    logo: '',
+    logo: '/logos/google-scholar.png',
     title: 'Google Scholar',
     category: '检索入口',
     char: '谷',
@@ -146,7 +146,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'semantic-scholar',
-    logo: '',
+    logo: '/logos/semantic-scholar.png',
     title: 'Semantic Scholar',
     category: '检索入口',
     char: 'S',
@@ -162,7 +162,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'base',
-    logo: '',
+    logo: '/logos/base.png',
     title: 'BASE',
     category: '检索入口',
     char: 'B',
@@ -178,7 +178,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'core',
-    logo: '',
+    logo: '/logos/core.png',
     title: 'CORE',
     category: '检索入口',
     char: 'C',
@@ -194,7 +194,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'baidu-xueshu',
-    logo: '',
+    logo: '/logos/baidu-xueshu.png',
     title: '百度学术',
     category: '检索入口',
     char: '百',
@@ -210,7 +210,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'arxiv',
-    logo: '',
+    logo: '/logos/arxiv.png',
     title: 'arXiv',
     category: '预印本',
     char: 'a',
@@ -226,7 +226,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'biorxiv-medrxiv',
-    logo: '',
+    logo: '/logos/biorxiv-medrxiv.png',
     title: 'bioRxiv / medRxiv',
     category: '预印本',
     char: 'b',
@@ -242,7 +242,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'chemrxiv',
-    logo: '',
+    logo: '/logos/chemrxiv.png',
     title: 'ChemRxiv',
     category: '预印本',
     char: 'c',
@@ -258,7 +258,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'ssrn',
-    logo: '',
+    logo: '/logos/ssrn.png',
     title: 'SSRN',
     category: '预印本',
     char: 's',
@@ -274,7 +274,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'research-square',
-    logo: '',
+    logo: '/logos/research-square.png',
     title: 'Research Square',
     category: '预印本',
     char: 'R',
@@ -290,7 +290,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'chinaxiv',
-    logo: '',
+    logo: '/logos/chinaxiv.png',
     title: 'ChinaXiv',
     category: '预印本',
     char: '中',
@@ -306,7 +306,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'papers-with-code',
-    logo: '',
+    logo: '/logos/papers-with-code.png',
     title: 'Papers with Code',
     category: '预印本',
     char: 'P',
@@ -322,7 +322,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'pubmed',
-    logo: '',
+    logo: '/logos/pubmed.png',
     title: 'PubMed',
     category: '学科库',
     char: 'P',
@@ -338,7 +338,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'europe-pmc',
-    logo: '',
+    logo: '/logos/europe-pmc.png',
     title: 'Europe PMC',
     category: '学科库',
     char: 'E',
@@ -354,7 +354,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'cochrane',
-    logo: '',
+    logo: '/logos/cochrane.png',
     title: 'Cochrane Library',
     category: '学科库',
     char: 'C',
@@ -370,7 +370,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'scifinder',
-    logo: '',
+    logo: '/logos/scifinder.png',
     title: 'SciFinder',
     category: '学科库',
     char: 'S',
@@ -386,7 +386,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'reaxys',
-    logo: '',
+    logo: '/logos/reaxys.png',
     title: 'Reaxys',
     category: '学科库',
     char: 'R',
@@ -402,7 +402,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'pubchem',
-    logo: '',
+    logo: '/logos/pubchem.png',
     title: 'PubChem',
     category: '学科库',
     char: 'P',
@@ -418,7 +418,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'zbmath',
-    logo: '',
+    logo: '/logos/zbmath.png',
     title: 'zbMATH Open',
     category: '学科库',
     char: 'z',
@@ -434,7 +434,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'mathscinet',
-    logo: '',
+    logo: '/logos/mathscinet.png',
     title: 'MathSciNet',
     category: '学科库',
     char: 'M',
@@ -450,7 +450,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'dblp',
-    logo: '',
+    logo: '/logos/dblp.png',
     title: 'dblp',
     category: '学科库',
     char: 'd',
@@ -466,7 +466,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'ads',
-    logo: '',
+    logo: '/logos/ads.png',
     title: 'NASA ADS',
     category: '学科库',
     char: 'A',
@@ -482,7 +482,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'inspire-hep',
-    logo: '',
+    logo: '/logos/inspire-hep.png',
     title: 'INSPIRE-HEP',
     category: '学科库',
     char: 'I',
@@ -498,7 +498,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'repec',
-    logo: '',
+    logo: '/logos/repec.png',
     title: 'RePEc / IDEAS',
     category: '学科库',
     char: 'e',
@@ -514,7 +514,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'psycinfo',
-    logo: '',
+    logo: '/logos/psycinfo.png',
     title: 'PsycINFO',
     category: '学科库',
     char: 'Ψ',
@@ -530,7 +530,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'heinonline',
-    logo: '',
+    logo: '/logos/heinonline.png',
     title: 'HeinOnline',
     category: '学科库',
     char: 'H',
@@ -546,7 +546,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'proquest',
-    logo: '',
+    logo: '/logos/proquest.png',
     title: 'ProQuest',
     category: '学科库',
     char: 'Q',
@@ -562,7 +562,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'cnki',
-    logo: '',
+    logo: '/logos/cnki.png',
     title: '中国知网 CNKI',
     category: '中文库',
     char: '知',
@@ -578,7 +578,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'wanfang',
-    logo: '',
+    logo: '/logos/wanfang.png',
     title: '万方数据',
     category: '中文库',
     char: '万',
@@ -594,7 +594,7 @@ export const resources: ResourceItem[] = [
   },
   {
     slug: 'cqvip',
-    logo: '',
+    logo: '/logos/cqvip.png',
     title: '维普',
     category: '中文库',
     char: '维',

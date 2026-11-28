@@ -3,7 +3,7 @@ title: CORE
 description: 聚合全球机构仓储的开放获取全文，能直接下 PDF，不只是题录。
 category: 检索入口
 thumbChar: C
-logo: ''
+logo: '/logos/core.png'
 thumbTone: doc
 access: free
 quota: 免费使用，含 API

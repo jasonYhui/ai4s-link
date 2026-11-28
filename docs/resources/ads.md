@@ -3,7 +3,7 @@ title: NASA ADS
 description: 天文与天体物理的第一检索站，同时是这行的数据标准。
 category: 学科库
 thumbChar: A
-logo: ''
+logo: '/logos/ads.png'
 thumbTone: work
 access: free
 quota: 免费使用

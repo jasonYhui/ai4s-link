@@ -3,7 +3,7 @@ title: Research Square
 description: 全学科预印本平台，很多条目带「正在同行评审」的状态标记。
 category: 预印本
 thumbChar: R
-logo: ''
+logo: '/logos/research-square.png'
 thumbTone: data
 access: free
 quota: 完全免费

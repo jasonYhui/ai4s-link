@@ -3,7 +3,7 @@ title: BASE
 description: 3 亿多条记录的开放获取检索引擎，筛选项比 Google Scholar 细。
 category: 检索入口
 thumbChar: B
-logo: ''
+logo: '/logos/base.png'
 thumbTone: doc
 access: free
 quota: 免费使用

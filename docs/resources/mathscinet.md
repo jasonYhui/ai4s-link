@@ -3,7 +3,7 @@ title: MathSciNet
 description: 美国数学会的评论数据库，数学界选读与评价的事实标准，需机构订阅。
 category: 学科库
 thumbChar: M
-logo: ''
+logo: '/logos/mathscinet.png'
 thumbTone: work
 access: paid
 quota: 需机构订阅

@@ -3,7 +3,7 @@ title: Reaxys
 description: 有机合成与物性数据的主力库，做路线设计常用，需机构订阅。
 category: 学科库
 thumbChar: R
-logo: ''
+logo: '/logos/reaxys.png'
 thumbTone: work
 access: paid
 quota: 需机构订阅

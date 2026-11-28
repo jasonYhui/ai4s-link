@@ -3,7 +3,7 @@ title: Semantic Scholar
 description: 亿级文献检索，自带一句话摘要和引文网络，判断一篇值不值得读比 Scholar 快。
 category: 检索入口
 thumbChar: S
-logo: ''
+logo: '/logos/semantic-scholar.png'
 thumbTone: doc
 access: free
 quota: 免费使用，含免费 API
