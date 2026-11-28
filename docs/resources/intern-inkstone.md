@@ -15,7 +15,7 @@ steps:
   - label: 打开
     text: 访问 <a href="https://discovery.intern-ai.org.cn/token-plan/home?tabIndex=0" target="_blank" rel="noopener">discovery.intern-ai.org.cn/token-plan</a>，这里是墨点领取页
   - label: 登录
-    text: 微信扫码或第三方账号登录，注册即用，<strong>不需要申请、不需要学校审批</strong>
+    text: 微信扫码或第三方账号登录，注册即用
   - label: 选择端
     text: 网页端直接用；需要本地算力时下载客户端
   - label: 查文档
