@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { resources, categories } from './resources'
+import { resources, topics } from './resources'
 
-/** 当前选中的分类；null 表示「全部」 */
+/** 当前选中的筛选标签（任务维度）；null 表示「全部」 */
 const active = ref<string | null>(null)
 
 /** 搜索关键词；空串表示不筛选 */
@@ -10,20 +10,21 @@ const keyword = ref('')
 
 const tabs = computed(() => [
   { key: null as string | null, label: '全部', count: resources.length },
-  ...categories.map((c) => ({
-    key: c as string | null,
-    label: c,
-    count: resources.filter((r) => r.category === c).length
+  ...topics.map((t) => ({
+    key: t as string | null,
+    label: t,
+    // 一条资源可以同时属于多个标签，所以各标签计数相加会大于「全部」
+    count: resources.filter((r) => r.topics.includes(t)).length
   }))
 ])
 
-/** 关键词在标题、定位、额度、提供方、分类里匹配，忽略大小写与首尾空格 */
+/** 关键词在标题、定位、额度、提供方、分类、标签里匹配，忽略大小写与首尾空格 */
 const visible = computed(() => {
   const kw = keyword.value.trim().toLowerCase()
   return resources.filter((r) => {
-    if (active.value !== null && r.category !== active.value) return false
+    if (active.value !== null && !r.topics.includes(active.value)) return false
     if (!kw) return true
-    return [r.title, r.desc, r.quota, r.source, r.category, r.char]
+    return [r.title, r.desc, r.quota, r.source, r.category, r.topics.join(' '), r.char]
       .join(' ')
       .toLowerCase()
       .includes(kw)
@@ -54,7 +55,7 @@ const visible = computed(() => {
     >×</button>
   </div>
 
-  <nav class="res-tabs" aria-label="资源分类">
+  <nav class="res-tabs" aria-label="资源筛选">
     <button
       v-for="t in tabs"
       :key="t.label"
