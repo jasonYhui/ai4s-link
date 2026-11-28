@@ -17,7 +17,7 @@ steps:
   - label: 登录
     text: 手机号或微信扫码登录
   - label: 选择端
-    text: 网页端直接用；需要本地算力时下载客户端
+    text: 需要处理本地数据时下载本地客户端
   - label: 查文档
     text: 帮助中心在 <a href="https://discovery.intern-ai.org.cn/docs/" target="_blank" rel="noopener">/docs/</a>，含科研助手、论文工具、课题空间等章节
 ---
