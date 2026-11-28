@@ -35,7 +35,7 @@ export default defineConfig({
     // 所以这里只列资源库之外的新模块与站外入口
     nav: [
       { text: 'Skill', link: '/skills/' },
-      { text: '模型', link: '/models/' },
+      { text: '会议', link: '/conferences/' },
       {
         text: '论坛',
         link: 'https://github.com/jasonYhui/ai4s-link/discussions',
