@@ -1788,3 +1788,89 @@
 @media (max-width: 720px) {
   .pg-node-org { display: none; }
 }
+
+/* ------------------------------------------------------------------
+   Skill 库索引
+   ------------------------------------------------------------------ */
+.vp-doc .sk-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+.sk-item { margin: 0; }
+.sk-link {
+  display: block;
+  padding: 0.95rem 1.05rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg);
+  text-decoration: none !important;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.sk-link:hover {
+  border-color: color-mix(in srgb, var(--vp-c-brand-1) 45%, var(--vp-c-divider));
+  box-shadow: 0 8px 22px -16px color-mix(in srgb, var(--vp-c-brand-1) 60%, transparent);
+  transform: translateY(-2px);
+}
+.sk-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+.sk-stage {
+  padding: 0.05rem 0.45rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  color: #fff;
+  background: var(--c);
+}
+.sk-name { font-size: 1rem; font-weight: 700; color: var(--vp-c-text-1); }
+.sk-stars { margin-left: auto; font-size: 0.76rem; color: var(--vp-c-text-3); font-variant-numeric: tabular-nums; }
+.sk-summary { margin: 0 0 0.5rem; font-size: 0.86rem; color: var(--vp-c-text-2); line-height: 1.7; }
+.vp-doc .sk-covers {
+  list-style: none;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+.sk-covers li {
+  margin: 0;
+  padding-left: 0.9rem;
+  position: relative;
+  font-size: 0.8rem;
+  color: var(--vp-c-text-2);
+}
+.sk-covers li::before {
+  content: '·';
+  position: absolute;
+  left: 0.25rem;
+  color: var(--vp-c-brand-1);
+  font-weight: 700;
+}
+.sk-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.sk-repo {
+  font-size: 0.74rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 4px;
+  background: var(--vp-c-default-soft);
+  color: var(--vp-c-text-2);
+}
+.sk-license { margin-left: auto; font-size: 0.72rem; color: var(--vp-c-text-3); }
+.sk-caveat {
+  margin: 0.55rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--vp-c-divider);
+  font-size: 0.76rem;
+  color: #8a5a1e;
+  line-height: 1.6;
+}

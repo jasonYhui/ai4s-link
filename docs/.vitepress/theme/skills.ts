@@ -1,0 +1,127 @@
+/**
+ * 第三方 Skill 库索引
+ *
+ * 每条指向一个可直接安装/复制的 Agent Skill 集合，附仓库地址、star 与许可证。
+ * 数据核对时间：2026-11-29（star 数会变，只作量级参考）。
+ */
+export interface SkillRepo {
+  /** 中文名 */
+  name: string
+  /** 仓库路径 owner/repo */
+  repo: string
+  /** 一句话定位 */
+  summary: string
+  /** 覆盖范围，逐条列 */
+  covers: string[]
+  /** 核对时的 star 数（约数） */
+  stars: number
+  /** 许可证 */
+  license: string
+  /** 归属环节，用于分组 */
+  stage: '检索' | '写作' | '绘图' | '校验' | '交付' | '全流程'
+  /** 需要提醒的限制 */
+  caveat: string
+}
+
+export const skillRepos: SkillRepo[] = [
+  {
+    name: 'nature-skills',
+    repo: 'Yuan1z0825/nature-skills',
+    summary: '中文科研全流程技能库，从读文献到投稿返修',
+    covers: ['符合 Nature 系列论文的学术表达', '科研绘图规范', '中文提示词，直接可用'],
+    stars: 55476,
+    license: 'Apache-2.0',
+    stage: '全流程',
+    caveat: '偏「怎么写像 Nature」，不解决数据本身是否站得住'
+  },
+  {
+    name: 'Scientific Agent Skills',
+    repo: 'K-Dense-AI/scientific-agent-skills',
+    summary: '177 个科学技能 + 100+ 数据库，MIT 可商用',
+    covers: ['生物、化学、医学、药物发现', '100+ 科学数据库接入', '兼容 Cursor / Claude Code / Codex / Pi'],
+    stars: 58906,
+    license: 'MIT',
+    stage: '全流程',
+    caveat: '技能数量多，按需选装；数据库权限仍需自己申请'
+  },
+  {
+    name: 'Academic Research Skills',
+    repo: 'Imbad0202/academic-research-skills',
+    summary: '研究—写作—评审—修订全流程，强调人工把关',
+    covers: ['research → write → review → revise → finalize', '另有 Codex 专用版本', '面向 human-in-the-loop 设计'],
+    stars: 58993,
+    license: 'NOASSERTION',
+    stage: '全流程',
+    caveat: '许可证非标准（NOASSERTION），商用前须确认'
+  },
+  {
+    name: 'Anthropic 官方文档技能',
+    repo: 'anthropics/skills',
+    summary: 'PDF / Word / Excel / PPT 交付环节标配',
+    covers: ['官方维护的 Agent Skills 示例集', '文档解析与生成', '格式转换与排版'],
+    stars: 202144,
+    license: '仓库未标注 SPDX',
+    stage: '交付',
+    caveat: '官方示例以「可参考」为主，不是成品交付流水线'
+  },
+  {
+    name: 'paper-search-mcp',
+    repo: 'openags/paper-search-mcp',
+    summary: '一个入口检索 20+ 学术来源并下载全文',
+    covers: ['arXiv / PubMed 等 20+ 来源', 'MCP server、CLI 与 Skills 三种形态', '检索后直接下载全文'],
+    stars: 3224,
+    license: 'MIT',
+    stage: '检索',
+    caveat: '全文下载受各源站反爬与订阅限制，不是所有文献都拿得到'
+  },
+  {
+    name: 'nature-figure',
+    repo: 'jing1312/nature-figure-skill',
+    summary: '投稿级科研图与论文示意图',
+    covers: ['按期刊要求出图', '支持对已有图直接修改', '示意图与结果图两类'],
+    stars: 258,
+    license: 'MIT',
+    stage: '绘图',
+    caveat: '生成图需人工核对数据与标注，不能直接投出去'
+  },
+  {
+    name: 'citation-check-skill',
+    repo: 'serenakeyitan/citation-check-skill',
+    summary: '阻断幻觉引用，数字级精度校验',
+    covers: ['检测不存在的引用', '核对作者、年份、期刊等字段', '轻量、可直接挂进工作流'],
+    stars: 274,
+    license: 'MIT',
+    stage: '校验',
+    caveat: '依赖可查询的元数据源，冷门文献仍可能查不到'
+  },
+  {
+    name: 'claude-scientific-writer',
+    repo: 'K-Dense-AI/claude-scientific-writer',
+    summary: '论文 / 基金 / 综述写作与引用验证',
+    covers: ['通用科学写作', '基金申请书', '综述与引用检查'],
+    stars: 2615,
+    license: 'MIT',
+    stage: '写作',
+    caveat: '写作质量取决于输入材料，凭空生成会编造内容'
+  },
+  {
+    name: 'AI-Research-SKILLs',
+    repo: 'Orchestra-Research/AI-Research-SKILLs',
+    summary: 'AI 方向研究的 98 个细分技能',
+    covers: ['AI 研究流程的细分拆解', '工程与实验组织', '可打包给任意模型使用'],
+    stars: 14906,
+    license: 'MIT',
+    stage: '全流程',
+    caveat: '面向 AI 领域自身研究，其他学科需要改造'
+  },
+  {
+    name: 'scientific-visual-skills',
+    repo: '2023Anita/scientific-visual-skills',
+    summary: '信息图 / 封面 / 机制图三类科研视觉',
+    covers: ['科研信息图', '期刊封面视觉', '投稿级机制示意图'],
+    stars: 23,
+    license: 'MIT',
+    stage: '绘图',
+    caveat: '项目较新、社区小，稳定性自己先小范围验证'
+  }
+]

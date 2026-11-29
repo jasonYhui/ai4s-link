@@ -5,6 +5,7 @@ import AdCarousel from './AdCarousel.vue'
 import BreakthroughTimeline from './BreakthroughTimeline.vue'
 import ArticleList from './ArticleList.vue'
 import PeopleGraph from './PeopleGraph.vue'
+import SkillList from './SkillList.vue'
 import Discuss from './Discuss.vue'
 import ResourceHeader from './ResourceHeader.vue'
 import ResourceList from './ResourceList.vue'
@@ -24,6 +25,8 @@ export default {
     app.component('ArticleList', ArticleList)
     // 科研人员关系图谱
     app.component('PeopleGraph', PeopleGraph)
+    // 第三方 Skill 库索引
+    app.component('SkillList', SkillList)
   },
   Layout() {
     return h(DefaultTheme.Layout, null, {
