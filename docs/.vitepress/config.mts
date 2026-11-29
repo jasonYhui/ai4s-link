@@ -8,6 +8,16 @@ const base = '/'
 // head 里的静态资源链接不会自动带上 base，统一在这里拼，避免换域名时漏改
 const asset = (p: string) => `${base}${p}`
 
+// 构建时间戳：每次构建都会变，页脚显示它，方便判断「看到的是不是最新一版」
+const BUILD_STAMP = new Date().toLocaleString('zh-CN', {
+  timeZone: 'Asia/Shanghai',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit'
+})
+
 export default defineConfig({
   base,
   // 关闭深色模式：导航栏只保留 logo，不显示明暗切换开关，
@@ -49,7 +59,9 @@ export default defineConfig({
     ],
     footer: {
       // 页脚 message 支持 HTML；链接放在动作「点击加入」上
-      message: '<a href="https://github.com/jasonYhui/ai4s-link/discussions" target="_blank" rel="noopener">点击加入</a>，欢迎成为科学涌现社区成员',
+      message:
+        '<a href="https://github.com/jasonYhui/ai4s-link/discussions" target="_blank" rel="noopener">点击加入</a>，欢迎成为科学涌现社区成员' +
+        `<span class="build-stamp">构建于 ${BUILD_STAMP}（如与当前内容不符，请强制刷新）</span>`,
       copyright: ''
     },
     sidebar: {

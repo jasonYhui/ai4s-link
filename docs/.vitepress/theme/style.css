@@ -1874,3 +1874,12 @@
   color: #8a5a1e;
   line-height: 1.6;
 }
+
+/* 页脚构建时间戳：用来判断页面是否为最新构建 */
+.build-stamp {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--vp-c-text-3);
+  font-variant-numeric: tabular-nums;
+}
