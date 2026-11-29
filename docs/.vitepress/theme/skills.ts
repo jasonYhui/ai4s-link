@@ -22,18 +22,6 @@ export interface SkillRepo {
 
 export const skillRepos: SkillRepo[] = [
   {
-    slug: 'skill-anthropic',
-    name: 'Anthropic 官方文档技能',
-    repo: 'anthropics/skills',
-    summary: 'PDF / Word / Excel / PPT 交付环节标配，官方维护的 Agent Skills 示例集',
-    category: '交付',
-    source: 'GitHub',
-    covers: ['官方维护的 Agent Skills 示例集', '文档解析与生成', '格式转换与排版'],
-    stars: 202144,
-    license: '未标 SPDX',
-    caveat: '官方示例以「可参考」为主，不是成品交付流水线'
-  },
-  {
     slug: 'skill-academic',
     name: 'Academic Research Skills',
     repo: 'Imbad0202/academic-research-skills',

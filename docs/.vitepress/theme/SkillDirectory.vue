@@ -2,9 +2,16 @@
 import { computed, ref } from 'vue'
 import { skillRepos } from './skills'
 
-const CATEGORIES = ['全部', '全流程', '检索', '写作', '绘图', '校验', '交付'] as const
+const ALL_CATEGORIES = ['全部', '全流程', '检索', '写作', '绘图', '校验', '交付'] as const
 const activeCat = ref<string>('全部')
 const keyword = ref('')
+
+/** 计数为 0 的分类不显示，避免点进去一片空白 */
+const CATEGORIES = computed(() =>
+  ALL_CATEGORIES.filter(
+    (c) => c === '全部' || skillRepos.some((s) => s.category === c)
+  )
+)
 
 const list = computed(() => {
   const kw = keyword.value.trim().toLowerCase()
