@@ -1883,3 +1883,178 @@
   color: var(--vp-c-text-3);
   font-variant-numeric: tabular-nums;
 }
+
+/* ------------------------------------------------------------------
+   Skill 目录（参考 SkillHub 的列表结构：标题 + 分类 + 搜索 + 列表行）
+   ------------------------------------------------------------------ */
+.skd { margin: 1.4rem 0 2.4rem; }
+.skd-title {
+  margin: 0 0 0.35rem;
+  padding: 0;
+  border: none;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--vp-c-text-1);
+}
+.vp-doc .skd-title { border-top: none; padding-top: 0; }
+.skd-sub {
+  margin: 0 0 1.3rem;
+  font-size: 0.86rem;
+  color: var(--vp-c-text-3);
+}
+.skd-sub b { color: var(--vp-c-text-1); }
+
+.skd-bars {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
+}
+.skd-tabs { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.skd-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.34rem 0.7rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 0.84rem;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.skd-tab:hover { background: var(--vp-c-default-soft); }
+.skd-tab.is-active {
+  background: var(--vp-c-text-1);
+  color: var(--vp-c-bg);
+  font-weight: 600;
+}
+.skd-tab-count { font-size: 0.72rem; opacity: 0.6; }
+.skd-filters {
+  display: flex;
+  gap: 0.4rem;
+  margin-left: auto;
+}
+.skd-filter {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg);
+}
+
+.skd-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-c-bg);
+}
+.skd-search-icon { font-size: 1.05rem; color: var(--vp-c-text-3); }
+.skd-search input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 0.88rem;
+  color: var(--vp-c-text-1);
+}
+
+.vp-doc .skd-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--vp-c-bg);
+}
+.skd-item { margin: 0; }
+.skd-item + .skd-item { border-top: 1px solid var(--vp-c-divider); }
+.skd-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 1.15rem;
+  text-decoration: none !important;
+  transition: background-color 0.15s;
+}
+.skd-link:hover { background: var(--vp-c-default-soft); }
+.skd-icon {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--vp-c-divider);
+  padding: 5px;
+}
+.skd-main { flex: 1 1 auto; min-width: 0; }
+.skd-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.2rem;
+}
+.skd-name { font-size: 0.98rem; font-weight: 700; color: var(--vp-c-text-1); }
+.skd-verified {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--vp-c-brand-1);
+  color: #fff;
+  font-size: 0.62rem;
+  line-height: 1;
+}
+.skd-chip {
+  padding: 0.05rem 0.42rem;
+  border-radius: 4px;
+  border: 1px solid var(--vp-c-divider);
+  font-size: 0.7rem;
+  color: var(--vp-c-text-3);
+}
+.skd-chip--lic { border-style: dashed; }
+.skd-desc {
+  margin: 0 0 0.25rem;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--vp-c-text-2);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.skd-repo { margin: 0; font-size: 0.72rem; color: var(--vp-c-text-3); }
+.skd-meta {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  color: var(--vp-c-text-2);
+  font-variant-numeric: tabular-nums;
+}
+.skd-source { font-size: 0.72rem; color: var(--vp-c-text-3); }
+.skd-empty { padding: 2rem; text-align: center; color: var(--vp-c-text-3); }
+.skd-note { margin: 0.8rem 0 0; font-size: 0.74rem; color: var(--vp-c-text-3); }
+
+@media (max-width: 720px) {
+  .skd-title { font-size: 1.5rem; }
+  .skd-filters { display: none; }
+  .skd-icon { width: 40px; height: 40px; }
+  .skd-meta { flex-direction: row; align-items: center; gap: 0.4rem; }
+  .skd-link { flex-wrap: wrap; }
+  .skd-meta { width: 100%; justify-content: flex-end; }
+}
