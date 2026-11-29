@@ -128,7 +128,7 @@ const visible = computed(() => {
         <div class="rfoot">
           <span>{{ r.source }}</span><i>·</i><span>验证 {{ r.verified }}</span>
           <span class="rbtn" :class="{ 'rbtn--plain': r.access === 'paid' }">
-            {{ r.access === 'free' ? '免费领取 ›' : r.access === 'mixed' ? '查看入口 ›' : '查看官网 ›' }}
+            {{ r.cta || (r.access === 'free' ? '免费领取 ›' : r.access === 'mixed' ? '查看入口 ›' : '查看官网 ›') }}
           </span>
         </div>
       </div>
