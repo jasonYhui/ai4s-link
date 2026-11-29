@@ -4,6 +4,7 @@ import DefaultTheme from 'vitepress/theme'
 import AdCarousel from './AdCarousel.vue'
 import BreakthroughTimeline from './BreakthroughTimeline.vue'
 import ArticleList from './ArticleList.vue'
+import PeopleGraph from './PeopleGraph.vue'
 import Discuss from './Discuss.vue'
 import ResourceHeader from './ResourceHeader.vue'
 import ResourceList from './ResourceList.vue'
@@ -21,6 +22,8 @@ export default {
     app.component('BreakthroughTimeline', BreakthroughTimeline)
     // 海外 AI4S 文章的中文译文列表
     app.component('ArticleList', ArticleList)
+    // 科研人员关系图谱
+    app.component('PeopleGraph', PeopleGraph)
   },
   Layout() {
     return h(DefaultTheme.Layout, null, {

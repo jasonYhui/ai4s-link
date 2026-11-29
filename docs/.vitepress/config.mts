@@ -36,6 +36,7 @@ export default defineConfig({
     nav: [
       { text: '最新突破', link: '/breakthroughs/' },
       { text: '文章', link: '/articles/' },
+      { text: '人物图谱', link: '/people/' },
       { text: 'Skill', link: '/skills/' },
       { text: '会议', link: '/conferences/' },
       {
