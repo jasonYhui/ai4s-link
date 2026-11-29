@@ -41,7 +41,7 @@ description: 可用于 AI for Science 科研的模型清单：免费额度、上
 - **限制**：官方未标 token 上限，实际仍有并发与频率限制；上下文塞太长会变慢
 - **验证日期**：2026-11-23
 - **官方链接**：[open.bigmodel.cn/pricing](https://open.bigmodel.cn/pricing)
-- **详细用法**：[资源库条目](/resources/zhipu-free-models)
+- **详细用法**：[官方定价页](https://open.bigmodel.cn/pricing)
 
 ## 收录标准
 

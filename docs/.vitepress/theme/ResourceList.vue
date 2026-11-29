@@ -24,12 +24,15 @@ function toggleSort(key: SortKey) {
 
 const tabs = computed(() => [
   { key: null as string | null, label: '全部', count: resources.length },
-  ...topics.map((t) => ({
-    key: t as string | null,
-    label: t,
-    // 一条资源可以同时属于多个标签，所以各标签计数相加会大于「全部」
-    count: resources.filter((r) => r.topics.includes(t)).length
-  }))
+  ...topics
+    .map((t) => ({
+      key: t as string | null,
+      label: t,
+      // 一条资源可以同时属于多个标签，所以各标签计数相加会大于「全部」
+      count: resources.filter((r) => r.topics.includes(t)).length
+    }))
+    // 空分类不显示，避免点进去是一片空白；「全部」始终保留
+    .filter((t) => t.count > 0)
 ])
 
 /** 关键词在标题、定位、额度、提供方、分类、标签里匹配，忽略大小写与首尾空格 */

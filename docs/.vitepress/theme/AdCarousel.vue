@@ -64,7 +64,8 @@ const slides: Slide[] = [
     sub: '200K 上下文能把整篇论文塞进去读，OpenAI 兼容格式、改个模型名就能跑。',
     chips: ['200K 上下文', '视觉理解可选', 'OpenAI 兼容'],
     cta: '查看免费额度',
-    href: '/resources/zhipu-free-models'
+    href: 'https://open.bigmodel.cn/pricing',
+    external: true
   }
 ]
 
