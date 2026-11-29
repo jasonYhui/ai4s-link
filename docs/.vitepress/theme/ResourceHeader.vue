@@ -17,7 +17,9 @@ const tone = computed(() => f.value.thumbTone || 'work')
 /** 获取方式：免费 / 部分免费 / 需订阅，标签文案与配色都跟着变 */
 const access = computed(() => (f.value.access as string) || 'free')
 const accessLabel = computed(
-  () => ({ free: '完全免费', mixed: '部分免费', paid: '需机构订阅' } as Record<string, string>)[access.value] || '完全免费'
+  () =>
+    ({ free: '完全免费', mixed: '部分免费', paid: '需机构订阅', sub: '订阅制' } as Record<string, string>)[access.value] ||
+    '完全免费'
 )
 </script>
 

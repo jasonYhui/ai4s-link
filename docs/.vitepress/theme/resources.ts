@@ -22,7 +22,7 @@ export interface ResourceItem {
    * 获取方式：free 完全免费、mixed 部分免费（摘要免费全文订阅等）、paid 需机构订阅。
    * 卡片按钮与详情页标签据此变化，避免把订阅制数据库标成「完全免费」。
    */
-  access: 'free' | 'mixed' | 'paid'
+  access: 'free' | 'mixed' | 'paid' | 'sub'
   /** 免费额度 / 访问方式（卡片上最显眼的一行） */
   quota: string
   /** 可选：卡片右下角按钮文案，缺省按 access 推导 */
@@ -1613,5 +1613,21 @@ export const resources: ResourceItem[] = [
     topics: ['找工具'],
     added: '2026-11-29',
     heat: 76,
+  },
+  {
+    slug: 'qiewen',
+    logo: '/logos/qiewen.png',
+    title: '切问学术',
+    category: '工具',
+    char: '切',
+    tone: 'work',
+    access: 'sub',
+    quota: '订阅制，Plus ¥35/月起',
+    desc: '面向科研的 AI Agent 平台，做灵感发现、文献综述、论文复现与评审；订阅制，Plus 每月 ¥35 起。',
+    source: '切问学术',
+    verified: '2026-11-29',
+    topics: ['找工具'],
+    added: '2026-11-29',
+    heat: 74,
   },
 ]
