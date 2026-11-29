@@ -1887,23 +1887,19 @@
 /* ------------------------------------------------------------------
    Skill 目录（参考 SkillHub 的列表结构：标题 + 分类 + 搜索 + 列表行）
    ------------------------------------------------------------------ */
-.skd { margin: 1.4rem 0 2.4rem; }
-.skd-title {
-  margin: 0 0 0.35rem;
+.skd { margin: 1.6rem 0 2.4rem; }
+/* 只在无障碍树里存在的标题 */
+.skd-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   padding: 0;
-  border: none;
-  font-size: 2rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--vp-c-text-1);
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
-.vp-doc .skd-title { border-top: none; padding-top: 0; }
-.skd-sub {
-  margin: 0 0 1.3rem;
-  font-size: 0.86rem;
-  color: var(--vp-c-text-3);
-}
-.skd-sub b { color: var(--vp-c-text-1); }
 
 .skd-bars {
   display: flex;
@@ -2051,7 +2047,6 @@
 .skd-note { margin: 0.8rem 0 0; font-size: 0.74rem; color: var(--vp-c-text-3); }
 
 @media (max-width: 720px) {
-  .skd-title { font-size: 1.5rem; }
   .skd-filters { display: none; }
   .skd-icon { width: 40px; height: 40px; }
   .skd-meta { flex-direction: row; align-items: center; gap: 0.4rem; }

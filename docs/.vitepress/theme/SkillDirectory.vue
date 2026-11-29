@@ -32,13 +32,8 @@ function starText(n: number) {
 
 <template>
   <section class="skd" aria-label="Skill 目录">
-    <header class="skd-head">
-      <h1 class="skd-title">全部技能</h1>
-      <p class="skd-sub">
-        快速发现科研技能，让 AI 从通用走向专用 · 共
-        <b>{{ skillRepos.length }}</b> 个技能库
-      </p>
-    </header>
+    <!-- 视觉上不显示标题，保留给屏幕阅读器与搜索引擎 -->
+    <h1 class="skd-sr-only">全部技能</h1>
 
     <div class="skd-bars">
       <div class="skd-tabs" role="tablist">
@@ -56,7 +51,6 @@ function starText(n: number) {
         </button>
       </div>
       <div class="skd-filters">
-        <span class="skd-filter">所有来源：GitHub</span>
         <span class="skd-filter">按 star 排序</span>
       </div>
     </div>
