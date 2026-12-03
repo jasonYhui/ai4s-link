@@ -2324,3 +2324,11 @@ body.skills-full .VPDoc,
   .skdp-ico { width: 56px; height: 56px; padding: 6px; }
   .vp-doc .skdp-name { font-size: 1.2rem; }
 }
+
+/* Skill 页：标签内的计数 */
+.skh-tab-n {
+  margin-left: 0.15rem;
+  font-size: 0.72rem;
+  opacity: 0.55;
+  font-variant-numeric: tabular-nums;
+}

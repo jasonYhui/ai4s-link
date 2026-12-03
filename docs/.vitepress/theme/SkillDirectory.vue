@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { skillRepos } from './skills'
+import { skillCategories, skillRepos } from './skills'
 
 type SortKey = 'all' | 'recent'
 type ViewKey = 'list' | 'grid'
@@ -12,11 +12,14 @@ const view = ref<ViewKey>('list')
 const category = ref<string>('全部分类')
 const source = ref<string>('所有来源')
 
-const CATEGORIES = ['全部分类', ...Array.from(new Set(skillRepos.map((s) => s.category)))]
 const SOURCES = ['所有来源', 'GitHub', '其他来源']
 
+function countOf(c: string) {
+  return skillRepos.filter((s) => s.category === c).length
+}
+
 /** 下拉菜单：一次只开一个 */
-type MenuKey = 'source' | 'category' | null
+type MenuKey = 'source' | null
 const openMenu = ref<MenuKey>(null)
 const rootEl = ref<HTMLElement | null>(null)
 
@@ -25,7 +28,6 @@ function toggleMenu(key: Exclude<MenuKey, null>) {
 }
 function pick(key: Exclude<MenuKey, null>, value: string) {
   if (key === 'source') source.value = value
-  if (key === 'category') category.value = value
   openMenu.value = null
 }
 function onDocClick(e: MouseEvent) {
@@ -61,29 +63,41 @@ const list = computed(() => {
 
     <div class="skh-bar">
       <div class="skh-tabs" role="tablist">
-        <button type="button" class="skh-tab" :class="{ 'is-active': sortBy === 'all' }" @click="sortBy = 'all'">
-          全部
+        <button
+          type="button"
+          class="skh-tab"
+          :class="{ 'is-active': category === '全部分类' }"
+          @click="category = '全部分类'"
+        >
+          全部 <span class="skh-tab-n">{{ skillRepos.length }}</span>
         </button>
-        <button type="button" class="skh-tab" :class="{ 'is-active': sortBy === 'recent' }" @click="sortBy = 'recent'">
-          最近更新
+        <button
+          v-for="c in skillCategories"
+          :key="c"
+          type="button"
+          class="skh-tab"
+          :class="{ 'is-active': category === c }"
+          @click="category = c"
+        >
+          {{ c }} <span class="skh-tab-n">{{ countOf(c) }}</span>
         </button>
       </div>
 
       <div class="skh-ctrl">
+        <button
+          type="button"
+          class="skh-select"
+          :title="'排序：' + (sortBy === 'all' ? '按 star' : '按最近更新')"
+          @click="sortBy = sortBy === 'all' ? 'recent' : 'all'"
+        >
+          {{ sortBy === 'all' ? '按 star 排序' : '按最近更新' }}
+        </button>
         <div class="skh-dd">
           <button type="button" class="skh-select" @click="toggleMenu('source')">
             {{ source }} <span class="skh-caret" />
           </button>
           <ul v-if="openMenu === 'source'" class="skh-menu">
             <li v-for="o in SOURCES" :key="o" :class="{ 'is-on': source === o }" @click="pick('source', o)">{{ o }}</li>
-          </ul>
-        </div>
-        <div class="skh-dd">
-          <button type="button" class="skh-select" @click="toggleMenu('category')">
-            {{ category }} <span class="skh-caret" />
-          </button>
-          <ul v-if="openMenu === 'category'" class="skh-menu">
-            <li v-for="o in CATEGORIES" :key="o" :class="{ 'is-on': category === o }" @click="pick('category', o)">{{ o }}</li>
           </ul>
         </div>
         <button type="button" class="skh-icon" aria-label="搜索" @click="($refs.searchInput as HTMLInputElement)?.focus()">
@@ -159,7 +173,7 @@ const list = computed(() => {
       </li>
     </ul>
 
-    <p v-else class="skh-empty">没有匹配的技能，换个筛选条件或关键词试试。</p>
+    <p v-else class="skh-empty">该分类下暂时没有 Skill，换个分类或关键词试试。</p>
 
     <p class="skh-note">
       star 与 fork 数为 2026-12-03 核对的量级参考；点任意一行跳到对应仓库。

@@ -4,14 +4,27 @@
  * 每条指向一个可直接安装/复制的 Agent Skill 集合，附仓库、star、许可证与图标。
  * star 核对于 2026-11-29，只作量级参考。
  */
+/** 学科分类：顺序即页面展示顺序 */
+export const skillCategories = [
+  '通用科研方法',
+  '数学与计算',
+  '物质与工程',
+  '地球与环境',
+  '生命与医学',
+  '社会科学',
+  '人文与艺术'
+] as const
+
+export type SkillCategory = (typeof skillCategories)[number]
+
 export interface SkillRepo {
   slug: string
   name: string
   repo: string
   /** 一句话定位（列表里的一行简介） */
   summary: string
-  /** 场景分类，用于筛选 */
-  category: '全流程' | '检索' | '写作' | '绘图' | '校验' | '交付'
+  /** 学科分类，用于筛选 */
+  category: SkillCategory
   /** 来源 */
   source: string
   covers: string[]
@@ -32,7 +45,7 @@ export const skillRepos: SkillRepo[] = [
     name: 'Academic Research Skills',
     repo: 'Imbad0202/academic-research-skills',
     summary: '研究—写作—评审—修订全流程，强调人工把关（human-in-the-loop）',
-    category: '全流程',
+    category: '通用科研方法',
     source: 'GitHub',
     covers: ['research → write → review → revise → finalize', '另有 Codex 专用版本', '面向 human-in-the-loop 设计'],
     excerpt: '面向学术研究的 Claude Code Skill 套件，覆盖从选题、研究到投稿的完整流程。README 给出的安装方式是先在插件市场添加仓库，再安装插件，然后可用 /ars-plan 以苏格拉底式对话梳理论文结构。',
@@ -47,7 +60,7 @@ export const skillRepos: SkillRepo[] = [
     name: 'Scientific Agent Skills',
     repo: 'K-Dense-AI/scientific-agent-skills',
     summary: '177 个科学技能 + 100+ 数据库，覆盖生物 / 化学 / 医学 / 药物发现，MIT 可商用',
-    category: '全流程',
+    category: '生命与医学',
     source: 'GitHub',
     covers: ['177 个经校验的科学技能', '100+ 科学数据库接入', '兼容 Cursor / Claude Code / Codex / Pi'],
     excerpt: '原 Claude Scientific Skills 更名而来，强调兼容开放的 Agent Skills 标准，不再绑定单一客户端。README 称其收录 177 个经校验的科学技能与 100+ 科学数据库连接，覆盖生物、化学、医学与药物发现。',
@@ -62,7 +75,7 @@ export const skillRepos: SkillRepo[] = [
     name: 'nature-skills',
     repo: 'Yuan1z0825/nature-skills',
     summary: '中文科研全流程技能库，从读文献到投稿返修，符合 Nature 系列表达与绘图规范',
-    category: '全流程',
+    category: '通用科研方法',
     source: 'GitHub',
     covers: ['符合 Nature 系列论文的学术表达', '科研绘图规范', '中文提示词，直接可用'],
     excerpt: '面向全球 AI 学者收录可复用科研技能，README 强调「真实问题解决、可验证工作流与可直接使用的科研产物」，并提供 npx skills、Claude Code、Codex、Chatbox 等多种安装方式。',
@@ -77,7 +90,7 @@ export const skillRepos: SkillRepo[] = [
     name: 'AI-Research-SKILLs',
     repo: 'Orchestra-Research/AI-Research-SKILLs',
     summary: 'AI 方向研究的 98 个细分技能，工程与实验组织一整套',
-    category: '全流程',
+    category: '数学与计算',
     source: 'GitHub',
     covers: ['AI 研究流程的细分拆解', '工程与实验组织', '可打包给任意模型使用'],
     excerpt: 'README 称其为「让 AI agent 自主开展 AI 研究、从想法到论文」的技能库，共 98 个技能，按 AutoResearch、想法生成、模型架构、微调、后训练、分布式训练、优化、推理、数据等分组。',
@@ -92,7 +105,7 @@ export const skillRepos: SkillRepo[] = [
     name: 'paper-search-mcp',
     repo: 'openags/paper-search-mcp',
     summary: '一个入口检索 20+ 学术来源并下载全文，MCP / CLI / Skills 三种形态',
-    category: '检索',
+    category: '通用科研方法',
     source: 'GitHub',
     covers: ['arXiv / PubMed 等 20+ 来源', 'MCP server、CLI 与 Skills 三种形态', '检索后直接下载全文'],
     excerpt: '一个用于从多个来源检索并下载学术论文的 MCP server。README 写明「免费优先」策略：优先使用开放与公共数据源，API key 作为提升稳定性或覆盖度的可选项，连接器可自行扩展。',
@@ -107,7 +120,7 @@ export const skillRepos: SkillRepo[] = [
     name: 'claude-scientific-writer',
     repo: 'K-Dense-AI/claude-scientific-writer',
     summary: '论文 / 基金 / 综述写作与引用验证',
-    category: '写作',
+    category: '通用科研方法',
     source: 'GitHub',
     covers: ['通用科学写作', '基金申请书', '综述与引用检查'],
     excerpt: '通用科学写作工具。README 提到配套的 K-Dense 平台提供端到端的科学写作、深度科学检索与高级图像生成能力。',
@@ -122,7 +135,7 @@ export const skillRepos: SkillRepo[] = [
     name: 'citation-check-skill',
     repo: 'serenakeyitan/citation-check-skill',
     summary: '阻断幻觉引用，数字级精度校验',
-    category: '校验',
+    category: '通用科研方法',
     source: 'GitHub',
     covers: ['检测不存在的引用', '核对作者、年份、期刊等字段', '轻量，可直接挂进工作流'],
     excerpt: 'README 的口号是「No citation → no output」：检测并阻断 LLM 输出中不存在或缺失的引用，面向研究、幻灯片与 Agent 流水线等对正确性敏感的场景。',
@@ -137,7 +150,7 @@ export const skillRepos: SkillRepo[] = [
     name: 'nature-figure',
     repo: 'jing1312/nature-figure-skill',
     summary: '投稿级科研图与论文示意图，支持对已有图直接修改',
-    category: '绘图',
+    category: '通用科研方法',
     source: 'GitHub',
     covers: ['按期刊要求出图', '支持对已有图直接修改', '示意图与结果图两类'],
     excerpt: 'README 给出两条路径：一是网页版 FigureForge，提供 22 个投稿级模板与 16 套配色，像做 PPT 一样拖拽；二是 Agent 工作流，从「图契约」到单一后端渲染，全自动出图。',
@@ -152,7 +165,7 @@ export const skillRepos: SkillRepo[] = [
     name: 'scientific-visual-skills',
     repo: '2023Anita/scientific-visual-skills',
     summary: '信息图 / 封面 / 机制图三类科研视觉',
-    category: '绘图',
+    category: '通用科研方法',
     source: 'GitHub',
     covers: ['科研信息图', '期刊封面视觉', '投稿级机制示意图'],
     excerpt: '面向 Codex / ChatGPT 图像工作流的科研视觉 Skill Pack，拆成三套：科研信息图、封面视觉、论文插图（含 Graphical Abstract、作用机制图、实验流程图等）。',
