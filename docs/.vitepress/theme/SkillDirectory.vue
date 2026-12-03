@@ -95,7 +95,10 @@ const list = computed(() => {
         <div class="skh-view" role="group" aria-label="视图">
           <button type="button" :class="{ 'is-active': view === 'list' }" aria-label="列表视图" @click="view = 'list'">
             <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
-              <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              <circle cx="3.6" cy="5" r="1.1" fill="currentColor" />
+              <circle cx="3.6" cy="10" r="1.1" fill="currentColor" />
+              <circle cx="3.6" cy="15" r="1.1" fill="currentColor" />
+              <path d="M7.2 5h9.2M7.2 10h9.2M7.2 15h9.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
             </svg>
           </button>
           <button type="button" :class="{ 'is-active': view === 'grid' }" aria-label="网格视图" @click="view = 'grid'">
