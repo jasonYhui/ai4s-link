@@ -19,7 +19,7 @@ function countOf(c: string) {
 }
 
 /** 下拉菜单：一次只开一个 */
-type MenuKey = 'source' | null
+type MenuKey = 'source' | 'category' | null
 const openMenu = ref<MenuKey>(null)
 const rootEl = ref<HTMLElement | null>(null)
 
@@ -28,6 +28,7 @@ function toggleMenu(key: Exclude<MenuKey, null>) {
 }
 function pick(key: Exclude<MenuKey, null>, value: string) {
   if (key === 'source') source.value = value
+  if (key === 'category') category.value = value
   openMenu.value = null
 }
 function onDocClick(e: MouseEvent) {
@@ -62,27 +63,6 @@ const list = computed(() => {
     <h1 class="skh-sr">全部技能</h1>
 
     <div class="skh-bar">
-      <div class="skh-tabs" role="tablist">
-        <button
-          type="button"
-          class="skh-tab"
-          :class="{ 'is-active': category === '全部分类' }"
-          @click="category = '全部分类'"
-        >
-          全部 <span class="skh-tab-n">{{ skillRepos.length }}</span>
-        </button>
-        <button
-          v-for="c in skillCategories"
-          :key="c"
-          type="button"
-          class="skh-tab"
-          :class="{ 'is-active': category === c }"
-          @click="category = c"
-        >
-          {{ c }} <span class="skh-tab-n">{{ countOf(c) }}</span>
-        </button>
-      </div>
-
       <div class="skh-ctrl">
         <button
           type="button"
@@ -99,6 +79,31 @@ const list = computed(() => {
           <ul v-if="openMenu === 'source'" class="skh-menu">
             <li v-for="o in SOURCES" :key="o" :class="{ 'is-on': source === o }" @click="pick('source', o)">{{ o }}</li>
           </ul>
+        </div>
+        <div class="skh-dd">
+          <button type="button" class="skh-select" @click="toggleMenu('category')">
+            {{ category === '全部分类' ? '所有场景分类' : category }}
+            <span class="skh-caret" :class="{ 'is-open': openMenu === 'category' }" />
+          </button>
+          <div v-if="openMenu === 'category'" class="skh-radio-panel">
+            <div class="skh-radio-head" @click="pick('category', '全部分类')">
+              <span class="skh-radio-dot is-on" />
+              <b>{{ category === '全部分类' ? '所有场景分类' : '全部分类' }}</b>
+              <span class="skh-radio-n">{{ skillRepos.length }}</span>
+            </div>
+            <ul class="skh-radio-list">
+              <li
+                v-for="o in skillCategories"
+                :key="o"
+                :class="{ 'is-on': category === o }"
+                @click="pick('category', o)"
+              >
+                <span class="skh-radio-dot" :class="{ 'is-on': category === o }" />
+                <span class="skh-radio-label">{{ o }}</span>
+                <span class="skh-radio-n">{{ countOf(o) }}</span>
+              </li>
+            </ul>
+          </div>
         </div>
         <button type="button" class="skh-icon" aria-label="搜索" @click="($refs.searchInput as HTMLInputElement)?.focus()">
           <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">

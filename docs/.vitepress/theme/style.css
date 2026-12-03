@@ -2564,3 +2564,58 @@ body.skills-full .VPDoc,
   .pick-hero-img { width: 100%; height: 180px; }
   .vp-doc .pick-list { grid-template-columns: 1fr; }
 }
+
+/* Skill 页：分类单选下拉（带圆点的面板） */
+.skh-caret.is-open { transform: rotate(180deg); }
+.skh-radio-panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 252px;
+  padding: 6px;
+  border: 1px solid var(--skh-line, rgba(60, 60, 67, 0.13));
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 14px 34px -18px rgba(0, 0, 0, 0.35);
+}
+.skh-radio-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 9px 10px 11px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(60, 60, 67, 0.1);
+  font-size: 0.82rem;
+  color: rgb(28, 28, 30);
+}
+.vp-doc .skh-radio-list { list-style: none; margin: 6px 0 0; padding: 0; }
+.vp-doc .skh-radio-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  color: rgba(0, 0, 0, 0.78);
+  cursor: pointer;
+}
+.vp-doc .skh-radio-list li::marker { content: ''; }
+.vp-doc .skh-radio-list li:hover { background: rgba(0, 0, 0, 0.04); }
+.vp-doc .skh-radio-list li.is-on { font-weight: 600; color: rgb(28, 28, 30); }
+.skh-radio-dot {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  border: 1.6px solid rgba(0, 0, 0, 0.32);
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.skh-radio-dot.is-on {
+  border-color: rgb(28, 28, 30);
+  background: rgb(28, 28, 30);
+  box-shadow: inset 0 0 0 3px #fff;
+}
+.skh-radio-label { flex: 1 1 auto; }
+.skh-radio-n { font-size: 0.72rem; color: rgba(0, 0, 0, 0.4); font-variant-numeric: tabular-nums; }
