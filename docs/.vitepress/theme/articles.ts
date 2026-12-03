@@ -24,6 +24,8 @@ export interface Article {
   summary: string
   /** 配图（原文插图或媒体头图）；没有则为空串 */
   image: string
+  /** 编辑推荐：置顶在推荐位 */
+  featured?: boolean
 }
 
 export const articleCategories = ['全部', '通用科研方法', '数学与计算', '物质与工程', '地球与环境', '生命与医学', '社会科学', '人文与艺术']
@@ -63,7 +65,8 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.04257',
     authors: 'Benjamin Holzschuh , Cristiana Diaconu , Yann Dreze , Louis Serrano , Maria Marchenko , Bernhard Stadlbauer , Quercus Hernández , Nathan Simpson , Léo Cotteleer',
     summary: '用基础模型替代耗时数小时到数天的显式有限元碰撞计算，目标是保留关键结构响应的同时大幅缩短周期。',
-    image: '/articles/2612.04257.png'
+    image: '/articles/2612.04257.png',
+    featured: true,
   },
   {
     slug: '2612-04348',
@@ -279,7 +282,8 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.03154',
     authors: 'Chengping Chai , Youngkyu Kim , Avigyan Chatterjee , Derek Rose , Qingkai Kong , Jason Randal Van Tuinen , Scott Stewart , Daniel Merl',
     summary: '把地震数据处理中异构软件与配置的协调封装成 MCP 工具生态，让 agent 能跑通端到端流程。',
-    image: '/articles/2612.03154.png'
+    image: '/articles/2612.03154.png',
+    featured: true,
   },
   {
     slug: '2612-03791',
@@ -363,7 +367,8 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.01303',
     authors: 'Binyao Guo , Honghui Du',
     summary: '训练小模型从英文问题描述直接生成地下水流动求解器，并用收敛阶等指标验证代码正确，而不只是「能跑」。',
-    image: '/articles/2612.01303.png'
+    image: '/articles/2612.01303.png',
+    featured: true,
   },
   {
     slug: '2612-02894',
@@ -375,7 +380,8 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.02894',
     authors: 'Ryan Kessler , Dmitry Taubinsky',
     summary: '给出统计框架，用模型预测作为辅助变量降低实验成本，并说明偏差与方差的条件。',
-    image: ''
+    image: '',
+    featured: true,
   },
   {
     slug: '2612-02884',
@@ -579,7 +585,8 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2611.35294',
     authors: 'Nicolas Innocenti',
     summary: '由 Claude 设计的最小缺失词算法比现有可获得的程序快一到两个数量级，作者同时讨论了这种「模型做算法设计」能否稳定复现。',
-    image: ''
+    image: '',
+    featured: true,
   },
   {
     slug: '2611-33740',

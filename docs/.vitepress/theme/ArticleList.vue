@@ -8,6 +8,7 @@ const keyword = ref('')
 const list = computed(() => {
   const kw = keyword.value.trim().toLowerCase()
   return articles
+    .filter((a) => (kw || activeCat.value !== '全部' ? true : !a.featured))
     .filter((a) => (activeCat.value === '全部' ? true : a.category === activeCat.value))
     .filter((a) => (!kw ? true : (a.title + a.originalTitle + a.summary + a.authors).toLowerCase().includes(kw)))
     .sort((a, b) => b.date.localeCompare(a.date))
@@ -22,6 +23,13 @@ const counts = computed(() => {
   for (const a of articles) m[a.category] = (m[a.category] || 0) + 1
   return m
 })
+
+/** 推荐位：编辑挑的 5 条，按日期倒序 */
+const featured = computed(() =>
+  articles.filter((a) => a.featured).sort((a, b) => b.date.localeCompare(a.date))
+)
+const hero = computed(() => featured.value[0])
+const secondary = computed(() => featured.value.slice(1))
 
 /** 按日期分组，形成信息流 */
 const grouped = computed(() => {
@@ -63,6 +71,48 @@ function fmt(d: string) {
         <input v-model="keyword" type="search" placeholder="搜索标题、摘要或作者…" />
       </label>
     </div>
+
+    <section v-if="hero && activeCat === '全部' && !keyword" class="pick" aria-label="编辑推荐">
+      <div class="pick-head">
+        <h2 class="pick-title">编辑推荐</h2>
+        <span class="pick-hint">从这批里挑出方法最实、最值得先看的几条</span>
+      </div>
+
+      <a class="pick-hero" :href="hero.originalUrl" target="_blank" rel="noopener">
+        <div v-if="hero.image" class="pick-hero-img">
+          <img :src="hero.image" :alt="hero.title" loading="lazy" />
+        </div>
+        <div class="pick-hero-body">
+          <div class="pick-meta">
+            <span class="pick-badge">今日首选</span>
+            <span class="feed-chip">{{ hero.category }}</span>
+            <span class="feed-src">{{ hero.source }} · {{ hero.date }}</span>
+          </div>
+          <h3 class="pick-hero-title">{{ hero.title }}</h3>
+          <p class="pick-en">{{ hero.originalTitle }}</p>
+          <p class="pick-sum">{{ hero.summary }}</p>
+          <p class="pick-foot">{{ hero.authors }}</p>
+        </div>
+      </a>
+
+      <ul class="pick-list">
+        <li v-for="a in secondary" :key="a.slug" class="pick-item">
+          <a class="pick-card" :href="a.originalUrl" target="_blank" rel="noopener">
+            <div v-if="a.image" class="pick-thumb">
+              <img :src="a.image" :alt="a.title" loading="lazy" />
+            </div>
+            <div class="pick-card-body">
+              <div class="pick-meta">
+                <span class="feed-chip">{{ a.category }}</span>
+                <span class="feed-src">{{ a.date }}</span>
+              </div>
+              <h4 class="pick-card-title">{{ a.title }}</h4>
+              <p class="pick-card-sum">{{ a.summary }}</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </section>
 
     <div v-for="[date, items] in grouped" :key="date" class="feed-day">
       <div class="feed-day-label"><span>{{ fmt(date) }}</span></div>
