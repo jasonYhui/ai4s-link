@@ -1,98 +1,179 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { skillRepos } from './skills'
 
-const ALL_CATEGORIES = ['全部', '全流程', '检索', '写作', '绘图', '校验', '交付'] as const
-const activeCat = ref<string>('全部')
-const keyword = ref('')
+type SortKey = 'all' | 'recent'
+type ViewKey = 'list' | 'grid'
 
-/** 计数为 0 的分类不显示，避免点进去一片空白 */
-const CATEGORIES = computed(() =>
-  ALL_CATEGORIES.filter(
-    (c) => c === '全部' || skillRepos.some((s) => s.category === c)
-  )
-)
+const sortBy = ref<SortKey>('all')
+const keyword = ref('')
+const view = ref<ViewKey>('list')
+
+const category = ref<string>('全部分类')
+const license = ref<string>('不限许可')
+const source = ref<string>('所有来源')
+
+const CATEGORIES = ['全部分类', ...Array.from(new Set(skillRepos.map((s) => s.category)))]
+const LICENSES = ['不限许可', ...Array.from(new Set(skillRepos.map((s) => s.license)))]
+const SOURCES = ['所有来源', 'GitHub']
+
+/** 下拉菜单：一次只开一个 */
+type MenuKey = 'source' | 'category' | 'license' | null
+const openMenu = ref<MenuKey>(null)
+const rootEl = ref<HTMLElement | null>(null)
+
+function toggleMenu(key: Exclude<MenuKey, null>) {
+  openMenu.value = openMenu.value === key ? null : key
+}
+function pick(key: Exclude<MenuKey, null>, value: string) {
+  if (key === 'source') source.value = value
+  if (key === 'category') category.value = value
+  if (key === 'license') license.value = value
+  openMenu.value = null
+}
+function onDocClick(e: MouseEvent) {
+  if (rootEl.value && !rootEl.value.contains(e.target as Node)) openMenu.value = null
+}
+onMounted(() => document.addEventListener('click', onDocClick))
+onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
 
 const list = computed(() => {
   const kw = keyword.value.trim().toLowerCase()
-  return skillRepos
-    .filter((s) => (activeCat.value === '全部' ? true : s.category === activeCat.value))
-    .filter((s) =>
-      !kw
-        ? true
-        : [s.name, s.repo, s.summary, s.covers.join(' '), s.category].join(' ').toLowerCase().includes(kw)
+  let arr = skillRepos.filter((s) => (category.value === '全部分类' ? true : s.category === category.value))
+  if (license.value !== '不限许可') arr = arr.filter((s) => s.license === license.value)
+  if (kw) {
+    arr = arr.filter((s) =>
+      [s.name, s.repo, s.summary, s.covers.join(' '), s.category].join(' ').toLowerCase().includes(kw)
     )
-    .sort((a, b) => b.stars - a.stars)
+  }
+  return [...arr]
+    .sort((a, b) => (sortBy.value === 'recent' ? b.pushed.localeCompare(a.pushed) : b.stars - a.stars))
     .map((s) => ({
       ...s,
-      starsText: s.stars >= 10000 ? `${(s.stars / 10000).toFixed(1)} 万` : s.stars.toLocaleString('en-US')
+      starsText: s.stars >= 10000 ? `${(s.stars / 10000).toFixed(1)} 万` : s.stars.toLocaleString('en-US'),
+      forksText: s.forks >= 10000 ? `${(s.forks / 10000).toFixed(1)} 万` : s.forks.toLocaleString('en-US')
     }))
 })
-
-function count(cat: string) {
-  return cat === '全部' ? skillRepos.length : skillRepos.filter((s) => s.category === cat).length
-}
-function starText(n: number) {
-  return n >= 10000 ? `${(n / 10000).toFixed(1)} 万` : n.toLocaleString('en-US')
-}
 </script>
 
 <template>
-  <section class="skd" aria-label="Skill 目录">
-    <!-- 视觉上不显示标题，保留给屏幕阅读器与搜索引擎 -->
-    <h1 class="skd-sr-only">全部技能</h1>
+  <section ref="rootEl" class="skh" aria-label="Skill 目录">
+    <header class="skh-head">
+      <h1 class="skh-title">全部技能</h1>
+      <p class="skh-sub">快速发现科研技能，让 AI 从通用走向专用 · 共 {{ skillRepos.length }} 个技能库</p>
+    </header>
 
-    <div class="skd-bars">
-      <div class="skd-tabs" role="tablist">
-        <button
-          v-for="c in CATEGORIES"
-          :key="c"
-          type="button"
-          role="tab"
-          class="skd-tab"
-          :class="{ 'is-active': activeCat === c }"
-          :aria-selected="activeCat === c"
-          @click="activeCat = c"
-        >
-          {{ c }}<span class="skd-tab-count">{{ count(c) }}</span>
+    <div class="skh-bar">
+      <div class="skh-tabs" role="tablist">
+        <button type="button" class="skh-tab" :class="{ 'is-active': sortBy === 'all' }" @click="sortBy = 'all'">
+          全部
+        </button>
+        <button type="button" class="skh-tab" :class="{ 'is-active': sortBy === 'recent' }" @click="sortBy = 'recent'">
+          最近更新
         </button>
       </div>
-      <div class="skd-filters">
-        <span class="skd-filter">按 star 排序</span>
+
+      <div class="skh-ctrl">
+        <div class="skh-dd">
+          <button type="button" class="skh-select" @click="toggleMenu('source')">
+            {{ source }} <span class="skh-caret" />
+          </button>
+          <ul v-if="openMenu === 'source'" class="skh-menu">
+            <li v-for="o in SOURCES" :key="o" :class="{ 'is-on': source === o }" @click="pick('source', o)">{{ o }}</li>
+          </ul>
+        </div>
+        <div class="skh-dd">
+          <button type="button" class="skh-select" @click="toggleMenu('category')">
+            {{ category }} <span class="skh-caret" />
+          </button>
+          <ul v-if="openMenu === 'category'" class="skh-menu">
+            <li v-for="o in CATEGORIES" :key="o" :class="{ 'is-on': category === o }" @click="pick('category', o)">{{ o }}</li>
+          </ul>
+        </div>
+        <div class="skh-dd">
+          <button type="button" class="skh-select" @click="toggleMenu('license')">
+            {{ license }} <span class="skh-caret" />
+          </button>
+          <ul v-if="openMenu === 'license'" class="skh-menu">
+            <li v-for="o in LICENSES" :key="o" :class="{ 'is-on': license === o }" @click="pick('license', o)">{{ o }}</li>
+          </ul>
+        </div>
+        <button type="button" class="skh-icon" aria-label="搜索" @click="($refs.searchInput as HTMLInputElement)?.focus()">
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M13.5 13.5 18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+        <div class="skh-view" role="group" aria-label="视图">
+          <button type="button" :class="{ 'is-active': view === 'list' }" aria-label="列表视图" @click="view = 'list'">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </button>
+          <button type="button" :class="{ 'is-active': view === 'grid' }" aria-label="网格视图" @click="view = 'grid'">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <rect x="3" y="3" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <rect x="11" y="3" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <rect x="3" y="11" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <rect x="11" y="11" width="6" height="6" rx="1" fill="none" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
 
-    <label class="skd-search">
-      <span class="skd-search-icon" aria-hidden="true">⌕</span>
-      <input v-model="keyword" type="search" placeholder="搜索技能名称、描述或关键词…" />
+    <label class="skh-search">
+      <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+        <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6" />
+        <path d="M13.5 13.5 18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <input ref="searchInput" v-model="keyword" type="search" placeholder="搜索技能名称、描述或关键词…" />
     </label>
 
-    <ul v-if="list.length" class="skd-list">
-      <li v-for="s in list" :key="s.repo" class="skd-item">
-        <a class="skd-link" :href="`https://github.com/${s.repo}`" target="_blank" rel="noopener">
-          <img class="skd-icon" :src="`/logos/${s.slug}.png`" :alt="s.name" width="48" height="48" loading="lazy" />
-          <div class="skd-main">
-            <div class="skd-name-row">
-              <strong class="skd-name">{{ s.name }}</strong>
-              <span class="skd-verified" title="仓库已核实">✓</span>
-              <span class="skd-chip">{{ s.category }}</span>
-              <span class="skd-chip skd-chip--lic">{{ s.license }}</span>
+    <ul v-if="list.length && view === 'list'" class="skh-list">
+      <li v-for="s in list" :key="s.repo" class="skh-item">
+        <a class="skh-row" :href="`https://github.com/${s.repo}`" target="_blank" rel="noopener">
+          <img class="skh-ico" :src="`/logos/${s.slug}.png`" :alt="s.name" width="48" height="48" loading="lazy" />
+          <div class="skh-body">
+            <div class="skh-name-row">
+              <span class="skh-name">{{ s.name }}</span>
+              <span class="skh-check" title="仓库已核实">✓</span>
+              <span class="skh-chip">{{ s.category }}</span>
+              <span class="skh-chip skh-chip--lic">{{ s.license }}</span>
             </div>
-            <p class="skd-desc">{{ s.summary }}</p>
-            <p class="skd-repo">{{ s.repo }}</p>
+            <p class="skh-desc">{{ s.summary }}</p>
           </div>
-          <div class="skd-meta">
-            <span class="skd-meta-item" title="GitHub star">★ {{ s.starsText }}</span>
-            <span class="skd-source">{{ s.source }}</span>
+          <div class="skh-meta">
+            <span class="skh-star" title="GitHub star">☆ {{ s.starsText }}</span>
+            <span class="skh-fork" title="GitHub fork">⑂ {{ s.forksText }}</span>
+            <span class="skh-src">GitHub</span>
           </div>
         </a>
       </li>
     </ul>
 
-    <p v-else class="skd-empty">没有匹配的技能，换个关键词试试。</p>
+    <ul v-else-if="list.length" class="skh-grid">
+      <li v-for="s in list" :key="s.repo" class="skh-card">
+        <a :href="`https://github.com/${s.repo}`" target="_blank" rel="noopener">
+          <img class="skh-ico" :src="`/logos/${s.slug}.png`" :alt="s.name" width="40" height="40" loading="lazy" />
+          <div class="skh-name-row">
+            <span class="skh-name">{{ s.name }}</span>
+            <span class="skh-check">✓</span>
+          </div>
+          <span class="skh-chip">{{ s.category }}</span>
+          <p class="skh-desc">{{ s.summary }}</p>
+          <div class="skh-meta">
+            <span class="skh-star">☆ {{ s.starsText }}</span>
+            <span class="skh-src">GitHub</span>
+          </div>
+        </a>
+      </li>
+    </ul>
 
-    <p class="skd-note">
-      star 与许可证核对于 2026-11-29，只作量级参考。点任意一行跳到对应仓库。
+    <p v-else class="skh-empty">没有匹配的技能，换个筛选条件或关键词试试。</p>
+
+    <p class="skh-note">
+      star 与 fork 数为 2026-12-03 核对的量级参考；点任意一行跳到对应仓库。
     </p>
   </section>
 </template>
