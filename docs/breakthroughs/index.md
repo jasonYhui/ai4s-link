@@ -1,5 +1,5 @@
 ---
-title: 最新突破
+title: 突破
 description: AI4S 重大突破时间线，按时间倒序整理，从 AlphaFold 2 到 AlphaEvolve，每条附可核实的出处
 aside: false
 ---

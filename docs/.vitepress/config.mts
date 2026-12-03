@@ -45,7 +45,7 @@ export default defineConfig({
     // 所以这里只列资源库之外的新模块与站外入口
     nav: [
       { text: 'Skill', link: '/skills/' },
-      { text: '最新突破', link: '/breakthroughs/' },
+      { text: '突破', link: '/breakthroughs/' },
       { text: '文章', link: '/articles/' },
       { text: '人物图谱', link: '/people/' },
       { text: '会议', link: '/conferences/' },
