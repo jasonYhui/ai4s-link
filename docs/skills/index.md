@@ -2,6 +2,7 @@
 title: Skill
 description: 可复用的 AI 科研技能：第三方 Skill 库索引与本站整理的提示词
 aside: false
+pageClass: skills-full
 ---
 
 <SkillDirectory />
