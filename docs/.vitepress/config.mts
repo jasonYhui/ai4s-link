@@ -44,10 +44,10 @@ export default defineConfig({
     // 导航靠右显示：首页本身就是资源库（回资源库点左上角 logo），
     // 所以这里只列资源库之外的新模块与站外入口
     nav: [
+      { text: 'Skill', link: '/skills/' },
       { text: '最新突破', link: '/breakthroughs/' },
       { text: '文章', link: '/articles/' },
       { text: '人物图谱', link: '/people/' },
-      { text: 'Skill', link: '/skills/' },
       { text: '会议', link: '/conferences/' },
       {
         text: '论坛',
