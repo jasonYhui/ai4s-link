@@ -15,7 +15,7 @@ const source = ref<string>('所有来源')
 
 const CATEGORIES = ['全部分类', ...Array.from(new Set(skillRepos.map((s) => s.category)))]
 const LICENSES = ['不限许可', ...Array.from(new Set(skillRepos.map((s) => s.license)))]
-const SOURCES = ['所有来源', 'GitHub']
+const SOURCES = ['所有来源', 'GitHub', '其他来源']
 
 /** 下拉菜单：一次只开一个 */
 type MenuKey = 'source' | 'category' | 'license' | null
@@ -41,6 +41,8 @@ const list = computed(() => {
   const kw = keyword.value.trim().toLowerCase()
   let arr = skillRepos.filter((s) => (category.value === '全部分类' ? true : s.category === category.value))
   if (license.value !== '不限许可') arr = arr.filter((s) => s.license === license.value)
+  if (source.value === 'GitHub') arr = arr.filter((s) => s.source === 'GitHub')
+  if (source.value === '其他来源') arr = arr.filter((s) => s.source !== 'GitHub')
   if (kw) {
     arr = arr.filter((s) =>
       [s.name, s.repo, s.summary, s.covers.join(' '), s.category].join(' ').toLowerCase().includes(kw)
@@ -144,7 +146,7 @@ const list = computed(() => {
           <div class="skh-meta">
             <span class="skh-star" title="GitHub star">☆ {{ s.starsText }}</span>
             <span class="skh-fork" title="GitHub fork">⑂ {{ s.forksText }}</span>
-            <span class="skh-src">GitHub</span>
+            <span class="skh-src">{{ s.source }}</span>
           </div>
         </a>
       </li>
@@ -162,7 +164,7 @@ const list = computed(() => {
           <p class="skh-desc">{{ s.summary }}</p>
           <div class="skh-meta">
             <span class="skh-star">☆ {{ s.starsText }}</span>
-            <span class="skh-src">GitHub</span>
+            <span class="skh-src">{{ s.source }}</span>
           </div>
         </a>
       </li>
