@@ -15,6 +15,8 @@ export interface SkillRepo {
   /** 来源 */
   source: string
   covers: string[]
+  /** 官方 README 开头的中文转述（页面上会标注来源） */
+  excerpt: string
   stars: number
   /** fork 数，作为「被取用」的可核实指标 */
   forks: number
@@ -33,6 +35,7 @@ export const skillRepos: SkillRepo[] = [
     category: '全流程',
     source: 'GitHub',
     covers: ['research → write → review → revise → finalize', '另有 Codex 专用版本', '面向 human-in-the-loop 设计'],
+    excerpt: '面向学术研究的 Claude Code Skill 套件，覆盖从选题、研究到投稿的完整流程。README 给出的安装方式是先在插件市场添加仓库，再安装插件，然后可用 /ars-plan 以苏格拉底式对话梳理论文结构。',
     stars: 59520,
     forks: 4521,
     pushed: '2026-12-02',
@@ -47,6 +50,7 @@ export const skillRepos: SkillRepo[] = [
     category: '全流程',
     source: 'GitHub',
     covers: ['177 个经校验的科学技能', '100+ 科学数据库接入', '兼容 Cursor / Claude Code / Codex / Pi'],
+    excerpt: '原 Claude Scientific Skills 更名而来，强调兼容开放的 Agent Skills 标准，不再绑定单一客户端。README 称其收录 177 个经校验的科学技能与 100+ 科学数据库连接，覆盖生物、化学、医学与药物发现。',
     stars: 59419,
     forks: 5178,
     pushed: '2026-11-30',
@@ -61,6 +65,7 @@ export const skillRepos: SkillRepo[] = [
     category: '全流程',
     source: 'GitHub',
     covers: ['符合 Nature 系列论文的学术表达', '科研绘图规范', '中文提示词，直接可用'],
+    excerpt: '面向全球 AI 学者收录可复用科研技能，README 强调「真实问题解决、可验证工作流与可直接使用的科研产物」，并提供 npx skills、Claude Code、Codex、Chatbox 等多种安装方式。',
     stars: 56024,
     forks: 2882,
     pushed: '2026-12-02',
@@ -75,6 +80,7 @@ export const skillRepos: SkillRepo[] = [
     category: '全流程',
     source: 'GitHub',
     covers: ['AI 研究流程的细分拆解', '工程与实验组织', '可打包给任意模型使用'],
+    excerpt: 'README 称其为「让 AI agent 自主开展 AI 研究、从想法到论文」的技能库，共 98 个技能，按 AutoResearch、想法生成、模型架构、微调、后训练、分布式训练、优化、推理、数据等分组。',
     stars: 14993,
     forks: 1033,
     pushed: '2026-10-11',
@@ -89,6 +95,7 @@ export const skillRepos: SkillRepo[] = [
     category: '检索',
     source: 'GitHub',
     covers: ['arXiv / PubMed 等 20+ 来源', 'MCP server、CLI 与 Skills 三种形态', '检索后直接下载全文'],
+    excerpt: '一个用于从多个来源检索并下载学术论文的 MCP server。README 写明「免费优先」策略：优先使用开放与公共数据源，API key 作为提升稳定性或覆盖度的可选项，连接器可自行扩展。',
     stars: 3256,
     forks: 315,
     pushed: '2026-10-02',
@@ -103,6 +110,7 @@ export const skillRepos: SkillRepo[] = [
     category: '写作',
     source: 'GitHub',
     covers: ['通用科学写作', '基金申请书', '综述与引用检查'],
+    excerpt: '通用科学写作工具。README 提到配套的 K-Dense 平台提供端到端的科学写作、深度科学检索与高级图像生成能力。',
     stars: 2621,
     forks: 306,
     pushed: '2026-11-11',
@@ -117,6 +125,7 @@ export const skillRepos: SkillRepo[] = [
     category: '校验',
     source: 'GitHub',
     covers: ['检测不存在的引用', '核对作者、年份、期刊等字段', '轻量，可直接挂进工作流'],
+    excerpt: 'README 的口号是「No citation → no output」：检测并阻断 LLM 输出中不存在或缺失的引用，面向研究、幻灯片与 Agent 流水线等对正确性敏感的场景。',
     stars: 277,
     forks: 18,
     pushed: '2026-01-26',
@@ -131,6 +140,7 @@ export const skillRepos: SkillRepo[] = [
     category: '绘图',
     source: 'GitHub',
     covers: ['按期刊要求出图', '支持对已有图直接修改', '示意图与结果图两类'],
+    excerpt: 'README 给出两条路径：一是网页版 FigureForge，提供 22 个投稿级模板与 16 套配色，像做 PPT 一样拖拽；二是 Agent 工作流，从「图契约」到单一后端渲染，全自动出图。',
     stars: 263,
     forks: 8,
     pushed: '2026-11-05',
@@ -145,6 +155,7 @@ export const skillRepos: SkillRepo[] = [
     category: '绘图',
     source: 'GitHub',
     covers: ['科研信息图', '期刊封面视觉', '投稿级机制示意图'],
+    excerpt: '面向 Codex / ChatGPT 图像工作流的科研视觉 Skill Pack，拆成三套：科研信息图、封面视觉、论文插图（含 Graphical Abstract、作用机制图、实验流程图等）。',
     stars: 23,
     forks: 5,
     pushed: '2026-09-30',

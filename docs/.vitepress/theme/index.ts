@@ -6,6 +6,7 @@ import BreakthroughTimeline from './BreakthroughTimeline.vue'
 import ArticleList from './ArticleList.vue'
 import PeopleGraph from './PeopleGraph.vue'
 import SkillDirectory from './SkillDirectory.vue'
+import SkillDetail from './SkillDetail.vue'
 import Discuss from './Discuss.vue'
 import ResourceHeader from './ResourceHeader.vue'
 import ResourceList from './ResourceList.vue'
@@ -27,6 +28,8 @@ export default {
     app.component('PeopleGraph', PeopleGraph)
     // 第三方 Skill 库索引
     app.component('SkillDirectory', SkillDirectory)
+    // Skill 详情页
+    app.component('SkillDetail', SkillDetail)
   },
   Layout() {
     return h(DefaultTheme.Layout, null, {

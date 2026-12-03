@@ -123,7 +123,7 @@ const list = computed(() => {
 
     <ul v-if="list.length && view === 'list'" class="skh-list">
       <li v-for="s in list" :key="s.repo" class="skh-item">
-        <a class="skh-row" :href="`https://github.com/${s.repo}`" target="_blank" rel="noopener">
+        <a class="skh-row" :href="`/skills/${s.slug}`">
           <img class="skh-ico" :src="`/logos/${s.slug}.png`" :alt="s.name" width="48" height="48" loading="lazy" />
           <div class="skh-body">
             <div class="skh-name-row">
@@ -145,7 +145,7 @@ const list = computed(() => {
 
     <ul v-else-if="list.length" class="skh-grid">
       <li v-for="s in list" :key="s.repo" class="skh-card">
-        <a :href="`https://github.com/${s.repo}`" target="_blank" rel="noopener">
+        <a :href="`/skills/${s.slug}`">
           <img class="skh-ico" :src="`/logos/${s.slug}.png`" :alt="s.name" width="40" height="40" loading="lazy" />
           <div class="skh-name-row">
             <span class="skh-name">{{ s.name }}</span>
