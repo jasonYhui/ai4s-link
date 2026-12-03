@@ -20,7 +20,3 @@ pageClass: skills-full
 - **GitHub Issue**（直接给仓库地址）：[提交](https://github.com/jasonYhui/ai4s-link/issues/new)
 
 标题带 `[Skill]` 前缀，附仓库地址与一句话说明。
-
-## 验证日期
-
-2026-12-03（9 个第三方 Skill 库的 star、fork 与许可证）
