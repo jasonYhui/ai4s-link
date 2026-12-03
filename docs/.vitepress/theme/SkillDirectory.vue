@@ -10,15 +10,13 @@ const keyword = ref('')
 const view = ref<ViewKey>('list')
 
 const category = ref<string>('全部分类')
-const license = ref<string>('不限许可')
 const source = ref<string>('所有来源')
 
 const CATEGORIES = ['全部分类', ...Array.from(new Set(skillRepos.map((s) => s.category)))]
-const LICENSES = ['不限许可', ...Array.from(new Set(skillRepos.map((s) => s.license)))]
 const SOURCES = ['所有来源', 'GitHub', '其他来源']
 
 /** 下拉菜单：一次只开一个 */
-type MenuKey = 'source' | 'category' | 'license' | null
+type MenuKey = 'source' | 'category' | null
 const openMenu = ref<MenuKey>(null)
 const rootEl = ref<HTMLElement | null>(null)
 
@@ -28,7 +26,6 @@ function toggleMenu(key: Exclude<MenuKey, null>) {
 function pick(key: Exclude<MenuKey, null>, value: string) {
   if (key === 'source') source.value = value
   if (key === 'category') category.value = value
-  if (key === 'license') license.value = value
   openMenu.value = null
 }
 function onDocClick(e: MouseEvent) {
@@ -40,7 +37,6 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
 const list = computed(() => {
   const kw = keyword.value.trim().toLowerCase()
   let arr = skillRepos.filter((s) => (category.value === '全部分类' ? true : s.category === category.value))
-  if (license.value !== '不限许可') arr = arr.filter((s) => s.license === license.value)
   if (source.value === 'GitHub') arr = arr.filter((s) => s.source === 'GitHub')
   if (source.value === '其他来源') arr = arr.filter((s) => s.source !== 'GitHub')
   if (kw) {
@@ -88,14 +84,6 @@ const list = computed(() => {
           </button>
           <ul v-if="openMenu === 'category'" class="skh-menu">
             <li v-for="o in CATEGORIES" :key="o" :class="{ 'is-on': category === o }" @click="pick('category', o)">{{ o }}</li>
-          </ul>
-        </div>
-        <div class="skh-dd">
-          <button type="button" class="skh-select" @click="toggleMenu('license')">
-            {{ license }} <span class="skh-caret" />
-          </button>
-          <ul v-if="openMenu === 'license'" class="skh-menu">
-            <li v-for="o in LICENSES" :key="o" :class="{ 'is-on': license === o }" @click="pick('license', o)">{{ o }}</li>
           </ul>
         </div>
         <button type="button" class="skh-icon" aria-label="搜索" @click="($refs.searchInput as HTMLInputElement)?.focus()">
