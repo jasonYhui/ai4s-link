@@ -27,9 +27,7 @@ const forksText = computed(() => {
     <header class="skdp-head">
       <img class="skdp-ico" :src="`/logos/${s.slug}.png`" :alt="s.name" width="72" height="72" />
       <div class="skdp-info">
-        <h1 class="skdp-name">
-          {{ s.name }}<span class="skdp-check" title="仓库已核实">✓</span>
-        </h1>
+        <h1 class="skdp-name">{{ s.name }}</h1>
         <p class="skdp-repo">@{{ s.repo }}</p>
         <div class="skdp-chips">
           <span class="skdp-chip">{{ s.category }}</span>

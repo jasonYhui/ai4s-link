@@ -2100,17 +2100,6 @@
   font-weight: 600;
   color: rgb(28, 28, 30);
 }
-.skh-check {
-  display: inline-grid;
-  place-items: center;
-  width: 15px;
-  height: 15px;
-  border-radius: 50%;
-  background: #2f6fed;
-  color: #fff;
-  font-size: 0.6rem;
-  line-height: 1;
-}
 .skh-chip {
   padding: 1px 6px;
   border: 1px solid var(--skh-line);
@@ -2257,16 +2246,6 @@ body.skills-full .VPDoc,
   font-weight: 700;
   line-height: 1.35;
   color: var(--vp-c-text-1);
-}
-.skdp-check {
-  display: inline-grid;
-  place-items: center;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: #2f6fed;
-  color: #fff;
-  font-size: 0.66rem;
 }
 .skdp-repo { margin: 0 0 0.45rem; font-size: 0.8rem; color: var(--vp-c-text-3); }
 .skdp-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.5rem; }

@@ -128,7 +128,6 @@ const list = computed(() => {
           <div class="skh-body">
             <div class="skh-name-row">
               <span class="skh-name">{{ s.name }}</span>
-              <span class="skh-check" title="仓库已核实">✓</span>
               <span class="skh-chip">{{ s.category }}</span>
               <span class="skh-chip skh-chip--lic">{{ s.license }}</span>
             </div>
@@ -149,7 +148,6 @@ const list = computed(() => {
           <img class="skh-ico" :src="`/logos/${s.slug}.png`" :alt="s.name" width="40" height="40" loading="lazy" />
           <div class="skh-name-row">
             <span class="skh-name">{{ s.name }}</span>
-            <span class="skh-check">✓</span>
           </div>
           <span class="skh-chip">{{ s.category }}</span>
           <p class="skh-desc">{{ s.summary }}</p>
