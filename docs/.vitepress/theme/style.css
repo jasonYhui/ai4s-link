@@ -1888,35 +1888,23 @@
    Skill 目录（结构复刻 SkillHub：标题行 / 胶囊标签 / 下拉筛选 / 搜索 / 列表）
    ------------------------------------------------------------------ */
 .skh {
-  margin: 1.2rem 0 2.4rem;
+  margin: 0 0 2.4rem;
   color: rgb(28, 28, 30);
   --skh-line: rgba(60, 60, 67, 0.13);
   --skh-quiet: rgba(0, 0, 0, 0.55);
   --skh-weak: rgba(0, 0, 0, 0.38);
 }
-.skh-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.8rem;
-  margin-bottom: 1.5rem;
-}
-.vp-doc .skh-title {
-  margin: 0;
+/* 只在无障碍树里存在的标题 */
+.skh-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   padding: 0;
-  border: none;
-  font-size: 2rem;
-  line-height: 1.4;
-  font-weight: 500;
-  letter-spacing: 0;
-  color: rgb(28, 28, 30);
-}
-.skh-sub {
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.6;
-  font-weight: 500;
-  color: var(--skh-quiet);
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* 标签 + 右侧控件 */
@@ -2188,4 +2176,17 @@ body.skills-full .content-container,
 body.skills-full .vp-doc,
 .skills-full .vp-doc {
   max-width: none;
+}
+
+
+/* Skill 目录页：去掉标题后把内容整体上移 */
+body.skills-full .VPDoc,
+.skills-full .VPDoc {
+  padding-top: 20px !important;
+}
+@media (min-width: 768px) {
+  body.skills-full .VPDoc,
+  .skills-full .VPDoc {
+    padding-top: 20px !important;
+  }
 }

@@ -58,10 +58,8 @@ const list = computed(() => {
 
 <template>
   <section ref="rootEl" class="skh" aria-label="Skill 目录">
-    <header class="skh-head">
-      <h1 class="skh-title">全部技能</h1>
-      <p class="skh-sub">快速发现科研技能，让 AI 从通用走向专用 · 共 {{ skillRepos.length }} 个技能库</p>
-    </header>
+    <!-- 视觉上不显示标题，保留给屏幕阅读器与搜索引擎 -->
+    <h1 class="skh-sr">全部技能</h1>
 
     <div class="skh-bar">
       <div class="skh-tabs" role="tablist">
