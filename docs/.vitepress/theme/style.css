@@ -2332,3 +2332,11 @@ body.skills-full .VPDoc,
   opacity: 0.55;
   font-variant-numeric: tabular-nums;
 }
+
+/* 仓库原始英文简介 */
+.skdp-en {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem !important;
+  line-height: 1.7 !important;
+  color: var(--vp-c-text-2) !important;
+}

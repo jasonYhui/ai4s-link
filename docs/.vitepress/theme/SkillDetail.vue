@@ -55,18 +55,27 @@ const forksText = computed(() => {
       <p>{{ s.summary }}</p>
     </section>
 
-    <section class="skdp-block">
+    <section v-if="s.covers && s.covers.length" class="skdp-block">
       <h2>覆盖范围</h2>
       <ul>
         <li v-for="c in s.covers" :key="c">{{ c }}</li>
       </ul>
     </section>
 
-    <section class="skdp-block">
+    <section v-if="s.excerpt" class="skdp-block">
       <h2>官方说明</h2>
       <blockquote>{{ s.excerpt }}</blockquote>
       <p class="skdp-src">
         以上为仓库 README 的中文转述，原文见
+        <a :href="`https://github.com/${s.repo}`" target="_blank" rel="noopener">{{ s.repo }}</a>。
+      </p>
+    </section>
+
+    <section v-else-if="(s as any).descEn" class="skdp-block">
+      <h2>仓库原始简介</h2>
+      <blockquote class="skdp-en">{{ (s as any).descEn }}</blockquote>
+      <p class="skdp-src">
+        该条目尚未做中文精读，以上为仓库英文简介原文，未翻译以免失真；完整说明见
         <a :href="`https://github.com/${s.repo}`" target="_blank" rel="noopener">{{ s.repo }}</a>。
       </p>
     </section>
@@ -80,7 +89,7 @@ const forksText = computed(() => {
       </ol>
     </section>
 
-    <section class="skdp-block">
+    <section v-if="s.caveat" class="skdp-block">
       <h2>注意</h2>
       <p class="skdp-caveat">{{ s.caveat }}</p>
     </section>

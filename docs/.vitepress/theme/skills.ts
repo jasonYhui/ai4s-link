@@ -1,3 +1,5 @@
+import { moreSkills } from './skills-more'
+
 /**
  * 第三方 Skill 库索引
  *
@@ -27,9 +29,9 @@ export interface SkillRepo {
   category: SkillCategory
   /** 来源 */
   source: string
-  covers: string[]
-  /** 官方 README 开头的中文转述（页面上会标注来源） */
-  excerpt: string
+  covers?: string[]
+  /** 官方 README 开头的中文转述（页面上会标注来源）；没有则显示仓库原始简介 */
+  excerpt?: string
   stars: number
   /** fork 数，作为「被取用」的可核实指标 */
   forks: number
@@ -39,7 +41,7 @@ export interface SkillRepo {
   caveat: string
 }
 
-export const skillRepos: SkillRepo[] = [
+const coreSkills: SkillRepo[] = [
   {
     slug: 'skill-academic',
     name: 'Academic Research Skills',
@@ -176,3 +178,6 @@ export const skillRepos: SkillRepo[] = [
     caveat: '项目较新、社区小，稳定性先小范围验证'
   }
 ]
+
+/** 全部 Skill：本站精编的 9 条 + 按学科检索挑选的 147 条 */
+export const skillRepos: SkillRepo[] = [...coreSkills, ...moreSkills]
