@@ -2658,3 +2658,51 @@ body.skills-full .VPDoc,
   line-height: 1.7;
   color: var(--vp-c-text-3);
 }
+
+/* Skill 详情：作用与安装 */
+.vp-doc .skdp-uses { margin: 0.4rem 0 0.6rem; padding-left: 1.15rem; }
+.skdp-uses li { font-size: 0.88rem; line-height: 1.8; color: var(--vp-c-text-2); }
+.skdp-way {
+  margin: 0.9rem 0 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+}
+.skdp-prompt {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--vp-c-bg-soft);
+}
+.skdp-prompt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.45rem 0.75rem;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 0.74rem;
+  color: var(--vp-c-text-3);
+}
+.skdp-copy {
+  padding: 2px 10px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  font-size: 0.72rem;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+}
+.skdp-copy:hover { border-color: var(--vp-c-brand-1); color: var(--vp-c-brand-1); }
+.vp-doc .skdp-prompt-body {
+  margin: 0;
+  padding: 0.75rem 0.85rem;
+  background: transparent;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  line-height: 1.75;
+  color: var(--vp-c-text-2);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.vp-doc .skdp-steps { margin: 0.35rem 0 0.6rem; padding-left: 1.15rem; }
+.skdp-steps li { font-size: 0.88rem; line-height: 1.85; color: var(--vp-c-text-2); }
