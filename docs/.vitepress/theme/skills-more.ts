@@ -6,7 +6,7 @@
  */
 import type { SkillRepo } from './skills'
 
-export type SkillRepoMore = SkillRepo & { descEn: string }
+export type SkillRepoMore = SkillRepo & { descEn: string; descZh: string }
 
 export const moreSkills: SkillRepoMore[] = [
   {
@@ -23,6 +23,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-01-04',
     license: 'MIT',
     caveat: '',
+    descZh: '用 Claude Code 写学术论文的系统框架：拆成「选题规划」与「写作成稿」两个技能，带质量检查点。',
     descEn: 'Systematic framework for planning and writing academic papers using Claude Code. Includes strategist (planning) and composer (writing) skills with quality checkpoints.'
   },
   {
@@ -39,6 +40,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-02',
     license: 'MIT',
     caveat: '',
+    descZh: '按期刊定制的 Claude Code / Codex 技能包，覆盖 AER、QJE、Nature、Cell、《管理世界》《经济研究》等 200 多种刊物，讲清各刊在选题契合度、识别策略上的要求。',
     descEn: 'Journal-specific Claude Code/Codex skill packs for AER, QJE, Nature, Cell, 管理世界, 经济研究 & 200+ more: what each journal expects on topic fit, identification, tables and referee responses. ｜ 覆盖主流期刊的 Claud'
   },
   {
@@ -55,6 +57,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-01',
     license: 'MIT',
     caveat: '',
+    descZh: '把一篇密集的论文变成值得留存的 Obsidian 笔记：按该领域的读法读，与笔记库里已有的论文建立链接，直接对准你的研究问题。',
     descEn: 'Turn one dense paper into an Obsidian note worth keeping: read the way its field reads it, linked to the papers already in your vault, and aimed at your own research. Agent skills for Claude Code, Cod'
   },
   {
@@ -71,6 +74,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-08',
     license: 'MIT',
     caveat: '',
+    descZh: '研究工作流技能包，把文献、实验、图表、写作、记忆与项目协作串成一条线。',
     descEn: 'A research workflow skill pack connecting literature, experiments, figures, writing, memory and project coordination.'
   },
   {
@@ -87,6 +91,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-07-15',
     license: 'MIT',
     caveat: '',
+    descZh: '🎓 AI 科研论文写作助手 - 30 个 Prompt 模板覆盖论文写作全流程。支持中英文翻译、润色、文献综述、投稿回复、基金申请等。',
     descEn: '🎓 AI 科研论文写作助手 - 30 个 Prompt 模板覆盖论文写作全流程。支持中英文翻译、润色、文献综述、投稿回复、基金申请等。'
   },
   {
@@ -103,6 +108,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-09-30',
     license: '未标注',
     caveat: '',
+    descZh: '自动按某篇论文的图表风格重绘你自己数据的 AI 工具。',
     descEn: 'An Automated AI Agent Tool for Plotting Your Data in Any Paper\'s Figure Style.'
   },
   {
@@ -119,6 +125,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-03',
     license: 'MIT',
     caveat: '',
+    descZh: '要求证据锁定的学术写作与同行评审技能（英/繁中/简中），一条命令检查 .docx/.tex 稿件，支持 Word 修订模式下的安全写回。',
     descEn: 'Evidence-locked academic writing & peer-review skills (EN/繁中/简中) — one-command .docx/.tex manuscript doctor & safe Word Track Changes write-back. Works in Claude Code, Codex, Cursor, OpenClaw, Meta Mu'
   },
   {
@@ -135,6 +142,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-20',
     license: 'MIT',
     caveat: '',
+    descZh: '先读 README 再复现论文的技能，执行范围有界、证据可审计，对 README 的改动逐字节保留。',
     descEn: 'README-first research reproduction skills with bounded execution, auditable evidence, and byte-preserving README annotations.'
   },
   {
@@ -151,6 +159,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-07-28',
     license: 'MIT',
     caveat: '',
+    descZh: 'AI for Science 的开源 agent 技能：选题探索、文献调研、实验、论文写作与学术诚信审计，任何编码 agent 都能驱动。',
     descEn: 'Open-source agent skills for AI for Science: topic exploration, literature survey, experiments, paper writing, and integrity audit — driven by any coding agent.'
   },
   {
@@ -167,6 +176,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-09-07',
     license: 'MIT',
     caveat: '',
+    descZh: 'AI 驱动的系统性文献综述工具，八阶段流程 + agent 集群架构。',
     descEn: 'AI驱动的系统性学术文献回顾工具 | AI-Powered Literature Survey Tool with 8-Phase Workflow & Agent Swarm Architecture'
   },
   {
@@ -183,6 +193,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-22',
     license: 'Apache-2.0',
     caveat: '',
+    descZh: '88 个可安装的开源 agent 技能，覆盖科研、社会情报、营销与业务流程，兼容 Codex、Claude Code、Cursor。',
     descEn: '88 installable open-source Agent Skills for research, social intelligence, marketing, and business workflows—compatible with Codex, Claude Code, Cursor, Gemini CLI, and DeepSeek Harness.'
   },
   {
@@ -199,6 +210,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-05',
     license: 'MIT',
     caveat: '',
+    descZh: '把论文插图重建成可编辑 Figma 矢量的技能：原生文本、曲线与渐变，可导出 SVG/PDF。',
     descEn: 'Agent skill that rebuilds research paper figures as editable Figma vectors — native text, curves and gradients, with SVG/PDF export.'
   },
   {
@@ -215,6 +227,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-03',
     license: 'MIT',
     caveat: '',
+    descZh: '从原始文件到可复现 PDF 报告的审计式数据分析。Codex 技能 + 跨平台命令行工具。',
     descEn: 'Auditable data analysis from raw files to reproducible PDF reports. Codex skill and cross-platform CLI.'
   },
   {
@@ -231,6 +244,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-08-15',
     license: 'MIT',
     caveat: '',
+    descZh: '跨学科、要求结论落到原文的论文精读技能，支持视觉与纯文本两条路径，带领域视角与证据审计。',
     descEn: 'Cross-disciplinary, source-grounded paper deep-reading Agent Skill with vision/text-only routes, domain lenses, and evidence audits.'
   },
   {
@@ -247,6 +261,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-09-11',
     license: 'MIT',
     caveat: '',
+    descZh: '在保留证据的前提下做中英文学术改写的 Codex 技能。',
     descEn: 'Codex skill for evidence-preserving academic rewriting in Chinese and English.'
   },
   {
@@ -263,6 +278,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-10-24',
     license: 'Apache-2.0',
     caveat: '',
+    descZh: '42 个 agent 技能，覆盖文献综述、学术写作、引用核验、会议投稿、rebuttal、发表与做报告。',
     descEn: '42 AI agent skills for literature review, academic writing, citation verification, conference submission, rebuttal, publication, and presentations.'
   },
   {
@@ -279,6 +295,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-30',
     license: 'CC0-1.0',
     caveat: '',
+    descZh: '面向文献综述的开源 agent 工具策展清单，70 多个工具分 11 类（Claude Code 技能、深度检索等）。',
     descEn: '🤖 The strongest curated list of open-source AI-agent tools for literature review — 70+ tools across 11 categories (Claude Code skills, deep research, MCP servers, PDF parsing, systematic review). 面向智能'
   },
   {
@@ -295,6 +312,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-03',
     license: 'CC0-1.0',
     caveat: '',
+    descZh: '学术研究 agent 技能的中英双语地图：写作、文献、实验、图表、同行评审与学科适配。',
     descEn: 'A curated bilingual map of agent skills for academic research: writing, literature, experiments, figures, peer review, and discipline fit.'
   },
   {
@@ -311,6 +329,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-02',
     license: 'Apache-2.0',
     caveat: '',
+    descZh: '3D 高斯泼溅（3DGS）方向的入口：1000 多篇 arXiv 已核实方法、15 个 agent 技能、34 个工具的 MCP 服务端，以及一本开源电子书。',
     descEn: '1000+ arXiv-verified 3DGS methods · 15 AI agent skills · MCP server (34 tools) · open ebook — the AI-native entry to 3D Gaussian Splatting research'
   },
   {
@@ -327,6 +346,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-09-01',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '把论文和半成品想法喂给 agent，它会连成一套站得住的研究设计；Markdown 留记录，画布看结构。',
     descEn: 'Feed your agent papers and half-formed ideas — it links them into a system design you can defend. Markdown keeps the record; a visual canvas makes it readable. An Agent Skill for Claude Code & any SKI'
   },
   {
@@ -343,6 +363,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-30',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: 'Open Science Desktop：本地优先、模型无关的科研工作台，支持 macOS/Windows/Linux，是 Claude Science 桌面的开源替代。',
     descEn: 'Open Science Desktop — local-first, model-agnostic AI research workbench for macOS, Windows & Linux. Open-source Claude Science desktop alternative built on Tauri + MCP + agent skills.'
   },
   {
@@ -359,6 +380,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-03',
     license: 'MIT',
     caveat: '',
+    descZh: '面向 AI4S agent 的可验证自我进化：技能与带类型的算子，从可重放验证的执行记录中生长出来。',
     descEn: 'Verifiable program-level self-evolution for AI-for-Science agents: Skills and typed Operators grow from replay-verified executions.'
   },
   {
@@ -375,6 +397,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-26',
     license: '未标注',
     caveat: '',
+    descZh: '🤖📐专为数学建模设计的 Agent & skills ,自动完成数学建模，生成一份完整的可以直接提交的论文。 An Agent Designed for Mathematical Modeling ,Automatically complete mathmodel and generate a complete paper ready for submission.',
     descEn: '🤖📐专为数学建模设计的 Agent & skills ,自动完成数学建模，生成一份完整的可以直接提交的论文。 An Agent Designed for Mathematical Modeling ,Automatically complete mathmodel and generate a complete paper ready for submission.'
   },
   {
@@ -391,6 +414,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-10-24',
     license: 'MIT',
     caveat: '',
+    descZh: '面向 Trae、Claude Code 与 Codex 的数学建模工作流技能，覆盖题目解析、建模、代码生成与证据核查。',
     descEn: 'Agent-native mathematical modeling workflow skills for Trae, Claude Code, and Codex, covering problem parsing, modeling, code generation, evidence checks, paper writing, and Word delivery.'
   },
   {
@@ -407,6 +431,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-03-10',
     license: '未标注',
     caveat: '',
+    descZh: 'MathLens 是一个专注于数学题目视频讲解的 Agent Skill。你只需粘贴一道数学题（图片或文字），它就能自动完成从题目分析、可视化讲解、配音脚本到 Manim 动画视频的全流程制作。单条视频1-10 分钟，成本 0.2-1 元以内。',
     descEn: 'MathLens 是一个专注于数学题目视频讲解的 Agent Skill。你只需粘贴一道数学题（图片或文字），它就能自动完成从题目分析、可视化讲解、配音脚本到 Manim 动画视频的全流程制作。单条视频1-10 分钟，成本 0.2-1 元以内。'
   },
   {
@@ -423,6 +448,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-23',
     license: 'MIT',
     caveat: '',
+    descZh: '专为数学建模竞赛设计的数模 Agent Skills：MCM/ICM 美赛、CUMCM 国赛、华数杯、M3、HiMCM 等，面向 Claude Code 与 Codex 的获奖级建模工作流。Math modeling contest skills for Claude Code & Codex.',
     descEn: '专为数学建模竞赛设计的数模 Agent Skills：MCM/ICM 美赛、CUMCM 国赛、华数杯、M3、HiMCM 等，面向 Claude Code 与 Codex 的获奖级建模工作流。Math modeling contest skills for Claude Code & Codex.'
   },
   {
@@ -439,6 +465,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-29',
     license: '未标注',
     caveat: '',
+    descZh: '工业级数学建模竞赛 Agent · 支持国赛/五一赛/美赛 · 双模式（全自动 + 人工把关）· 6 维问题分流 · 5 人评审团 · 模型依赖 DAG · 一站式论文产出',
     descEn: '工业级数学建模竞赛 Agent · 支持国赛/五一赛/美赛 · 双模式（全自动 + 人工把关）· 6 维问题分流 · 5 人评审团 · 模型依赖 DAG · 一站式论文产出'
   },
   {
@@ -455,6 +482,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-20',
     license: 'BSD-3-Clause',
     caveat: '',
+    descZh: '面向表格数据科学的技能，用来给 agent 加约束与护栏。',
     descEn: 'Tabular Data Science Skills for guardrailing AI Agents'
   },
   {
@@ -471,6 +499,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-20',
     license: 'Apache-2.0',
     caveat: '',
+    descZh: '面向数学建模竞赛的 AI Agent 技能集：读题建模、求解、可视化、论文写作与终稿评审。35 skills for CUMCM / MCM / ICM.',
     descEn: '面向数学建模竞赛的 AI Agent 技能集：读题建模、求解、可视化、论文写作与终稿评审。35 skills for CUMCM / MCM / ICM.'
   },
   {
@@ -487,6 +516,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-10-10',
     license: 'MIT',
     caveat: '',
+    descZh: '面向国赛 CUMCM、美赛 MCM/ICM 的数学建模 AI 助手与 Agent Skill：审题、模型比较、Python 运行、结果核验、论文辅助和团队协作。Mathematical modeling AI copilot for CUMCM and MCM/ICM, with reproducible workflows and a local workbench.',
     descEn: '面向国赛 CUMCM、美赛 MCM/ICM 的数学建模 AI 助手与 Agent Skill：审题、模型比较、Python 运行、结果核验、论文辅助和团队协作。Mathematical modeling AI copilot for CUMCM and MCM/ICM, with reproducible workflows and a local workbench.'
   },
   {
@@ -503,6 +533,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-07-02',
     license: 'MIT',
     caveat: '',
+    descZh: 'Cursor 的 agent 技能：驱动真实 GeoGebra 引擎，把数学题（尤其几何）转成可交互的 .ggb 文件。',
     descEn: 'A Cursor Agent Skill that turns math problems (esp. geometry) into faithful + interactive GeoGebra .ggb files by driving the real GeoGebra engine.'
   },
   {
@@ -519,6 +550,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-09-12',
     license: 'MIT',
     caveat: '',
+    descZh: '数学建模资源，包含辅助建模、数据预处理、编程、论文写作、降aigc、查重、科研绘图等关键skill。创建者使用skill的大模型为deepseek harness v4.1 pro，但并非仅有dsh适配，skill内涵skill.md文件、README.md文件，reference文件夹及所需依赖，可以利用各种大模型agent进行安装，此外，库内还上传了数学建模workbench的自定义agent',
     descEn: '数学建模资源，包含辅助建模、数据预处理、编程、论文写作、降aigc、查重、科研绘图等关键skill。创建者使用skill的大模型为deepseek harness v4.1 pro，但并非仅有dsh适配，skill内涵skill.md文件、README.md文件，reference文件夹及所需依赖，可以利用各种大模型agent进行安装，此外，库内还上传了数学建模workbench的自定义agent'
   },
   {
@@ -535,6 +567,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-26',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '用 LaTeX 写研究型数学论文的技能，并能生成配套的可核查可视化网站。',
     descEn: 'Agent skills for writing research mathematics in LaTeX and building audited visual companion websites for papers.'
   },
   {
@@ -551,6 +584,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-06-09',
     license: 'MIT',
     caveat: '',
+    descZh: '面向 AI 助手的综合数学推理技能，从算术到研究级问题，要求严格验证。',
     descEn: 'A comprehensive mathematical reasoning skill for AI assistants — arithmetic to research-level problems with rigorous verification.'
   },
   {
@@ -567,6 +601,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-29',
     license: 'MIT',
     caveat: '',
+    descZh: '统计上站得住脚的 agent 构建框架，用 agent 循环产出代码件（脚本、技能 Markdown 等）。',
     descEn: 'A statistically-sound agentic build framework that employs agentic loops to create code artifacts (whether a script, a skill markdown file, etc). Crucially, it splits verification data into the classi'
   },
   {
@@ -583,6 +618,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-11',
     license: 'MIT',
     caveat: '',
+    descZh: '给编码 agent 的 Manim 数学动画技能：把公式做成动画、画函数图，渲染出 3Blue1Brown 风格的讲解视频。',
     descEn: 'Manim (math animation) skills for AI coding agents — animate equations, plot functions, and render 3Blue1Brown-style explainers to MP4 with Manim Community Edition.'
   },
   {
@@ -599,6 +635,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-09-02',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '数学建模竞赛(国赛/美赛/校赛等)从读题到论文交付的标准化全流程 Agent Skill：读题拆解、方案选择、模型搭建、代码实现、可视化、论文写作、审稿修改七阶段闭环，含 cumcmthesis 模板与版面自动体检脚本',
     descEn: '数学建模竞赛(国赛/美赛/校赛等)从读题到论文交付的标准化全流程 Agent Skill：读题拆解、方案选择、模型搭建、代码实现、可视化、论文写作、审稿修改七阶段闭环，含 cumcmthesis 模板与版面自动体检脚本'
   },
   {
@@ -615,6 +652,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-09-19',
     license: 'MIT',
     caveat: '',
+    descZh: '面向全国大学生数学建模竞赛（CUMCM）的 Claude Code 全流程自动化 Skills：赛题分析→建模→编程绘图→论文撰写（LaTeX/Typst）→验证验收。内置国赛论文写作模板、LaTeX 模板、模型选择库、方法知识库与 Python 实现。',
     descEn: '面向全国大学生数学建模竞赛（CUMCM）的 Claude Code 全流程自动化 Skills：赛题分析→建模→编程绘图→论文撰写（LaTeX/Typst）→验证验收。内置国赛论文写作模板、LaTeX 模板、模型选择库、方法知识库与 Python 实现。'
   },
   {
@@ -631,6 +669,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-06-29',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '一套排版考究的 XeLaTeX 讲义类 + Claude 填空技能：边读边填，靠主动回忆学习。',
     descEn: 'A gorgeous XeLaTeX class + Claude skill for fill-in study notes — read and fill, learn by active recall.'
   },
   {
@@ -647,6 +686,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-10-15',
     license: 'MIT',
     caveat: '',
+    descZh: '带可验证记忆的神经符号 agent，含数学类 MCP 工具、代数修复技能与一个开放挑战。',
     descEn: 'Neuro-symbolic agents with verified memory. MCP math tools, an algebra repair Skill, and an open challenge. Verify solutions, learn checked rules, and reuse.'
   },
   {
@@ -663,6 +703,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-09-05',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '《给化学家的科学计算》免费书：用 Python、Jupyter 教化学从业者基础编程能力。',
     descEn: 'Scientific Computing for Chemists with Python is a free book for teaching basic coding skills to chemists using Python, Jupyter notebooks, and the other Python software. This textbook teaches a variet'
   },
   {
@@ -679,6 +720,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-03',
     license: 'LGPL-3.0',
     caveat: '',
+    descZh: '在 OpenClaw 中运行计算化学任务的 agent 技能。',
     descEn: 'Agent skills to run computational-chemistry tasks, used in OpenClaw'
   },
   {
@@ -695,6 +737,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-10-15',
     license: 'MIT',
     caveat: '',
+    descZh: 'Agent Research Copilot（ARC）：一套技能与命令行工具，用于理论物理的文献综述、想法生成与计算。',
     descEn: 'Agent Research Copilot (ARC) is a set of skills and tools (CLI) for theoretical physics literature review, idea generation and performing calculations.'
   },
   {
@@ -711,6 +754,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-15',
     license: 'Apache-2.0',
     caveat: '',
+    descZh: '计算材料科学的 agent 技能：数值稳定性、求解器、网格、收敛、验证与确认（V&V）、HPC 与仿真流程。',
     descEn: 'Agent Skills for computational materials science: numerical stability, solvers, meshing, convergence, V&V, HPC and simulation workflows.'
   },
   {
@@ -727,6 +771,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-03',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '生成可编辑 ChemDraw（.cdxml/.cdx）图的技能，内置 28 种期刊与课题组排版风格（JACS、Angew、Nature、Science、Baran 等）。',
     descEn: 'Editable ChemDraw (.cdxml/.cdx) figures for Claude Code, Codex & any AI agent: 28 journal & group house styles (JACS, Angew, Nature, Science, Baran, MacMillan), paper & Markush rebuilds (DECIMER OCSR)'
   },
   {
@@ -743,6 +788,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-03-31',
     license: 'MIT',
     caveat: '',
+    descZh: 'ChemClaw——第一个化学原生的 agent 技能库。',
     descEn: 'ChemClaw — The first chemistry-native AI agent skill library.'
   },
   {
@@ -759,6 +805,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-08-16',
     license: 'MIT',
     caveat: '',
+    descZh: '以文献为依据的 DFT 与 VASP 工作流技能，针对 Clouds_Coder 做了理论检索增强，也可移植到 Claude 等客户端。',
     descEn: 'Reusable Agent skills for literature-grounded DFT & VASP workflows. Optimized for Clouds_Coder with RAG-aware theory grounding. Portable across Claude Code, Codex, and OpenCode. Orchestrating reproduc'
   },
   {
@@ -775,6 +822,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-07-27',
     license: 'MIT',
     caveat: '',
+    descZh: '计算化学的 AI 辅助工作流：方案规划、模型设计、输入生成、结果分析与可复现的稿件准备。',
     descEn: 'An AI-assisted workflow for computational chemistry planning, model design, input generation, result analysis, and reproducible manuscript preparation.'
   },
   {
@@ -791,6 +839,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-03-10',
     license: 'MIT',
     caveat: '',
+    descZh: 'LAMMPS 仿真搭建技能：力场检查、重启配置、调度脚本。',
     descEn: 'Agent skill for LAMMPS simulation setup, force-field checks, restarts, and scheduler scripts.'
   },
   {
@@ -807,6 +856,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-01',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '核物理研究 agent：23 个专家技能，能安装、运行并验证开源程序（FRESCO、TALYS、SMASH 等），另配 6.1 万篇论文的知识库。',
     descEn: 'AI research agent for nuclear physics: 23 expert skills that install, run, and verify open-source codes (FRESCO, TALYS, SMASH, ...) plus a 61k-paper offline nucl-th knowledge base'
   },
   {
@@ -823,6 +873,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-09-13',
     license: 'MIT',
     caveat: '',
+    descZh: '注重隐私的 Codex 技能，用于电池与材料电化学的证据、机理及论文结论审查。',
     descEn: 'Privacy-safe Codex skill for battery evidence and mechanism audits | 电池与材料电化学证据、机理及论文结论审查'
   },
   {
@@ -839,6 +890,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-10-21',
     license: '未标注',
     caveat: '',
+    descZh: '计算化学、材料科学与 AI 研究方向的 agent 技能合集。',
     descEn: 'A collection of agent skills for computational chemistry, materials science, and AI research'
   },
   {
@@ -855,6 +907,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-22',
     license: 'Apache-2.0',
     caveat: '',
+    descZh: '让 agent 画化学结构与反应机理（含弯箭头）的技能：给出有机反应描述，就画出对应的电子转移。',
     descEn: 'A skill plugin that lets AI agents draw chemical structures and reaction mechanisms with curved arrows. From a description of an organic reaction, a textbook reaction name, a hand-drawn image or a pap'
   },
   {
@@ -871,6 +924,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-10-31',
     license: 'Apache-2.0',
     caveat: '',
+    descZh: '写 MuMax3 脚本、分析仿真结果，并从论文中还原所研究现象的 agent 技能。',
     descEn: 'An agent skill for writing MuMax3 scripts, analyzing simulations, and reconstructing phenomena from research papers.'
   },
   {
@@ -887,6 +941,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-10-11',
     license: 'MIT',
     caveat: '',
+    descZh: '经参考文献核对的技能库，面向计算化学、材料建模、原子级模拟与科学机器学习。',
     descEn: 'Reference-audited AI coding-agent skill library for computational chemistry, materials modeling, atomistic simulation, scientific ML, and related workflows.'
   },
   {
@@ -903,6 +958,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-11',
     license: 'MIT',
     caveat: '',
+    descZh: 'AI 评阅物理实验报告 skill（DeepSeek Harness）：按模板生成初稿、逐条落评分证据、DOCX+PDF 交付；v1.3.0 可选教学平台上传',
     descEn: 'AI 评阅物理实验报告 skill（DeepSeek Harness）：按模板生成初稿、逐条落评分证据、DOCX+PDF 交付；v1.3.0 可选教学平台上传'
   },
   {
@@ -919,6 +975,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-25',
     license: 'MIT',
     caveat: '',
+    descZh: '面向 Claude Code 与 Codex 的有机化学工具链：结构级检查、人工复核工作台与发表级配图（命令行、MCP 服务端、技能）。',
     descEn: 'Organic chemistry toolchain for Claude Code and Codex: structure-level checks, a human review workbench and publication figures (CLI, MCP server, skill)'
   },
   {
@@ -935,6 +992,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-02',
     license: '未标注',
     caveat: '',
+    descZh: '可复现的 VESTA 晶体与体数据出图技能：保存场景、macOS 导出图像、批量流程、视觉核验。',
     descEn: 'A Codex skill for reproducible VESTA crystal and volumetric-data figures, with saved scenes, macOS image export, batch workflows, and visual verification.'
   },
   {
@@ -951,6 +1009,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-05-31',
     license: 'MIT',
     caveat: '',
+    descZh: '通用大学物理/工程实验报告写作工作流 Skill',
     descEn: '通用大学物理/工程实验报告写作工作流 Skill'
   },
   {
@@ -967,6 +1026,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-07-23',
     license: 'MIT',
     caveat: '',
+    descZh: '高能物理唯象研究的技能化 agent 工作流：从模型提出到符号计算、数值扫描与论文产出。',
     descEn: 'A skill-based agent workflow for high-energy physics phenomenology: from model proposal through symbolic calculation to numerical scans and publication-oriented exclusion plots.'
   },
   {
@@ -983,6 +1043,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-03',
     license: 'MIT',
     caveat: '',
+    descZh: 'OS Optics：MIT 许可的本地光学设计与仿真（Python），文档与入门支持中英文。',
     descEn: 'OS Optics: MIT-licensed local optical design and simulation in Python. Documentation, getting started and feedback in English and Chinese. Install: pip install os-optics. Tools, cases and agent skills'
   },
   {
@@ -999,6 +1060,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-10-14',
     license: 'MIT',
     caveat: '',
+    descZh: '实验物理研究插件：面向 Claude Code 与 Codex 的技能、提示词、模板与代码（配套论文 arXiv:2610.17193）。',
     descEn: 'Plugin for agentic research in experimental physics: skills, prompts, templates, and code for Claude Code and Codex. Paper: arXiv:2610.17193'
   },
   {
@@ -1015,6 +1077,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-01',
     license: 'Apache-2.0',
     caveat: '',
+    descZh: 'GeoNeMo 把通用 AI agent 变成地理空间 agent：给它理解地理数据所需的知识、工具与 agent 设计。',
     descEn: 'The GeoNeMo Toolkit turns general-purpose AI agents into Geospatial Agents. It gives them the skills, knowledge, tools and agent designs to understand and act on geospatial data.'
   },
   {
@@ -1031,6 +1094,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-02',
     license: 'MIT',
     caveat: '',
+    descZh: '30 个地球科学技能，面向 Claude Code、Cursor 与 GitHub Copilot：地震、测井、三维建模、反演、地质统计与空间回归。',
     descEn: '🌍 30 AI-powered geoscience skills for Claude Code, Cursor & GitHub Copilot. Seismic, well logs, 3D modelling, inversion, geostatistics, spatial regression, NetCDF, and more.'
   },
   {
@@ -1047,6 +1111,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-06',
     license: 'MIT',
     caveat: '',
+    descZh: '面向 AI 优先气候科学的技能与评审 agent，由一位大气科学博士搭建并在用。',
     descEn: 'Skills & reviewer agents for AI-first climate science — built and used by a PhD atmospheric scientist'
   },
   {
@@ -1063,6 +1128,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-03',
     license: 'MIT',
     caveat: '',
+    descZh: '可复现、可验证的 GIS 分析技能：从权威数据发现到交互式地图，全部基于开放优先的地理空间栈（OSGeo）。',
     descEn: 'AI-agent skill for reproducible, validated GIS analysis — from authoritative data discovery to interactive maps, on an open-first geospatial stack (OSM, Overture, STAC, DuckDB, PostGIS, QGIS, MapLibre'
   },
   {
@@ -1079,6 +1145,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-03',
     license: '未标注',
     caveat: '',
+    descZh: '面向地理学、遥感科学、土壤学、生态学的 Claude Agent Skill 四件套：研究论文写作（sci-paper-writing）、综述与 Meta 分析（geo-review-writing）、审稿意见回复（geo-reviewer-response）、个人写作风格档案（geo-writing-style）。覆盖定量反演、时空变化与观测对照三类论文，对标 RSE、ISPRS J、TGRS、',
     descEn: '面向地理学、遥感科学、土壤学、生态学的 Claude Agent Skill 四件套：研究论文写作（sci-paper-writing）、综述与 Meta 分析（geo-review-writing）、审稿意见回复（geo-reviewer-response）、个人写作风格档案（geo-writing-style）。覆盖定量反演、时空变化与观测对照三类论文，对标 RSE、ISPRS J、TGRS、'
   },
   {
@@ -1095,6 +1162,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-23',
     license: 'MIT',
     caveat: '',
+    descZh: '可度量的地理空间 AI 技能：18 个技能，数据支撑不住结论时会停下。附路由基准、留出集切分与已知缺陷说明。',
     descEn: 'Measured Agent Skills for geospatial AI — 18 skills that stop when the data cannot support the claim. Routing benchmark, held-out split, and known defects published.'
   },
   {
@@ -1111,6 +1179,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-04-06',
     license: 'MIT',
     caveat: '',
+    descZh: '下载与处理气象、气候数据的 agent 技能。',
     descEn: 'Agent Skills for downloading and processing weather and climate data'
   },
   {
@@ -1127,6 +1196,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-12',
     license: 'MIT',
     caveat: '',
+    descZh: '面向 QGIS 与遥感的 Claude Code 技能：先规划，再出编号的 PyQGIS 脚本，验证结果并给出事实性工作报告（Sentinel-2、NDVI 等）。',
     descEn: 'Claude Code skill for QGIS and remote sensing: plan first, numbered PyQGIS scripts, verified results, factual work report. Sentinel-2, NDVI, classes, areas, maps.'
   },
   {
@@ -1143,6 +1213,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-10-23',
     license: '未标注',
     caveat: '',
+    descZh: '网络地图与地理可视化技能：一个技能打通 21 个库、6262 个官方示例，每个示例都按你点名的那套库完整写就。',
     descEn: 'Agent skill for web maps and geospatial visualization. One skill, 21 libraries, 6,262 official examples, each written in full for the library you name.'
   },
   {
@@ -1159,6 +1230,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-18',
     license: 'MIT',
     caveat: '',
+    descZh: '开源 AI GIS 桌面 agent：对话式数据下载、本地处理、二维/三维地图，支持技能与 MCP。',
     descEn: 'Open-source AI GIS desktop agent: conversational data downloads, local processing, 2D/3D maps, Skills and MCP.'
   },
   {
@@ -1175,6 +1247,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-01',
     license: 'MIT',
     caveat: '',
+    descZh: '面向农业地理空间工程的 Claude Code 插件：卫星机器学习、PostGIS/Earth Engine、Next.js 与移动端的 agent 与护栏。',
     descEn: 'Claude Code plugins for agricultural geospatial engineering. agents, skills and guardrails for satellite ML, PostGIS/Earth Engine, Next.js and mobile apps, deployment and ops. One install, 14 modules,'
   },
   {
@@ -1191,6 +1264,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-06-06',
     license: '未标注',
     caveat: '',
+    descZh: '遥感方向技能：学术检索、绘图、论文阅读、润色、做 PPT 与审稿评估。',
     descEn: 'Remote sensing nature skills for academic search, figures, paper reading, polishing, PPT and reviewer assessment'
   },
   {
@@ -1207,6 +1281,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-09-06',
     license: 'MIT',
     caveat: '',
+    descZh: '面向全国矿区的本地生态分析应用技能：LULC、PLUS、InVEST 与科研制图',
     descEn: '面向全国矿区的本地生态分析应用技能：LULC、PLUS、InVEST 与科研制图'
   },
   {
@@ -1223,6 +1298,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-23',
     license: 'MIT',
     caveat: '',
+    descZh: '面向 Codex 的地理学与体育学科研全流程技能：写作、综述、文献计量、GIS 暴露评估、ML/XAI 与 SCI 投稿。',
     descEn: 'Auto-sci-research: 面向 Codex 的地理学+体育学科研全流程写作、综述、文献计量、GIS 暴露评估、ML/XAI 与 SCI 写作 Skills。'
   },
   {
@@ -1239,6 +1315,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-10-11',
     license: 'MIT',
     caveat: '',
+    descZh: '给编码 agent 的地理空间 AI 技能：坐标参考与量测、QGIS 4 的 PyQGIS、Sentinel-2 指数、开放影像与地图数据、地理处理、目标检测。',
     descEn: 'Geospatial AI skills for coding agents: CRS and measurements, PyQGIS for QGIS 4, Sentinel-2 indices, open imagery and map data, geoprocessing, object detection prep, map QA.'
   },
   {
@@ -1255,6 +1332,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-09-28',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '面向 Web GIS、GeoAI、遥感、空间数据、测试与安全的工程化技能体系，带项目级持久记忆。',
     descEn: 'Engineering OS for Web GIS, GeoAI, remote sensing, spatial data, testing, security, and persistent project memory'
   },
   {
@@ -1271,6 +1349,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-07-07',
     license: '未标注',
     caveat: '',
+    descZh: '全自动数据清洗技能：表格、图像、地理空间、视频、音频，其他格式可先做网络调研再定清洗策略。',
     descEn: 'Full-auto dynamic data cleaning Agent Skill for Claude Code - tabular, image, geospatial, video, audio, plus web-researched cleanup for any other format'
   },
   {
@@ -1287,6 +1366,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-20',
     license: 'Apache-2.0',
     caveat: '',
+    descZh: '地球科学观测与模型方向的 MCP/技能黑客松起步仓库：免凭据的地球科学 MCP 服务端与 agent 示例。',
     descEn: 'Starter repository for the MCP and Agent Skill Hackathon for Earth Science Observations and Models: a credential-free Earth science MCP server, agent skills, tutorials, a contribution catalog and peer'
   },
   {
@@ -1303,6 +1383,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-05',
     license: 'MIT',
     caveat: '',
+    descZh: '用编码 agent 搭建可复现科研流程的实操演示：对 PRISM 降水数据做空间聚合。',
     descEn: 'A hands-on demonstration of using AI coding agents to build reproducible scientific workflows for PRISM precipitation spatial aggregation, featuring AGENTS.md, reusable Skills, lightweight spec-driven'
   },
   {
@@ -1319,6 +1400,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-05-18',
     license: '未标注',
     caveat: '',
+    descZh: '面向 GIS 与 CAD 工作流的 Claude Code 插件：摄入、分析并推理空间数据，当前包含 gis-to-db（10 个技能 + 1 个 agent）。',
     descEn: 'Claude Code plugins for GIS and CAD workflows — ingest, analyze, and reason about spatial data. Currently ships gis-to-db (10 skills + 1 agent for Shapefile/.gdb/DWG/DXF → PostGIS/MongoDB/MySQL spatia'
   },
   {
@@ -1335,6 +1417,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-08-15',
     license: 'MIT',
     caveat: '',
+    descZh: '一套 SKILLS.md，用 Claude Code 这类 agent 做生物信息分析。',
     descEn: 'a set of SKILLS.md for doing bioinformatics with agents like claude code'
   },
   {
@@ -1351,6 +1434,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-03',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: 'ClawBio——第一个生物信息原生的 agent 技能库。本地优先、可复现、开放、免费。',
     descEn: '🦖 ClawBio - The first bioinformatics-native AI agent skill library. Local-first. Reproducible. Open. Free.'
   },
   {
@@ -1367,6 +1451,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-07-20',
     license: 'MIT',
     caveat: '',
+    descZh: '182 个可安装的多语言 agent 技能，贯穿学术研究全流程：文献发现、科学写作等。',
     descEn: 'A curated, multilingual library of 182 installable AI agent skills for end-to-end academic research—spanning literature discovery, scientific writing, grant development, bioinformatics, drug discovery'
   },
   {
@@ -1383,6 +1468,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-03-12',
     license: '未标注',
     caveat: '',
+    descZh: '面向生物医学的开源 AI 研究助手：对话即可跑 RNA-seq、药物发现、临床分析，基于 Claude Code 与 140 个技能。',
     descEn: 'Open-source AI research assistant for biomedicine — chat to run RNA-seq, drug discovery, clinical analysis, and more. Built on Claude Code with 140 K-Dense scientific skills, real-time dashboard, and'
   },
   {
@@ -1399,6 +1485,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-22',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '面向中国医生与医学研究生的医学论文写作 Agent Skills：32 个技能覆盖 PubMed 文献检索、统计分析、中英写作、选刊投稿与审稿修回，适用于 Claude Code、Codex。Medical writing skills for Claude Code & Codex.',
     descEn: '面向中国医生与医学研究生的医学论文写作 Agent Skills：32 个技能覆盖 PubMed 文献检索、统计分析、中英写作、选刊投稿与审稿修回，适用于 Claude Code、Codex。Medical writing skills for Claude Code & Codex.'
   },
   {
@@ -1415,6 +1502,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-30',
     license: 'MIT',
     caveat: '',
+    descZh: '医学研究技能：在 PubMed、CrossRef、OpenAlex 查文献，按 49 种报告规范审计稿件。',
     descEn: 'Agent Skills for medical research: look references up in PubMed, CrossRef and OpenAlex, audit a manuscript against any of 49 reporting guidelines and risk-of-bias tools, plus statistics, figures and s'
   },
   {
@@ -1431,6 +1519,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-28',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '生物医学研究 agent 技能的策展合集，覆盖基因组学、蛋白组学、单细胞分析、临床 AI 与蛋白设计。',
     descEn: 'A curated collection of AI agent skills for biomedical research, covering genomics, proteomics, single-cell analysis, clinical AI, and protein design.'
   },
   {
@@ -1447,6 +1536,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-28',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '把任意 agent 变成科研合作者：280 多个开源技能，覆盖文献综述、假设、实验设计、数据分析。',
     descEn: 'Turn any AI agent into a research co-scientist: 280+ open-source agent skills for literature reviews, hypotheses, experimental design, data analysis, paper writing, citation verification and peer revi'
   },
   {
@@ -1463,6 +1553,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-09-05',
     license: 'MIT',
     caveat: '',
+    descZh: '即插即用的科研绘图技能，支持 Claude Code、Codex、Cursor 等编码 agent。',
     descEn: 'Drop-in scientific plotting skill for Claude Code, Codex, Cursor, and other coding agents.'
   },
   {
@@ -1479,6 +1570,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-09-22',
     license: 'CC0-1.0',
     caveat: '',
+    descZh: '基因组学与生物信息 agent 技能、MCP 与基准的策展清单，适配 Claude Code、Copilot、Codex、Cursor、Gemini CLI 等。',
     descEn: 'A curated list of awesome genomics and bioinformatics agentic skills, MCPs and benchmarks for Claude Code, Copilot, Codex, Cursor, Gemini CLI, etc'
   },
   {
@@ -1495,6 +1587,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-23',
     license: 'MIT',
     caveat: '',
+    descZh: '计算生物学技能：RNA-seq、单细胞、蛋白结构、分子动力学、多肽设计与文献挖掘。',
     descEn: 'Agent Skills for computational biology — RNA-seq, single-cell, protein structure, molecular dynamics, peptide design, literature mining and publication figures. Turn any AI coding agent into a computa'
   },
   {
@@ -1511,6 +1604,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-23',
     license: 'MIT-0',
     caveat: '',
+    descZh: '医疗与生命科学的开源 agent 技能：43 个技能覆盖病历编码、风险调整、理赔分析、质量度量等。',
     descEn: 'Open-source healthcare AI agent skills and life sciences agent skills. 43 skills for medical coding, risk adjustment, claims analytics, quality measures, genomics, imaging, and drug discovery across 1'
   },
   {
@@ -1527,6 +1621,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-30',
     license: 'MIT',
     caveat: '',
+    descZh: '小分子与蛋白药物方向的技能：化学信息学、分子机器学习、对接与动力学、蛋白设计平台、靶点发现。',
     descEn: 'Agent Skills for small-molecule and protein therapeutics: cheminformatics, molecular ML, docking and dynamics, protein design platforms, and target-discovery knowledge graphs.'
   },
   {
@@ -1543,6 +1638,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-09-13',
     license: 'Apache-2.0',
     caveat: '',
+    descZh: '研究优先的生信技能：单任务边界、事实优先的提问，可选连接器先声明再用。',
     descEn: 'Research-first bioinformatics agent Skills with one-job boundaries, fact-first intake, and disclosure-first optional connectors.'
   },
   {
@@ -1559,6 +1655,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-04-18',
     license: 'MIT',
     caveat: '',
+    descZh: '生信 agent 技能的 MCP 服务端：可直接在 Claude Code 中查询含 78 条生信工作流的知识图谱。',
     descEn: 'MCP server for bioinformatics agent skills — query a knowledge graph of 78 bioinformatics workflows directly from Claude Code'
   },
   {
@@ -1575,6 +1672,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-26',
     license: '未标注',
     caveat: '',
+    descZh: '生成 BioRender 风格、发表级生物医学机制图提示词的技能，适配 GPT Image、Codex、Claude Code 与 OpenCode。',
     descEn: 'Agent Skill for creating BioRender-inspired, publication-quality biomedical mechanism figure prompts for GPT Image, Codex, Claude Code, and OpenCode.'
   },
   {
@@ -1591,6 +1689,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-04-13',
     license: 'MIT',
     caveat: '',
+    descZh: 'Bioclaw 官方技能库，面向生物信息与组学流程。',
     descEn: 'Official Bioclaw Skills (bioskills) Library for Bioinformatics and Omics Workflows'
   },
   {
@@ -1607,6 +1706,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-08',
     license: 'MIT',
     caveat: '',
+    descZh: '循证护理报告技能（EBP 5A 流程）：对应台湾护理 N1–N4 进阶、PICO 生成、文献检索与报告撰写。',
     descEn: 'Claude Code skill for evidence-based nursing reports (EBP 5A pipeline) — Taiwan nursing N1–N4 career advancement, PICO generation, literature search, CASP appraisal, synthesis, APA 7 formatting, Cross'
   },
   {
@@ -1623,6 +1723,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-10-29',
     license: 'Apache-2.0',
     caveat: '',
+    descZh: '构建与运行 Nextflow 流程的 agent 技能。',
     descEn: 'Agent skills for building and running Nextflow pipelines.'
   },
   {
@@ -1639,6 +1740,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-01-04',
     license: '未标注',
     caveat: '',
+    descZh: '药物发现情报插件：靶点验证、竞争情报、文献分析与临床试验洞察。',
     descEn: 'Drug Discovery Intelligence plugin for Claude Code. AI-powered target validation,  competitive intelligence, literature analysis & clinical trials insights.  Integrates Open Targets, ChEMBL, PubMed &'
   },
   {
@@ -1655,6 +1757,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2024-07-06',
     license: 'GPL-3.0',
     caveat: '',
+    descZh: '群体遗传学分析用的脚本与技能。',
     descEn: 'Some script and skills in Population Genetic analyzes'
   },
   {
@@ -1671,6 +1774,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-18',
     license: 'MIT',
     caveat: '',
+    descZh: '面向临床医生与湿实验科学家的生信 agent 桌面端，基于 DeepSeek Harness：一键安装、技能商店、离线模式。',
     descEn: 'The bioinformatics agent desktop for clinicians and wet-lab scientists — built on DeepSeek Harness. One-click installers, a skill store, offline mode.'
   },
   {
@@ -1687,6 +1791,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-02',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '🔬 A curated collection of 23,000+ agent skills for reproducible empirical research across 8 social science disciplines. | 精选 23,000+ AI Agent 技能库，覆盖 8 大社会科学学科的可复现实证研究，支持用户上传 Skills。-- Maintained by Co',
     descEn: '🔬 A curated collection of 23,000+ agent skills for reproducible empirical research across 8 social science disciplines. | 精选 23,000+ AI Agent 技能库，覆盖 8 大社会科学学科的可复现实证研究，支持用户上传 Skills。-- Maintained by Co'
   },
   {
@@ -1703,6 +1808,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-05-15',
     license: 'MIT',
     caveat: '',
+    descZh: '从目标期刊已发表的论文里学它的写作规范，然后逐节把你的稿件改到符合该刊。',
     descEn: 'Learn any journal\'s writing conventions from its published papers, then revise your manuscript to match — section by section.'
   },
   {
@@ -1719,6 +1825,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-07-20',
     license: 'MIT',
     caveat: '',
+    descZh: '把 AI 助手变成经济学论文写作专家：综合 Cochrane、McCloskey、Shapiro、Head、Bellemare 等 50 多份写作指南。',
     descEn: 'Agent Skill that transforms AI assistants into expert economics paper writers. Synthesizes 50+ guides by Cochrane, McCloskey, Shapiro, Head, Bellemare, Goldin, Kremer. Compatible with Claude Code and'
   },
   {
@@ -1735,6 +1842,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-07',
     license: 'CC0-1.0',
     caveat: '',
+    descZh: '面向经济学研究、教学与政策分析的 AI 工具、agent 技能与资源清单，由 OpenEcon 团队维护。',
     descEn: 'A curated list of AI tools, agent skills, libraries, and resources for economics research, teaching, and policy analysis. Maintained by the OpenEcon team.'
   },
   {
@@ -1751,6 +1859,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-06-02',
     license: '未标注',
     caveat: '',
+    descZh: 'social-science-paper-writing 是一个面向社会科学论文写作的 Codex/ChatGPT skill，用于辅助完成选题诊断、研究问题细化、论文大纲搭建、文献综述规划、CNKI/Google Scholar 到 Zotero 的文献工作流、草稿评审、章节修订、引用与证据风险检查，以及投稿前检查。  它的核心目标不是“把文字润色得更像论文”，而是帮助作者把论文写成一个可检验、',
     descEn: 'social-science-paper-writing 是一个面向社会科学论文写作的 Codex/ChatGPT skill，用于辅助完成选题诊断、研究问题细化、论文大纲搭建、文献综述规划、CNKI/Google Scholar 到 Zotero 的文献工作流、草稿评审、章节修订、引用与证据风险检查，以及投稿前检查。  它的核心目标不是“把文字润色得更像论文”，而是帮助作者把论文写成一个可检验、'
   },
   {
@@ -1767,6 +1876,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-08-23',
     license: 'MIT',
     caveat: '',
+    descZh: '要求证据约束的社科论文修改技能：削减防御性表述而不削弱学术审慎，把核心贡献提到前面。',
     descEn: 'An evidence-bound academic revision skill for social science research. It reduces defensive prose without weakening scholarly caution, foregrounds core contributions, compresses repetitive qualificati'
   },
   {
@@ -1783,6 +1893,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-01',
     license: 'MIT',
     caveat: '',
+    descZh: '经济与金融研究的证据优先工作流：文献 → 识别策略 → 数据 → 计量 → 可验证 LaTeX，含 43 个数据源。',
     descEn: 'Evidence-first AI workflow for economic and financial research: literature → identification → data → econometrics → verifiable LaTeX. 43 data sources, 58 method modules, 18 AI skills, 30 journal templ'
   },
   {
@@ -1799,6 +1910,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-02',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '面向 Claude Code 与 Codex 的技能，取材自已发表的社会科学方法文献，覆盖实验设计、计算文本分析等。',
     descEn: 'Agentic skills for Claude Code and Codex, built from published social-science methods sources. Covers experimental design, computational text analysis, manuscript QA, and transparent reporting.'
   },
   {
@@ -1815,6 +1927,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-02',
     license: 'MIT',
     caveat: '',
+    descZh: '面向 AER / AER:Insights / AEJ 投稿的技能：识别策略优先、符合 AEA 规范的复现包、Keith Head 式引言。',
     descEn: 'Agent skills for manuscripts aimed at AER / AER:Insights / AEJ: identification-first empirics, AEA-compliant replication packages, Keith-Head intros, a simulated referee pass, R&R responses. | 面向 AER'
   },
   {
@@ -1831,6 +1944,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-05-16',
     license: 'MIT',
     caveat: '',
+    descZh: '面向人文社科研究的 Codex 技能：研究设计、写作、问卷、访谈、编码与投稿审计。',
     descEn: 'Codex skill for humanities and social-science research design, writing, surveys, interviews, coding, and submission audits.'
   },
   {
@@ -1847,6 +1961,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-01',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '在真正的审稿人之前先给你的经济学论文写一份审稿意见：可核实的意见 + 可执行的修改计划。',
     descEn: 'Referee report on your economics paper before a real referee sees it — verified comments and a revision plan your agents implement. Agent Skill for Claude Code & Codex.'
   },
   {
@@ -1863,6 +1978,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-27',
     license: 'MIT',
     caveat: '',
+    descZh: '经管实证论文中文学术 Word 文档生成器',
     descEn: '经管实证论文中文学术 Word 文档生成器'
   },
   {
@@ -1879,6 +1995,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-07',
     license: 'MIT',
     caveat: '',
+    descZh: '把经济学论文变成研讨会可用的 Beamer 讲稿，带计时讲者脚本，覆盖会议、求职与评论人幻灯片。',
     descEn: 'Turn an economics paper into a seminar-ready Beamer talk with a timed speaker script — conference, job-market and discussant slides. Agent Skill for Claude Code & Codex.'
   },
   {
@@ -1895,6 +2012,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-10-08',
     license: 'MIT',
     caveat: '',
+    descZh: '可安装的宏观 Nowcast 与货币政策分析技能：结构性统计基线 + 机器学习校准。',
     descEn: 'An installable agent skill for macroeconomic nowcasting and monetary-policy analysis. Structural statistical baselines with ML calibration for GDP forecasts and policy-rate signals (US and Canada), wi'
   },
   {
@@ -1911,6 +2029,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-07-21',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '面向计算社会科学（CSS）的科研软件工程技能。',
     descEn: 'Expert Research Software Engineer for Computational Social Science (CSS).'
   },
   {
@@ -1927,6 +2046,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-03-31',
     license: 'MIT',
     caveat: '',
+    descZh: '多 agent 的实证经济学硕士论文写作流程：17 个 agent、8 条规则、11 个技能，接入 RAG。',
     descEn: 'Multi-agent Claude Code workflow for writing an empirical economics Master thesis — 17 agents, 8 rules, 11 skills, RAG integration'
   },
   {
@@ -1943,6 +2063,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-03-14',
     license: '未标注',
     caveat: '',
+    descZh: '面向社科研究（经济学与政治学）的 Claude Code 配置：42 个技能、质量门禁、对抗性质检与因果推断流程。',
     descEn: 'Claude Code configuration for social science research (Economics & Political Science) — 42 skills, quality gates, adversarial QA, causal inference workflows'
   },
   {
@@ -1959,6 +2080,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-06-13',
     license: 'MIT',
     caveat: '',
+    descZh: '把 PyPSA 建模判断编码成 9 个技能：网络、约束、现实性检查、市场、经济性与报告，每段脚本与代码片段都跑过。',
     descEn: 'Nine agent skills encoding PyPSA modeling judgment: networks, constraints, realism checks, markets, economics, reporting. Every script and snippet tested against solved networks.'
   },
   {
@@ -1975,6 +2097,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-03-04',
     license: 'MIT',
     caveat: '',
+    descZh: '面向政治学与计算社会科学的文献综述技能，要求引用逐条核实。',
     descEn: 'Claude Code skill for citation-verified literature surveys in political science & computational social science'
   },
   {
@@ -1991,6 +2114,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-08-09',
     license: 'MIT',
     caveat: '',
+    descZh: '做经济理论推演的一组 Claude Code 技能：一次成型的数学证明、对抗式验证的 codex-math，以及协作推演。',
     descEn: 'A toolkit of Claude Code skills for doing economic theory with LLMs: math-proof (single-pass proving), codex-math (adversarial verification), and co-math (multi-agent proof projects). With a VCG-for-g'
   },
   {
@@ -2007,6 +2131,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-26',
     license: 'MIT',
     caveat: '',
+    descZh: '多项目体育数据分析技能库：可迁移的建模判断——原则、验证、防泄漏与诚实的评估。',
     descEn: 'Multi-sport data science Agent Skills library. Portable judgment for sports modeling — doctrine, validation, leakage control, and honest evaluation.'
   },
   {
@@ -2023,6 +2148,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-30',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '有出处的佛学技能：导师人格，加上可复用的能力技能（引文溯源、引证解析）与一个 MCP 服务端，强调保真。',
     descEn: 'Source-grounded Buddhist AI skills: master personas, plus reusable capability skills (quote tracing, citation resolution) and an MCP server — fidelity-tested against CBETA, SuttaCentral and BDRC.'
   },
   {
@@ -2039,6 +2165,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-09-22',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '人文学科写作的端到端助手（开放 SKILL.md 格式）：11 种模式，从苏格拉底式打磨研究问题到 AI 使用声明。',
     descEn: 'End-to-end humanities writing assistant — an Agent Skill (open SKILL.md format). 11 modes from Socratic research-question sharpening through AI-use disclosure. Bilingual (EN/中文), discipline-aware (lit'
   },
   {
@@ -2055,6 +2182,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-07-08',
     license: 'MIT',
     caveat: '',
+    descZh: '应用语言学论文写作的 Codex 技能，内置面向 2026 年的 SSCI 一区语言学期刊清单，并覆盖二语习得、TESOL、二语写作。',
     descEn: 'A Codex skill for applied linguistics writing, with a built-in 2026-oriented SSCI Q1 linguistics journal list and guidance for SLA, TESOL, L2 writing, and AI-assisted language teaching.一个用于应用语言学论文写作的'
   },
   {
@@ -2071,6 +2199,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-09-16',
     license: 'MIT',
     caveat: '',
+    descZh: '给人文学者的结构化研究技能与质量门禁。',
     descEn: 'Structured research skills and quality gates for humanities scholars using AI agents.'
   },
   {
@@ -2087,6 +2216,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-10-27',
     license: 'MIT',
     caveat: '',
+    descZh: '乌克兰村庄档案检索的技能、方法与原始材料，为「Місток」项目所做，现公开给所有人。',
     descEn: 'Скіли, методики й сирі матеріали архівного пошуку по українських селах. Напрацьовано для «Містка», викладено для всіх / Claude Code skills and methods for archival research on Ukrainian villages'
   },
   {
@@ -2103,6 +2233,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-02-15',
     license: 'MIT',
     caveat: '',
+    descZh: '把豆瓣收藏同步到 Markdown 的 agent 技能：导出并增量同步书影音记录。',
     descEn: 'Douban (豆瓣) collection sync to Markdown — agent skill for exporting and incrementally syncing book/movie/music history'
   },
   {
@@ -2119,6 +2250,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-23',
     license: 'MIT',
     caveat: '',
+    descZh: '在 agent 里说一句话就拿到能交付的设计：网页、App 原型、应用商店宣传图、小红书图文、可编辑 PPTX、动画与信息图；6 个候选方向里挑 3 个，92 种带样张的风格库。',
     descEn: 'Huashu Design 3.4 · 在 agent 里打一句话，拿回能交付的设计：网页 / App 原型 / App Store 宣传图 / 小红书图文 / 可编辑 PPTX / 动画 / 信息图 · 六个候选挑三个方向 · 92 种带样张的风格库 · 该是图的地方放真图 · HTML-native design skill for Claude Code, Codex, Cursor & a'
   },
   {
@@ -2135,6 +2267,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-03',
     license: 'Apache-2.0',
     caveat: '',
+    descZh: '配合 Stitch MCP 服务端使用的一组 agent 技能，遵循 Agent Skills 开放标准，可与多种编码 agent 兼容。',
     descEn: 'A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude C'
   },
   {
@@ -2151,6 +2284,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-13',
     license: 'MIT',
     caveat: '',
+    descZh: '面向 Claude、Gemini CLI、Codex 等 agent 的 Logo 设计技能：原则、流程、SVG 工艺、测试工具与 1400 多个案例库。',
     descEn: 'A comprehensive logo-design skill for Claude, Gemini CLI, Codex and other AI agents: principles, process, SVG craft, testing tools and a 1,400+ logo reference library.'
   },
   {
@@ -2167,6 +2301,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-10-21',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '把 Markdown 一键排成可直接粘进公众号编辑器的精致 HTML：6 套精选主题、主题生成器与双关卡校验。',
     descEn: '把 Markdown 一键排成可直接粘进公众号编辑器的精致 HTML —— 6 套精选主题 + 主题生成器 + 双关卡校验。An AI-agent skill that turns Markdown into paste-ready WeChat article HTML.'
   },
   {
@@ -2183,6 +2318,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-03',
     license: 'MIT',
     caveat: '',
+    descZh: '面向 Claude Code、Codex 等 agent 的 UI 设计技能：先探索不同方向，并排比较，再对着真实截图打磨。',
     descEn: 'UI design skill for Claude Code, Codex and other AI agents: explore distinct directions, compare them side by side, refine against real screenshots. 给 AI Agent 用的 UI 设计 Skill。'
   },
   {
@@ -2199,6 +2335,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-30',
     license: 'MIT',
     caveat: '',
+    descZh: '设计师技能合集：从调研到设计系统、界面、交互与交付的 agent 技能、命令与插件。',
     descEn: 'Designer Skills Collection: agentic skills, commands, and plugins for design — from research to systems, UI, interaction, and delivery.'
   },
   {
@@ -2215,6 +2352,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-02',
     license: 'NOASSERTION',
     caveat: '',
+    descZh: '把 Claude Code / Codex 变成动效工作室的技能，专门做配音驱动的讲解视频：词级配音同步、109 种动效。',
     descEn: 'Agent skill that turns Claude Code / Codex into a motion-design studio for voiceover-driven explainer videos — word-level voiceover sync, 109 motion recipe cards, an anti-slideshow camera system, Remo'
   },
   {
@@ -2231,6 +2369,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-06-28',
     license: 'MIT',
     caveat: '',
+    descZh: '67 个 DESIGN.md 与 SKILL.md 设计技能文件清单，适用于 Claude Design、Google Stitch、Codex、Cursor 等工具。',
     descEn: 'List of 67 awesome DESIGN.md and SKILL.md design skill files for agentic tools like Claude Design, Google Stitch, Codex, Cursor, and other AI tools'
   },
   {
@@ -2247,6 +2386,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-18',
     license: 'MIT',
     caveat: '',
+    descZh: '面向 Claude Code、Codex、Cursor、Copilot 与 Gemini CLI 的设计系统技能：DTCG 令牌、WCAG 2.2 AA–AAA、2144 个设计系统、26 个技能。',
     descEn: 'Design-system skills for Claude Code, Codex, Cursor, Copilot and Gemini CLI: DTCG tokens, WCAG 2.2 AA to AAA, 2,144 design systems, 26 skills, any-framework code, and 52 gates that fail the build inst'
   },
   {
@@ -2263,6 +2403,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-01',
     license: 'MIT',
     caveat: '',
+    descZh: '编辑级图表设计技能，支持 Claude Code、Codex、GitHub Copilot、Cursor 等：54 种图表类型，自包含 HTML + SVG。',
     descEn: 'Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows.'
   },
   {
@@ -2279,6 +2420,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-26',
     license: 'MIT',
     caveat: '',
+    descZh: '给编码 agent 审美的技能：艺术指导、参考图与浏览器实检，而不是千篇一律的 AI 页面。',
     descEn: 'Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages'
   },
   {
@@ -2295,6 +2437,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-03',
     license: 'Apache-2.0',
     caveat: '',
+    descZh: '给编码 agent 的一套设计词汇：用 polish / bolder 调方向，用 critique / audit 做评审，在交付前挡住「AI 味」。',
     descEn: 'The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.'
   },
   {
@@ -2311,6 +2454,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-12-01',
     license: 'Apache-2.0',
     caveat: '',
+    descZh: '把想法、计划或代码库变成可交互图解或一页纸结论：10 种图型，含架构诊断、故事视频与 PR 走查。',
     descEn: 'Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An A'
   },
   {
@@ -2327,6 +2471,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-04-28',
     license: '未标注',
     caveat: '',
+    descZh: '数据科学与 AI/ML 技能套件，衍生自 iannuttall/claude-agents。',
     descEn: '🤖 Data Science & AI/ML skill suite derived from iannuttall/claude-agents.'
   },
   {
@@ -2343,6 +2488,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-11-22',
     license: 'MIT',
     caveat: '',
+    descZh: 'CS × CE × EE 技能树（计算机与电子电气技能树）：把计算机科学、计算机工程、电子电气及其数学物理基础做成能点亮的技能树，228 个技能、319 条必须前置，附课程证据、中英学习路线、练习和知识导览。纯静态网页，离线可用。Skill tree for CS, CE and EE with evidence-backed prerequisites, bilingual learning r',
     descEn: 'CS × CE × EE 技能树（计算机与电子电气技能树）：把计算机科学、计算机工程、电子电气及其数学物理基础做成能点亮的技能树，228 个技能、319 条必须前置，附课程证据、中英学习路线、练习和知识导览。纯静态网页，离线可用。Skill tree for CS, CE and EE with evidence-backed prerequisites, bilingual learning r'
   },
   {
@@ -2359,6 +2505,7 @@ export const moreSkills: SkillRepoMore[] = [
     pushed: '2026-08-05',
     license: 'MIT',
     caveat: '',
+    descZh: '汉语言文学专业 AI 技能合集。含半文半白写作（王力语法）、说文解字、诗词格律、古籍句读、声韵学、训诂、经学引证等。严小焕 · 数字人文方向。',
     descEn: '汉语言文学专业 AI 技能合集。含半文半白写作（王力语法）、说文解字、诗词格律、古籍句读、声韵学、训诂、经学引证等。严小焕 · 数字人文方向。'
   },
 ]

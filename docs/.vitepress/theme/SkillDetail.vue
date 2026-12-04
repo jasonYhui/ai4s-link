@@ -52,7 +52,11 @@ const forksText = computed(() => {
 
     <section class="skdp-block">
       <h2>简介</h2>
-      <p>{{ s.summary }}</p>
+      <p class="skdp-desc-zh">{{ (s as any).descZh || s.summary }}</p>
+      <details v-if="(s as any).descEn" class="skdp-origin">
+        <summary>英文原文</summary>
+        <p class="skdp-en">{{ (s as any).descEn }}</p>
+      </details>
     </section>
 
     <section v-if="s.covers && s.covers.length" class="skdp-block">
@@ -71,14 +75,6 @@ const forksText = computed(() => {
       </p>
     </section>
 
-    <section v-else-if="(s as any).descEn" class="skdp-block">
-      <h2>仓库原始简介</h2>
-      <blockquote class="skdp-en">{{ (s as any).descEn }}</blockquote>
-      <p class="skdp-src">
-        该条目尚未做中文精读，以上为仓库英文简介原文，未翻译以免失真；完整说明见
-        <a :href="`https://github.com/${s.repo}`" target="_blank" rel="noopener">{{ s.repo }}</a>。
-      </p>
-    </section>
 
     <section class="skdp-block">
       <h2>怎么用</h2>

@@ -2632,3 +2632,29 @@ body.skills-full .VPDoc,
   white-space: nowrap;
   border: 0;
 }
+
+/* Skill 详情：中文简介与英文原文折叠 */
+.skdp-desc-zh { font-size: 0.9rem !important; color: var(--vp-c-text-2) !important; }
+.vp-doc .skdp-origin {
+  margin-top: 0.5rem;
+  border: none;
+}
+.vp-doc .skdp-origin summary {
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: var(--vp-c-text-3);
+  list-style: none;
+}
+.vp-doc .skdp-origin summary::-webkit-details-marker { display: none; }
+.vp-doc .skdp-origin summary::before { content: '▸ '; }
+.vp-doc .skdp-origin[open] summary::before { content: '▾ '; }
+.skdp-origin .skdp-en {
+  margin-top: 0.4rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  background: var(--vp-c-default-soft);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--vp-c-text-3);
+}
