@@ -1,31 +1,31 @@
 ---
 title: 突破
-description: AI4S 重大突破时间线，按时间倒序整理，从 AlphaFold 2 到 AlphaEvolve，每条附可核实的出处
+description: AI4S 近一年重要突破，按学科与时间筛选，每条附期刊出处与中文摘要
 aside: false
 ---
 
 <BreakthroughTimeline />
 
-## 这条时间线怎么来的
+## 收录口径
 
-不是「AI 又发论文了」的新闻流，而是**方法层面的推进**：一个新模型让某个科研环节从「做不了」变成「能做」，或者从「一个月」变成「一天」。所以收录时只问三个问题：
+只问三个问题，答不上来就不收：
 
-1. **有没有正式论文或官方公告**？只有预印本和媒体报道的暂不收。
-2. **有没有改变具体环节**？只提指标、不改流程的，归到论文里，不归到这里。
-3. **别人能不能用**？开源、开放 API、或至少有可复现方法的优先。
+1. **有没有把某个环节的能力边界推过去？** 从「做不了」到「能做」，或从「一个月」到「一天」。
+2. **有没有可核对的出处？** 期刊论文页、机构公告或正式发布；只有预印本的会标出来。
+3. **别人能不能用？** 开源、开放 API，或至少方法写得能复现。
 
-## 目前的收录范围
+反面清单：模型榜单涨点、产品发布会、纯评论与展望，一律不收。
 
-- 已整理到 **2025 年 5 月**（AlphaEvolve）。
-- 2025 年 6 月之后的突破我还没有可靠信源，宁缺不写。如果你看到值得收录的，欢迎按下面的方式提交。
+## 来源与更新
+
+- **主源**：Nature Machine Intelligence、Nature Computational Science、Nature、Science、PNAS。
+- **补源**：arXiv（只作线索，需期刊或官方来源确认）、机构博客（网络可达时）。
+- **节奏**：每月巡检一次，抓新条目、核实出处后追加。顶部「最后更新」显示数据截止日期。
+- **分级**：「突破」与「重要进展」是本站判断，标准是看它改变了哪个科研环节，而不是看引用数。
 
 ## 怎么投稿
 
-- **交叉论坛**（推荐，适合讨论某条算不算「突破」）：[发到 GitHub Discussions](https://github.com/jasonYhui/ai4s-link/discussions)
-- **GitHub Issue**（适合直接给一条，附论文链接与日期）：[提交](https://github.com/jasonYhui/ai4s-link/issues/new)
+看到值得收录的进展，直接开 Issue 或发到 Discussions，附上论文或公告链接：
 
-请在标题里带上 `[突破]` 前缀，并附上期刊 / DOI / 官方公告链接。
-
-## 验证日期
-
-2026-11-29（时间线首批 16 条）
+- [提交 Issue](https://github.com/jasonYhui/ai4s-link/issues/new)
+- [发到 Discussions](https://github.com/jasonYhui/ai4s-link/discussions)

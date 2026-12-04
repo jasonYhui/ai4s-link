@@ -1,0 +1,312 @@
+/**
+ * 近一年 AI4S 突破（2025-12 起）
+ *
+ * 来源：Nature Machine Intelligence / Nature Computational Science 的论文页，
+ * 逐条取原文标题、发表日期与摘要后写中文摘要；日期与链接均可点开核对。
+ * impact 为本站判断（突破 / 重要进展），口径是「有没有把某个科研环节的能力边界推过去」。
+ */
+export interface BreakthroughRecent {
+  date: string
+  title: string
+  titleEn: string
+  summary: string
+  category: string
+  impact: '突破' | '重要进展'
+  journal: string
+  url: string
+}
+
+export const recentCategories = ['全部', '生命与医学', '物质与工程', '数学与计算', '地球与环境', '社会科学', '通用科研方法']
+
+export const recentBreakthroughs: BreakthroughRecent[] = [
+  {
+    date: '2026-11-27',
+    title: 'ProDiT：按指定功能与构象状态生成蛋白',
+    titleEn: 'Generating proteins with computationally predicted functions and multiple states via multimodal diffusion',
+    summary: '多模态扩散模型同时建模序列与结构，能按「想要的功能 + 多个构象状态」生成蛋白，把设计目标从「像天然蛋白」推到「按功能下单」。',
+    category: '生命与医学',
+    impact: '突破',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01329-2'
+  },
+  {
+    date: '2026-11-27',
+    title: '长上下文 RNA 生成基础模型',
+    titleEn: 'A long-context generative foundation model for versatile RNA design',
+    summary: '把上下文窗口拉长后，RNA 生成模型第一次能做长序列、可控的功能设计，而不只是短片段拼接。',
+    category: '生命与医学',
+    impact: '突破',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01321-w'
+  },
+  {
+    date: '2026-11-26',
+    title: 'MatInvent：少量标注也能做逆向材料设计',
+    titleEn: 'Accelerating inverse materials design using generative diffusion models with reinforcement learning',
+    summary: '用扩散模型加强化学习替代上万条标注数据，把「给定性能反推结构」的成本降一个量级。',
+    category: '物质与工程',
+    impact: '突破',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01334-5'
+  },
+  {
+    date: '2026-11-16',
+    title: '给 LLM 加认知约束，才更像真人群体',
+    titleEn: 'Cognitive grounding improves LLM simulation of collective human behavior',
+    summary: '「回答得像人」不等于「决策过程像人」；加入认知建模后，智能体交互出的集体结果才与真实人群一致。',
+    category: '社会科学',
+    impact: '重要进展',
+    journal: 'NCSS',
+    url: 'https://www.nature.com/articles/s43588-026-01080-z'
+  },
+  {
+    date: '2026-10-13',
+    title: 'AMIFound：一个模型修各种医学影像退化',
+    titleEn: 'An all-in-one foundation model for multimodal medical image restoration and enhancement',
+    summary: '把噪点、运动伪影、低剂量、模态差异统一到一个基础模型处理，替代一堆专用小模型。',
+    category: '生命与医学',
+    impact: '重要进展',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01310-z'
+  },
+  {
+    date: '2026-09-28',
+    title: '概率机器学习做区域气候风险降尺度',
+    titleEn: 'Regional climate risk assessment from climate models using probabilistic machine learning',
+    summary: '用概率模型替代昂贵的物理降尺度，把全球气候模式的分辨率缺口补到区域决策可用的尺度。',
+    category: '地球与环境',
+    impact: '突破',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01308-7'
+  },
+  {
+    date: '2026-09-10',
+    title: 'MatBrain：两个小模型协作的晶体材料智能体',
+    titleEn: 'A collaborative agent with two lightweight synergistic models for autonomous crystal materials research',
+    summary: '不靠千亿参数，用两个专门化小模型分工协作，完成晶体材料研究中的检索与工具调用。',
+    category: '物质与工程',
+    impact: '重要进展',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01298-6'
+  },
+  {
+    date: '2026-09-03',
+    title: '量子神经算子：表达能力与量子比特成本的再权衡',
+    titleEn: 'Quantum neural operators with implicit quadratic frame and expressivity advantages',
+    summary: '带隐式二次框架的量子神经算子，解 PDE 时用更少量子比特换取可证明的表达能力优势。',
+    category: '数学与计算',
+    impact: '重要进展',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01289-7'
+  },
+  {
+    date: '2026-07-13',
+    title: '蛋白适应度预测的缩放规律',
+    titleEn: 'Understanding language model scaling for protein fitness prediction',
+    summary: '系统检验「模型越大越好」在蛋白适应度预测上是否成立，给出何时该扩规模、何时无效的判断依据。',
+    category: '生命与医学',
+    impact: '重要进展',
+    journal: 'NCSS',
+    url: 'https://www.nature.com/articles/s43588-026-01010-z'
+  },
+  {
+    date: '2026-07-10',
+    title: '局部赝势让神经网络量子蒙特卡洛可用于真实材料',
+    titleEn: 'Empowering neural network-based quantum Monte Carlo with local pseudopotentials',
+    summary: '此前只能算小体系，引入局部赝势后能处理含重元素的真实材料，计算量不再爆炸。',
+    category: '物质与工程',
+    impact: '突破',
+    journal: 'NCSS',
+    url: 'https://www.nature.com/articles/s43588-026-01008-7'
+  },
+  {
+    date: '2026-06-11',
+    title: 'ConfSeq：把三维分子构象变成语言模型能读的序列',
+    titleEn: 'Bridging three-dimensional molecular structures and artificial intelligence with a conformation description language',
+    summary: '设计构象的 token 化表示，让 LLM 第一次能直接处理三维分子构象信息。',
+    category: '数学与计算',
+    impact: '重要进展',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01250-8'
+  },
+  {
+    date: '2026-05-18',
+    title: '用机器学习加患者来源肿瘤数据找免疫治疗新靶点',
+    titleEn: 'Immunotherapy drug target identification using machine learning and patient-derived tumour explant validation',
+    summary: '针对免疫治疗响应率低的人群，从患者来源数据里筛出可绕过耐药机制的新靶点。',
+    category: '生命与医学',
+    impact: '重要进展',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01201-3'
+  },
+  {
+    date: '2026-04-30',
+    title: 'DeepSeMS：从全球海洋微生物组里挖次级代谢产物',
+    titleEn: 'DeepSeMS: revealing the hidden biosynthetic potential of the global ocean microbiome with a large language model',
+    summary: '用深度学习从宏基因组预测生物合成基因簇的产物，把「未培养微生物」的化学潜力变成可搜索的库。',
+    category: '生命与医学',
+    impact: '突破',
+    journal: 'NCSS',
+    url: 'https://www.nature.com/articles/s43588-026-00983-1'
+  },
+  {
+    date: '2026-04-29',
+    title: '天然产物小分子基础模型',
+    titleEn: 'Pretraining a foundation model for small-molecule natural products',
+    summary: '为天然产物专门预训练基础模型，摆脱「一个下游任务训一个模型」的做法。',
+    category: '生命与医学',
+    impact: '重要进展',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01226-8'
+  },
+  {
+    date: '2026-04-24',
+    title: '材料科学的多模态大模型',
+    titleEn: 'A multimodal large language model for materials science',
+    summary: '把晶体结构与文本知识一起喂进多模态 LLM，用于无机材料的性质理解与预测。',
+    category: '物质与工程',
+    impact: '重要进展',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01214-y'
+  },
+  {
+    date: '2026-04-23',
+    title: '代数语言模型做三维超材料逆向设计',
+    titleEn: 'Algebraic language models for inverse design of metamaterials via diffusion transformers',
+    summary: '用扩散 Transformer 加代数表示，绕开三维超材料逆向设计的组合爆炸。',
+    category: '物质与工程',
+    impact: '重要进展',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01218-8'
+  },
+  {
+    date: '2026-04-22',
+    title: '模型在化学空间边缘的失效与补救',
+    titleEn: 'Molecular deep learning at the edge of chemical space',
+    summary: '定量说明分子模型在训练分布之外如何失效，并给出能外推到新骨架的改进方向。',
+    category: '数学与计算',
+    impact: '重要进展',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01216-w'
+  },
+  {
+    date: '2026-02-02',
+    title: 'DiffSyn：从结构反推合成路线',
+    titleEn: 'DiffSyn: a generative diffusion approach to materials synthesis planning',
+    summary: '把「一种结构对应多条合成路线」的一对多关系显式建模，用于沸石等晶态材料的合成规划。',
+    category: '物质与工程',
+    impact: '突破',
+    journal: 'NCSS',
+    url: 'https://www.nature.com/articles/s43588-025-00949-9'
+  },
+  {
+    date: '2026-01-26',
+    title: 'XPert：预测药物扰动的基因级响应',
+    titleEn: 'Modelling drug-induced cellular perturbation responses with a biologically informed dual-branch transformer',
+    summary: '双分支 Transformer 建模化合物对细胞的基因表达扰动，减少湿实验筛选量。',
+    category: '生命与医学',
+    impact: '重要进展',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-025-01165-w'
+  },
+  {
+    date: '2026-10-26',
+    title: 'TCR–pHLA 结合预测的数据集与基准',
+    titleEn: 'Machine learning dataset and benchmark for accurate T cell receptor–pHLA binding prediction',
+    summary: '补上免疫治疗设计里最缺的一环：可比较的数据集与统一基准，让不同模型第一次能公平对比。',
+    category: '生命与医学',
+    impact: '重要进展',
+    journal: 'NCSS',
+    url: 'https://www.nature.com/articles/s43588-026-01073-y'
+  },
+  {
+    date: '2026-10-09',
+    title: '数据稀缺下的反应预测：主动学习加几何特征',
+    titleEn: 'Advancing chemical reaction prediction in data-scarce drug discovery with active and geometric deep learning',
+    summary: '参考数据不足时用主动学习补样本，提升逆合成预测的可用性。',
+    category: '物质与工程',
+    impact: '重要进展',
+    journal: 'NCSS',
+    url: 'https://www.nature.com/articles/s43588-026-01063-0'
+  },
+  {
+    date: '2026-05-04',
+    title: '带约束的图扩散生成可合成分子',
+    titleEn: 'A collaborative constrained graph diffusion model for the generation of realistic synthetic molecules',
+    summary: '在生成阶段就加入合成可行性约束，减少「生成得漂亮但做不出来」的分子。',
+    category: '物质与工程',
+    impact: '重要进展',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01229-5'
+  },
+  {
+    date: '2026-04-27',
+    title: '精神科临床支持的领域适配大模型',
+    titleEn: 'A domain-adapted large language model to support clinicians in psychiatric clinical practice',
+    summary: '面向精神科门诊做领域适配，在人力短缺场景下辅助临床判断。',
+    category: '生命与医学',
+    impact: '重要进展',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01224-w'
+  },
+  {
+    date: '2026-03-27',
+    title: '网络生物学基础模型的缩放与量化',
+    titleEn: 'Scaling and quantization of large-scale foundation model enables resource-efficient predictions in network biology',
+    summary: '说明这类模型该怎么扩、怎么压，才能在有限算力下做资源高效的生物预测。',
+    category: '生命与医学',
+    impact: '重要进展',
+    journal: 'NCSS',
+    url: 'https://www.nature.com/articles/s43588-026-00972-4'
+  },
+  {
+    date: '2026-02-25',
+    title: '生成蛋白构象系综的扩散模型',
+    titleEn: 'Conditional diffusion with locality-aware modal alignment for generating diverse protein conformational ensembles',
+    summary: '不只预测一个稳定结构，而是生成蛋白的构象系综，逼近真实的动态景观。',
+    category: '生命与医学',
+    impact: '突破',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01198-9'
+  },
+  {
+    date: '2025-12-31',
+    title: '从空间转录组推断单细胞级细胞互作',
+    titleEn: 'Inferring spatial single-cell-level interactions through interpreting cell state and niche correlations learned by self-supervised graph transformer',
+    summary: '用细胞状态与邻域信息推断距离依赖的细胞间信号，把成像数据变成可计算的互作图。',
+    category: '生命与医学',
+    impact: '重要进展',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-025-01161-0'
+  },
+  {
+    date: '2025-12-18',
+    title: '用神经微分方程学细胞命运动力学',
+    titleEn: 'Learning cell dynamics with neural differential equations',
+    summary: '从单细胞快照重建连续的时间动态，而不只是给细胞分群。',
+    category: '生命与医学',
+    impact: '重要进展',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-025-01150-3'
+  },
+  {
+    date: '2025-12-10',
+    title: '游离 RNA 多模态语言模型用于液体活检',
+    titleEn: 'A multimodal cell-free RNA language model for liquid biopsy applications',
+    summary: '针对 cfRNA 数据稀疏问题做多模态建模，服务无创疾病检测。',
+    category: '生命与医学',
+    impact: '重要进展',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-025-01148-x'
+  },
+  {
+    date: '2025-12-05',
+    title: '化学信息引导的立体选择性预测',
+    titleEn: 'Chemistry-informed deep learning model for predicting stereoselectivity and absolute configuration in asymmetric hydrogenation',
+    summary: '在不对称氢化这类反应上预测立体选择性与绝对构型，替代部分实验试错。',
+    category: '物质与工程',
+    impact: '重要进展',
+    journal: 'NCSS',
+    url: 'https://www.nature.com/articles/s43588-025-00920-8'
+  },
+]
