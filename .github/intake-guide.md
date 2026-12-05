@@ -34,7 +34,7 @@
    `slug`、`name`、`repo`、`summary`（一句话，20 字以内）、`category`（必须是 `skills.ts` 里 `skillCategories` 的七个之一）、
    `source: 'GitHub'`、`covers: []`、`excerpt: ''`、`stars`、`forks`、`pushed`、`license`、
    `caveat`（依赖和已知问题，一句话；许可证是 NOASSERTION 时要提醒商用前确认）、
-   `descZh`（两三句中文说明）、`descEn`（脚本输出的英文简介原文）。
+   `descZh`（两三句中文说明）、`descEn`（脚本输出的英文简介原文；仓库没写简介时，根据 README 自己写一句英文，不要留空）。
 5. 新建 `docs/skills/<slug>.md`，内容只有：
 
    ```
