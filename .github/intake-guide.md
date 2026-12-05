@@ -23,7 +23,7 @@
 核实过哪些信息、哪些没能核实，也写在这里。
 ```
 
-## 四类投稿分别怎么处理
+## 各类投稿分别怎么处理
 
 ### 推荐一个 Skill（标签：Skill 投稿）
 
@@ -65,6 +65,17 @@
 1. 用 WebFetch 打开原文链接，拿到标题、作者、发表日期和摘要。
 2. 「文章」加到 `docs/.vitepress/theme/articles.ts` 的 `articles` 数组**开头**（按日期倒序），字段见 `Article` 接口；`image` 留空串，不要加 `featured`。标题和摘要是中文译述，不是全文翻译。
 3. 「突破」加到 `docs/.vitepress/theme/breakthroughs-recent.ts`，字段见 `BreakthroughRecent` 接口。对照 `docs/breakthroughs/index.md` 的「收录口径」三个问题，答不上来的不收；只有预印本、没有期刊或官方来源确认的，`impact` 最多写「重要进展」。
+
+### 推荐一个竞赛（标签：竞赛投稿）
+
+1. 用 WebFetch 打开官方链接，核实竞赛存在、赛题确实是科学问题，并找到报名开始 / 截止日期、参赛资格、奖金、费用。日期在官网上找不到的，结论写「需要补充」。
+2. 不收：报名收费的；泛泛的图像、文本比赛；数学建模、挑战杯这类通用学生竞赛；截止日期已经过去、也没公布下一届的。
+3. 查重：在 `docs/.vitepress/theme/competitions.ts` 里搜名称和域名。同一个竞赛的新一届，直接更新旧条目，不要另加一条。
+4. 在 `competitions` 数组**末尾**加一条，字段见文件顶部 `Competition` 接口。要点：
+   - `category` 只能用 `competitionCategories` 里除「全部」以外的值。
+   - `opens` / `deadline` 写 `YYYY-MM-DD`，不知道就留空串；常年开放的 `deadline` 留空并加 `rolling: true`。状态由页面按日期自动算，不要自己写。
+   - `facts` 至少写「时间」（各阶段日期）「参赛资格」「奖金」三项；形式有特别要求（只能用 Notebook、需 Docker、提供算力等）再加「形式」。报名免费是收录前提，不用写费用。
+   - `verified` 写处理当天的日期。
 
 ### 报告失效或错误（标签：纠错）
 

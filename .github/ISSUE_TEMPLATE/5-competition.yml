@@ -1,0 +1,59 @@
+name: 推荐一个竞赛
+description: 用 AI 解科学问题的竞赛、挑战赛或社区评测。只收报名免费、有官网、日期明确的。
+title: '[竞赛] '
+labels: ['竞赛投稿']
+body:
+  - type: markdown
+    attributes:
+      value: 谢谢投稿。日期和参赛资格我们会去官网再核对一遍；不确定的项可以留空。
+  - type: input
+    id: name
+    attributes:
+      label: 竞赛名称
+      description: 带上届次或年份。
+      placeholder: 例如：CASP17 蛋白质结构预测评测
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 官方链接
+      description: 竞赛官网或平台上的赛事页面，不要给转载或推广链接。
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 学科
+      options:
+        - 生命与医学
+        - 物质与工程
+        - 地球与环境
+        - 数学与计算
+        - 社会科学
+        - 人文与艺术
+        - 通用科研方法
+    validations:
+      required: true
+  - type: input
+    id: dates
+    attributes:
+      label: 报名开始和截止日期
+      placeholder: 例如：2027-01-10 开放，2027-03-31 截止；或「常年开放」
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 赛题和参赛信息
+      description: 要解决什么科学问题；是否限学生或地区、能否组队；奖金；是否提供算力；有没有要求开源方案。
+    validations:
+      required: true
+  - type: checkboxes
+    id: free
+    attributes:
+      label: 确认
+      options:
+        - label: 报名不收费
+          required: true

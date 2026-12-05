@@ -4,6 +4,7 @@ import { resources, topics } from './resources'
 import { recentBreakthroughs } from './breakthroughs-recent'
 import { articles } from './articles'
 import { skillRepos } from './skills'
+import { competitions } from './competitions'
 import { resFilter } from './store'
 
 /** 每个分类的一句说明与图标（24×24 线框，stroke 用 currentColor） */
@@ -53,7 +54,7 @@ function jump(topic: string | null) {
 }
 
 /**
- * 全站搜索：输入时在搜索框下方分组显示资源、Skill、文章、突破的匹配结果。
+ * 全站搜索：输入时在搜索框下方分组显示资源、Skill、文章、突破、竞赛的匹配结果。
  * 资源的匹配规则跟下方资源列表一致，回车仍然跳到完整的资源列表。
  */
 const open = ref(false)
@@ -75,13 +76,16 @@ const found = computed(() => {
   const br = recentBreakthroughs
     .filter((b) => has(kw, b.title, b.titleEn, b.summary, b.category, b.journal))
     .sort((a, b) => b.date.localeCompare(a.date))
+  const cp = competitions.filter((c) => has(kw, c.title, c.org, c.desc, c.category, c.tags.join(' ')))
   const groups = [
-    { name: '资源', total: res.length, items: res.slice(0, 4).map((r) => ({ key: r.slug, title: r.title, sub: r.quota, href: `/resources/${r.slug}`, ext: false })) },
-    { name: 'Skill', total: sk.length, items: sk.slice(0, 4).map((s) => ({ key: s.slug, title: s.name, sub: s.summary, href: `/skills/${s.slug}`, ext: false })) },
-    { name: '文章', total: ar.length, items: ar.slice(0, 3).map((a) => ({ key: a.slug, title: a.title, sub: `${a.source} · ${a.date}`, href: a.originalUrl, ext: true })) },
-    { name: '突破', total: br.length, items: br.slice(0, 3).map((b) => ({ key: b.url, title: b.title, sub: `${b.journal} · ${b.date}`, href: b.url, ext: true })) }
+    { name: '资源', total: res.length, items: res.slice(0, 4).map((r) => ({ key: r.slug, title: r.title, sub: r.quota, href: `/resources/${r.slug}`, ext: false })), more: null },
+    { name: 'Skill', total: sk.length, items: sk.slice(0, 4).map((s) => ({ key: s.slug, title: s.name, sub: s.summary, href: `/skills/${s.slug}`, ext: false })), more: { href: '/skills/', label: ' Skill 目录' } },
+    { name: '文章', total: ar.length, items: ar.slice(0, 3).map((a) => ({ key: a.slug, title: a.title, sub: `${a.source} · ${a.date}`, href: a.originalUrl, ext: true })), more: { href: '/articles/', label: '文章页' } },
+    { name: '突破', total: br.length, items: br.slice(0, 3).map((b) => ({ key: b.url, title: b.title, sub: `${b.journal} · ${b.date}`, href: b.url, ext: true })), more: { href: '/breakthroughs/', label: '突破页' } },
+    // 竞赛的状态按日期变，搜索结果统一指到竞赛页，由那边分组显示
+    { name: '竞赛', total: cp.length, items: cp.slice(0, 3).map((c) => ({ key: c.url, title: c.title, sub: `${c.org} · ${c.rolling ? '常年开放' : `${c.deadline} 截止`}`, href: '/competitions/', ext: false })), more: { href: '/competitions/', label: '竞赛页' } }
   ].filter((g) => g.total)
-  return { groups, resCount: res.length, total: res.length + sk.length + ar.length + br.length }
+  return { groups, resCount: res.length, total: res.length + sk.length + ar.length + br.length + cp.length }
 })
 
 function onSearch() {
@@ -150,8 +154,8 @@ function md(d: string) {
             <button v-if="g.name === '资源' && g.total > g.items.length" type="button" class="hq-more" @click="onSearch">
               看全部 {{ g.total }} 条资源 ↓
             </button>
-            <a v-else-if="g.name !== '资源' && g.total > g.items.length" class="hq-more" :href="g.name === 'Skill' ? '/skills/' : g.name === '文章' ? '/articles/' : '/breakthroughs/'">
-              去{{ g.name === 'Skill' ? ' Skill 目录' : g.name === '文章' ? '文章页' : '突破页' }}看全部 {{ g.total }} 条 →
+            <a v-else-if="g.more && g.total > g.items.length" class="hq-more" :href="g.more.href">
+              去{{ g.more.label }}看全部 {{ g.total }} 条 →
             </a>
           </div>
         </div>
