@@ -210,9 +210,6 @@
     height: 76px;
     font-size: 1.6rem;
   }
-  .res-stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 /* ------------------------------------------------------------------
@@ -494,85 +491,7 @@
 }
 
 /* 资源库顶部 banner */
-.res-banner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  margin: 1.8rem 0 2.2rem;
-  padding: 1.7rem 2rem;
-  border-radius: 16px;
-  overflow: hidden;
-  background: linear-gradient(118deg, #24357a 0%, #3451b2 48%, #4661c4 100%);
-}
 /* 右上角柔光 */
-.res-banner::after {
-  content: '';
-  position: absolute;
-  right: -60px;
-  top: -80px;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 70%);
-  pointer-events: none;
-}
-.res-banner-text {
-  position: relative;
-  z-index: 1;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-.res-banner-kicker {
-  margin: 0 0 0.45rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.72);
-}
-.vp-doc .res-banner-title {
-  margin: 0 0 0.4rem;
-  padding: 0;
-  border-top: none;
-  border-bottom: none;
-  font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-  color: #fff;
-}
-.res-banner-sub {
-  margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.78);
-}
-.res-banner-mark {
-  position: relative;
-  z-index: 1;
-  flex: 0 0 auto;
-  width: 96px;
-  height: 96px;
-  opacity: 0.95;
-}
-
-@media (max-width: 640px) {
-  .res-banner {
-    padding: 1.3rem 1.2rem;
-    gap: 0.8rem;
-  }
-  .vp-doc .res-banner-title {
-    font-size: 1.1rem;
-  }
-  .res-banner-sub {
-    font-size: 0.8rem;
-  }
-  .res-banner-mark {
-    width: 62px;
-    height: 62px;
-  }
-}
 
 /* ------------------------------------------------------------------
    资源库首页放宽内容区
@@ -1231,59 +1150,6 @@
 /* ------------------------------------------------------------------
    精选资源页（付费内容，与免费资源库视觉区分）
    ------------------------------------------------------------------ */
-.premium-lede {
-  font-size: 1rem;
-  color: var(--vp-c-text-2);
-  line-height: 1.75;
-}
-.premium-notice {
-  margin: 1.6rem 0 2rem;
-  padding: 1rem 1.2rem;
-  border-radius: 10px;
-  border-left: 3px solid var(--vp-c-brand-1);
-  background: var(--vp-c-bg-soft);
-}
-.premium-notice strong {
-  font-size: 0.9rem;
-  color: var(--vp-c-text-1);
-}
-.premium-notice p {
-  margin: 0.4rem 0 0;
-  font-size: 0.86rem;
-  line-height: 1.7;
-  color: var(--vp-c-text-2);
-}
-.premium-foot {
-  margin-top: 1rem;
-  padding: 0.8rem 1rem;
-  border-radius: 8px;
-  background: var(--vp-c-bg-soft);
-  font-size: 0.85rem;
-  color: var(--vp-c-text-2);
-}
-.premium-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin: 1rem 0 1.6rem;
-}
-.vp-doc .premium-actions a {
-  padding: 0.45rem 0.9rem;
-  border-radius: 8px;
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  font-size: 0.85rem;
-  color: var(--vp-c-text-1);
-  text-decoration: none !important;
-  transition: border-color 0.2s;
-}
-.vp-doc .premium-actions a:hover {
-  border-color: var(--vp-c-brand-1);
-}
-.premium-meta {
-  font-size: 0.78rem;
-  color: var(--vp-c-text-3);
-}
 
 /* ------------------------------------------------------------------
    导航栏 logo：透明底 PNG，标记略高于字标（按官方稿比例），定高 19.5px。
@@ -1303,10 +1169,6 @@
   margin: 1.6rem 0 2.4rem;
 }
 /* 突破页：近一年流 + 经典折叠 */
-.bt-head { margin-bottom: 0.9rem; }
-.vp-doc .bt-title { margin: 0 0 0.25rem; padding: 0; border: none; font-size: 1.5rem; font-weight: 700; }
-.bt-sub { margin: 0; font-size: 0.82rem; color: var(--vp-c-text-3); }
-.bt-updated { margin-left: 0.5rem; padding-left: 0.5rem; border-left: 1px solid var(--vp-c-divider); }
 .bt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 1.1rem; }
 .bt-tabs { display: flex; flex-wrap: wrap; gap: 0.15rem; }
 .bt-tab {
@@ -1393,125 +1255,9 @@
 /* ------------------------------------------------------------------
    文章：海外 AI4S 文章的中文译文列表
    ------------------------------------------------------------------ */
-.art-list {
-  list-style: none;
-  margin: 1.2rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.9rem;
-}
-
-.vp-doc .art-list { padding-left: 0; }
-
-.art-item { margin: 0; }
-
-.art-link {
-  display: block;
-  padding: 1rem 1.1rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg);
-  text-decoration: none !important;
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-}
-
-.art-link:hover {
-  border-color: color-mix(in srgb, var(--vp-c-brand-1) 45%, var(--vp-c-divider));
-  box-shadow: 0 8px 22px -16px color-mix(in srgb, var(--vp-c-brand-1) 60%, transparent);
-  transform: translateY(-2px);
-}
-
-.art-meta {
-  display: flex;
-  gap: 0.6rem;
-  margin-bottom: 0.35rem;
-  font-size: 0.74rem;
-  color: var(--vp-c-text-3);
-}
-
-.art-date { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--vp-c-brand-1); }
-
-.art-title {
-  margin: 0 0 0.25rem;
-  padding: 0;
-  border: none;
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.5;
-  color: var(--vp-c-text-1);
-}
-
-.art-original {
-  margin: 0 0 0.5rem;
-  font-size: 0.78rem;
-  color: var(--vp-c-text-3);
-  font-style: italic;
-}
-
-.art-summary {
-  margin: 0 0 0.7rem;
-  font-size: 0.86rem;
-  line-height: 1.7;
-  color: var(--vp-c-text-2);
-}
-
-.art-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.art-tags { display: flex; gap: 0.35rem; }
-
-.art-tag {
-  padding: 0.1rem 0.45rem;
-  border-radius: 4px;
-  background: var(--vp-c-default-soft);
-  font-size: 0.7rem;
-  color: var(--vp-c-text-2);
-}
-
-.art-translator { margin-left: auto; font-size: 0.74rem; color: var(--vp-c-text-3); }
 
 
 /* 空状态 */
-.art-empty {
-  margin-top: 1.2rem;
-  padding: 2.2rem 1.4rem;
-  border: 1px dashed var(--vp-c-divider);
-  border-radius: 12px;
-  text-align: center;
-  background: color-mix(in srgb, var(--vp-c-default-soft) 45%, transparent);
-}
-
-.art-empty-title {
-  margin: 0 0 0.5rem;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--vp-c-text-1);
-}
-
-.art-empty-desc {
-  margin: 0 auto 1rem;
-  max-width: 40em;
-  font-size: 0.86rem;
-  line-height: 1.75;
-  color: var(--vp-c-text-2);
-}
-
-.art-empty-btn {
-  display: inline-block;
-  padding: 0.4rem 1rem;
-  border-radius: 8px;
-  background: var(--vp-c-brand-1);
-  color: #fff !important;
-  font-size: 0.84rem;
-  font-weight: 600;
-  text-decoration: none !important;
-}
-
-.art-empty-btn:hover { background: var(--vp-c-brand-2); }
 
 
 /* ------------------------------------------------------------------
@@ -1644,113 +1390,9 @@
 /* ------------------------------------------------------------------
    Skill 库索引
    ------------------------------------------------------------------ */
-.vp-doc .sk-list {
-  list-style: none;
-  margin: 1rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.85rem;
-}
-
-.sk-item { margin: 0; }
-
-.sk-link {
-  display: block;
-  padding: 0.95rem 1.05rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg);
-  text-decoration: none !important;
-  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-}
-
-.sk-link:hover {
-  border-color: color-mix(in srgb, var(--vp-c-brand-1) 45%, var(--vp-c-divider));
-  box-shadow: 0 8px 22px -16px color-mix(in srgb, var(--vp-c-brand-1) 60%, transparent);
-  transform: translateY(-2px);
-}
-
-.sk-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.4rem;
-}
-
-.sk-stage {
-  padding: 0.05rem 0.45rem;
-  border-radius: 4px;
-  font-size: 0.7rem;
-  color: #fff;
-  background: var(--c);
-}
-
-.sk-name { font-size: 1rem; font-weight: 700; color: var(--vp-c-text-1); }
-
-.sk-stars { margin-left: auto; font-size: 0.76rem; color: var(--vp-c-text-3); font-variant-numeric: tabular-nums; }
-
-.sk-summary { margin: 0 0 0.5rem; font-size: 0.86rem; color: var(--vp-c-text-2); line-height: 1.7; }
-
-.vp-doc .sk-covers {
-  list-style: none;
-  margin: 0 0 0.6rem;
-  padding: 0;
-  display: grid;
-  gap: 0.15rem;
-}
-
-.sk-covers li {
-  margin: 0;
-  padding-left: 0.9rem;
-  position: relative;
-  font-size: 0.8rem;
-  color: var(--vp-c-text-2);
-}
-
-.sk-covers li::before {
-  content: '·';
-  position: absolute;
-  left: 0.25rem;
-  color: var(--vp-c-brand-1);
-  font-weight: 700;
-}
-
-.sk-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.sk-repo {
-  font-size: 0.74rem;
-  padding: 0.05rem 0.35rem;
-  border-radius: 4px;
-  background: var(--vp-c-default-soft);
-  color: var(--vp-c-text-2);
-}
-
-.sk-license { margin-left: auto; font-size: 0.72rem; color: var(--vp-c-text-3); }
-
-.sk-caveat {
-  margin: 0.55rem 0 0;
-  padding-top: 0.5rem;
-  border-top: 1px dashed var(--vp-c-divider);
-  font-size: 0.76rem;
-  color: #8a5a1e;
-  line-height: 1.6;
-}
 
 
 /* 页脚构建时间戳：用来判断页面是否为最新构建 */
-.build-stamp {
-  display: block;
-  margin-top: 0.35rem;
-  font-size: 0.72rem;
-  color: var(--vp-c-text-3);
-  font-variant-numeric: tabular-nums;
-}
 
 
 /* ------------------------------------------------------------------
@@ -1765,17 +1407,6 @@
 }
 
 /* 只在无障碍树里存在的标题 */
-.skh-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
 
 
 /* 标签 + 右侧控件 */
@@ -1786,25 +1417,6 @@
   gap: 0.6rem;
   margin-bottom: 0.75rem;
 }
-
-.skh-tabs { display: flex; flex-wrap: wrap; gap: 0.15rem; }
-
-.skh-tab {
-  height: 32px;
-  padding: 0 12px;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: rgba(0, 0, 0, 0.6);
-  cursor: pointer;
-  transition: background-color 0.15s, color 0.15s;
-}
-
-.skh-tab:hover { background: rgba(0, 0, 0, 0.04); }
-
-.skh-tab.is-active { background: rgba(0, 0, 0, 0.06); color: rgba(0, 0, 0, 0.9); }
 
 
 .skh-ctrl {
@@ -2089,7 +1701,6 @@
 }
 
 @media (max-width: 640px) {
-  .vp-doc .skh-title { font-size: 1.5rem; }
   .skh-row { flex-wrap: wrap; padding: 0.9rem; }
   .skh-meta { width: 100%; justify-content: flex-end; }
   .skh-desc { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
@@ -2097,40 +1708,10 @@
 
 
 /* Skill 目录页：脱离文档正文的 688px 限制，铺到与参考站相近的内容宽度 */
-body.skills-full .VPDoc:not(.has-sidebar) .container,
-.skills-full .VPDoc:not(.has-sidebar) .container {
-  max-width: 1328px;
-}
-
-body.skills-full .VPDoc:not(.has-sidebar) .content,
-.skills-full .VPDoc:not(.has-sidebar) .content {
-  max-width: none;
-}
-
-body.skills-full .content-container,
-.skills-full .content-container {
-  max-width: none;
-}
-
-body.skills-full .vp-doc,
-.skills-full .vp-doc {
-  max-width: none;
-}
 
 
 
 /* Skill 目录页：去掉标题后把内容整体上移 */
-body.skills-full .VPDoc,
-.skills-full .VPDoc {
-  padding-top: 20px !important;
-}
-
-@media (min-width: 768px) {
-  body.skills-full .VPDoc,
-  .skills-full .VPDoc {
-    padding-top: 20px !important;
-  }
-}
 
 
 /* ------------------------------------------------------------------
@@ -2281,12 +1862,6 @@ body.skills-full .VPDoc,
 
 
 /* Skill 页：标签内的计数 */
-.skh-tab-n {
-  margin-left: 0.15rem;
-  font-size: 0.72rem;
-  opacity: 0.55;
-  font-variant-numeric: tabular-nums;
-}
 
 
 /* 仓库原始英文简介 */
@@ -2648,17 +2223,6 @@ body.skills-full .VPDoc,
 
 
 /* 仅屏幕阅读器可见的标题 */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
 
 
 /* Skill 详情：中文简介与英文原文折叠 */
