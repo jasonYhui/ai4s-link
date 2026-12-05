@@ -2,7 +2,10 @@
 title: 突破
 description: AI4S 近一年重要突破，按学科与时间筛选，每条附期刊出处与中文摘要
 aside: false
+pageClass: page-wide
 ---
+
+<PageHead kind="breakthroughs" />
 
 <BreakthroughTimeline />
 

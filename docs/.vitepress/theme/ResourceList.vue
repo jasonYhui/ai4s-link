@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, toRef, watch } from 'vue'
 import { resources, topics } from './resources'
+import { resFilter } from './store'
 
 /** 当前选中的筛选标签（任务维度）；null 表示「全部」 */
-const active = ref<string | null>(null)
+const active = toRef(resFilter, 'topic')
 
 /** 搜索关键词；空串表示不筛选 */
-const keyword = ref('')
+const keyword = toRef(resFilter, 'keyword')
 
 /** 排序档：default 为数据原顺序，new 按上线日期，hot 按热度权重 */
 type SortKey = 'default' | 'new' | 'hot'
@@ -56,6 +57,16 @@ const visible = computed(() => {
   }
   return list
 })
+
+/** 只有额度类资源（算力、token）才说「领取」，文献库、工具这类说「使用」更贴切 */
+const claimable = (r: { topics: string[] }) => r.topics.some((t) => t === '找算力' || t === '找 token')
+
+/** 一次只显示一屏，避免首页拉得太长（手机上 100 多条要滑很久）；筛选或排序变了就回到第一屏 */
+const PAGE = 12
+const limit = ref(PAGE)
+watch([active, keyword, sort], () => { limit.value = PAGE })
+const shown = computed(() => visible.value.slice(0, limit.value))
+const rest = computed(() => visible.value.length - shown.value.length)
 </script>
 
 <template>
@@ -111,7 +122,7 @@ const visible = computed(() => {
   </nav>
 
   <div v-if="visible.length" class="rlist">
-    <a v-for="r in visible" :key="r.slug" class="ritem" :href="`/resources/${r.slug}`">
+    <a v-for="r in shown" :key="r.slug" class="ritem" :href="`/resources/${r.slug}`">
       <div class="rthumb" :class="r.logo ? 'rthumb--logo' : `rthumb--${r.tone}`">
         <img v-if="r.logo" :src="r.logo" :alt="r.title" loading="lazy" />
         <template v-else>{{ r.char }}</template>
@@ -128,14 +139,19 @@ const visible = computed(() => {
         <div class="rfoot">
           <span>{{ r.source }}</span><i>·</i><span>验证 {{ r.verified }}</span>
           <span class="rbtn" :class="{ 'rbtn--plain': r.access === 'paid' }">
-            {{ r.cta || (r.access === 'free' ? '免费领取 ›' : r.access === 'mixed' ? '查看入口 ›' : r.access === 'sub' ? '查看价格 ›' : '查看官网 ›') }}
+            {{ r.cta || (r.access === 'free' ? (claimable(r) ? '免费领取 ›' : '免费使用 ›') : r.access === 'mixed' ? '查看入口 ›' : r.access === 'sub' ? '查看价格 ›' : '查看官网 ›') }}
           </span>
         </div>
       </div>
     </a>
   </div>
 
-  <p v-else class="rlist-empty">
+  <div v-if="rest > 0" class="rmore">
+    <button type="button" class="rmore-btn" @click="limit += PAGE">再看 {{ Math.min(PAGE, rest) }} 条</button>
+    <button type="button" class="rmore-all" @click="limit = visible.length">显示全部 {{ visible.length }} 条</button>
+  </div>
+
+  <p v-else-if="!visible.length" class="rlist-empty">
     没有匹配「{{ keyword.trim() }}」的资源。换个关键词，或切到「全部」再看看。
   </p>
 </template>

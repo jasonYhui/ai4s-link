@@ -20,6 +20,24 @@ const BUILD_STAMP = new Date().toLocaleString('zh-CN', {
 
 export default defineConfig({
   base,
+  // 构建时间交给页脚组件显示
+  vite: { define: { __BUILD_STAMP__: JSON.stringify(BUILD_STAMP) } },
+  // 分享到微信、飞书、推特时的卡片信息：每页用自己的标题和描述
+  transformHead({ pageData }) {
+    const title = pageData.title && pageData.title !== '科学涌现' ? `${pageData.title} | 科学涌现` : '科学涌现 · AI for Science 交叉学科社区'
+    const desc = pageData.description || '公益、开源的 AI4S 社区：核实过的免费算力、数据、文献、模型 API 与科研工具。'
+    const url = 'https://ai4s.link/' + pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    return [
+      ['meta', { property: 'og:type', content: 'website' }],
+      ['meta', { property: 'og:site_name', content: '科学涌现' }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: desc }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:image', content: 'https://ai4s.link/og.png' }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+      ['link', { rel: 'canonical', href: url }]
+    ]
+  },
   // 关闭深色模式：导航栏只保留 logo，不显示明暗切换开关，
   // 站点固定浅色（否则访客系统是深色时会自动变暗，却没有开关可切回）
   appearance: false,
@@ -44,26 +62,29 @@ export default defineConfig({
     // 导航靠右显示：首页本身就是资源库（回资源库点左上角 logo），
     // 所以这里只列资源库之外的新模块与站外入口
     nav: [
+      { text: '资源库', link: '/', activeMatch: '^/($|resources/)' },
       { text: 'Skill', link: '/skills/' },
       { text: '突破', link: '/breakthroughs/' },
       { text: '文章', link: '/articles/' },
-      { text: '人物图谱', link: '/people/' },
-      { text: '会议', link: '/conferences/' },
+      // 人物图谱（目前是演示数据）、会议、招聘还没有内容，先不放进导航；页面本身保留，有内容后再加回来
       {
         text: '论坛',
         link: 'https://github.com/jasonYhui/ai4s-link/discussions',
         target: '_blank',
         rel: 'noopener noreferrer'
-      },
-      { text: '招聘', link: '/jobs/' }
+      }
     ],
-    footer: {
-      // 页脚 message 支持 HTML；链接放在动作「点击加入」上
-      message:
-        '<a href="https://github.com/jasonYhui/ai4s-link/discussions" target="_blank" rel="noopener">点击加入</a>，欢迎成为科学涌现社区成员' +
-        `<span class="build-stamp">构建于 ${BUILD_STAMP}（如与当前内容不符，请强制刷新）</span>`,
-      copyright: ''
+    outline: { level: [2, 3], label: '本页目录' },
+    docFooter: { prev: '上一页', next: '下一页' },
+    returnToTopLabel: '回到顶部',
+    sidebarMenuLabel: '菜单',
+    notFound: {
+      title: '页面不存在',
+      quote: '这个页面可能被移走了，或者还没写出来。',
+      linkLabel: '回首页',
+      linkText: '回到资源库'
     },
+    // 页脚改由 theme/SiteFooter.vue 渲染（全站统一，带侧边栏的页面也有）
     sidebar: {
       '/qa/': [
         {

@@ -6,7 +6,9 @@ aside: false
 discuss: false
 ---
 
-<!-- 首页顶部轮播广告位：内容在 .vitepress/theme/AdCarousel.vue 的 slides 里 -->
-<AdCarousel />
+<!-- 首页：定位 + 分类入口 + 最新动态（HomeHero.vue），下方是完整资源列表 -->
+<HomeHero />
 
 <ResourceList />
+
+<HomeJoin />

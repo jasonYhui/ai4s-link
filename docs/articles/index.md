@@ -1,9 +1,11 @@
 ---
 title: 文章
 description: AI4S 领域近期论文与深度文章的中文信息流，标题与摘要中文译述，附原文入口
+aside: false
+pageClass: page-wide
 ---
 
-<h1 class="sr-only">文章</h1>
+<PageHead kind="articles" />
 
 <ArticleList />
 

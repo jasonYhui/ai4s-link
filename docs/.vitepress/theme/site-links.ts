@@ -10,5 +10,5 @@ export const discussLinks = {
   /** 直接新建一个 Q&A 讨论 */
   create: 'https://github.com/jasonYhui/ai4s-link/discussions/new?category=q-a',
   /** 仓库 Issues（用于报错、资源信息过期等） */
-  issues: 'https://github.com/jasonYhui/ai4s-link/issues/new'
+  issues: 'https://github.com/jasonYhui/ai4s-link/issues/new/choose'
 }

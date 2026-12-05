@@ -2,8 +2,10 @@
 title: Skill
 description: 可复用的 AI 科研技能：第三方 Skill 库索引，按场景分类、可搜索
 aside: false
-pageClass: skills-full
+pageClass: page-wide
 ---
+
+<PageHead kind="skills" />
 
 <SkillDirectory />
 
