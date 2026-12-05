@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { resources, topics } from './resources'
 import { recentBreakthroughs } from './breakthroughs-recent'
 import { articles } from './articles'
@@ -52,10 +52,51 @@ function jump(topic: string | null) {
   document.getElementById('all-resources')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
 
+/**
+ * 全站搜索：输入时在搜索框下方分组显示资源、Skill、文章、突破的匹配结果。
+ * 资源的匹配规则跟下方资源列表一致，回车仍然跳到完整的资源列表。
+ */
+const open = ref(false)
+const box = ref<HTMLElement | null>(null)
+const has = (kw: string, ...fields: (string | undefined)[]) => fields.join(' ').toLowerCase().includes(kw)
+
+const found = computed(() => {
+  const kw = resFilter.keyword.trim().toLowerCase()
+  if (!kw) return null
+  const res = resources
+    .filter((r) => has(kw, r.title, r.desc, r.quota, r.source, r.category, r.topics.join(' '), r.char))
+    .sort((a, b) => b.heat - a.heat)
+  const sk = skillRepos
+    .filter((s) => has(kw, s.name, s.repo, s.summary, s.covers.join(' '), s.category))
+    .sort((a, b) => b.stars - a.stars)
+  const ar = articles
+    .filter((a) => has(kw, a.title, a.originalTitle, a.summary, a.category, a.authors))
+    .sort((a, b) => b.date.localeCompare(a.date))
+  const br = recentBreakthroughs
+    .filter((b) => has(kw, b.title, b.titleEn, b.summary, b.category, b.journal))
+    .sort((a, b) => b.date.localeCompare(a.date))
+  const groups = [
+    { name: '资源', total: res.length, items: res.slice(0, 4).map((r) => ({ key: r.slug, title: r.title, sub: r.quota, href: `/resources/${r.slug}`, ext: false })) },
+    { name: 'Skill', total: sk.length, items: sk.slice(0, 4).map((s) => ({ key: s.slug, title: s.name, sub: s.summary, href: `/skills/${s.slug}`, ext: false })) },
+    { name: '文章', total: ar.length, items: ar.slice(0, 3).map((a) => ({ key: a.slug, title: a.title, sub: `${a.source} · ${a.date}`, href: a.originalUrl, ext: true })) },
+    { name: '突破', total: br.length, items: br.slice(0, 3).map((b) => ({ key: b.url, title: b.title, sub: `${b.journal} · ${b.date}`, href: b.url, ext: true })) }
+  ].filter((g) => g.total)
+  return { groups, resCount: res.length, total: res.length + sk.length + ar.length + br.length }
+})
+
 function onSearch() {
+  // 资源里没有匹配时留在结果面板，不把人带到一个空列表
+  if (found.value && !found.value.resCount) { open.value = true; return }
+  open.value = false
   resFilter.topic = null
   jump(null)
 }
+
+function onDocClick(e: MouseEvent) {
+  if (box.value && !box.value.contains(e.target as Node)) open.value = false
+}
+onMounted(() => document.addEventListener('click', onDocClick))
+onBeforeUnmount(() => document.removeEventListener('click', onDocClick))
 
 function md(d: string) {
   const [, m, day] = d.split('-')
@@ -72,20 +113,49 @@ function md(d: string) {
         算力、数据、文献、模型 API 与工具，每一条都附官方链接、获取方式、限制和验证日期。没核实过的，我们宁可不写。
       </p>
 
-      <form class="hh-search" role="search" @submit.prevent="onSearch">
-        <svg viewBox="0 0 20 20" aria-hidden="true">
-          <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" />
-          <path d="M12.8 12.8 17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-        </svg>
-        <input
-          v-model="resFilter.keyword"
-          type="search"
-          aria-label="搜索资源"
-          placeholder="搜一搜：GPU、arXiv、蛋白质、免费 API…"
-          autocomplete="off"
-        />
-        <button type="submit">搜索</button>
-      </form>
+      <div ref="box" class="hh-searchbox">
+        <form class="hh-search" role="search" @submit.prevent="onSearch">
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M12.8 12.8 17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+          <input
+            v-model="resFilter.keyword"
+            type="search"
+            aria-label="搜索资源、Skill、文章和突破"
+            placeholder="搜一搜：GPU、arXiv、蛋白质、免费 API…"
+            autocomplete="off"
+            @focus="open = true"
+            @input="open = true"
+            @keydown.esc="open = false"
+          />
+          <button type="submit">搜索</button>
+        </form>
+
+        <div v-if="open && found" class="hq" role="region" aria-label="搜索结果">
+          <p v-if="!found.total" class="hq-empty">没有找到「{{ resFilter.keyword.trim() }}」。换个关键词试试，比如学科名或工具名。</p>
+          <div v-for="g in found.groups" :key="g.name" class="hq-group">
+            <p class="hq-name">{{ g.name }}<span>{{ g.total }}</span></p>
+            <a
+              v-for="i in g.items"
+              :key="i.key"
+              class="hq-item"
+              :href="i.href"
+              :target="i.ext ? '_blank' : undefined"
+              :rel="i.ext ? 'noopener' : undefined"
+            >
+              <span class="hq-title">{{ i.title }}<i v-if="i.ext" aria-hidden="true">↗</i></span>
+              <span class="hq-sub">{{ i.sub }}</span>
+            </a>
+            <button v-if="g.name === '资源' && g.total > g.items.length" type="button" class="hq-more" @click="onSearch">
+              看全部 {{ g.total }} 条资源 ↓
+            </button>
+            <a v-else-if="g.name !== '资源' && g.total > g.items.length" class="hq-more" :href="g.name === 'Skill' ? '/skills/' : g.name === '文章' ? '/articles/' : '/breakthroughs/'">
+              去{{ g.name === 'Skill' ? ' Skill 目录' : g.name === '文章' ? '文章页' : '突破页' }}看全部 {{ g.total }} 条 →
+            </a>
+          </div>
+        </div>
+      </div>
 
       <ul class="hh-stats">
         <li><b>{{ resources.length }}</b>条免费资源</li>
