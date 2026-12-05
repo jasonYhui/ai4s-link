@@ -114,7 +114,8 @@ export default defineConfig({
       { text: '突破', link: '/breakthroughs/' },
       { text: '文章', link: '/articles/' },
       { text: '竞赛', link: '/competitions/' },
-      // 人物图谱（目前是演示数据）、会议、招聘还没有内容，先不放进导航；页面本身保留，有内容后再加回来
+      { text: '会议', link: '/conferences/' },
+      // 人物图谱（目前是演示数据）、招聘还没有内容，先不放进导航；页面本身保留，有内容后再加回来
       {
         text: '论坛',
         link: 'https://github.com/jasonYhui/ai4s-link/discussions',

@@ -103,7 +103,7 @@ jobs:
           fi
           mv intake-result.md "$RUNNER_TEMP/result.md"
           # 只允许改内容文件；碰了别的地方就整体作废
-          bad=$(git status --porcelain | awk '{print $2}' | grep -vE '^docs/(resources|skills)/[^/]+\.md$|^docs/\.vitepress/theme/(resources|skills-more|articles|breakthroughs-recent|competitions)\.ts$|^docs/public/logos/[^/]+\.png$' || true)
+          bad=$(git status --porcelain | awk '{print $2}' | grep -vE '^docs/(resources|skills)/[^/]+\.md$|^docs/\.vitepress/theme/(resources|skills-more|articles|breakthroughs-recent|competitions|conferences)\.ts$|^docs/public/logos/[^/]+\.png$' || true)
           if [ -n "$bad" ]; then
             git checkout -- . && git clean -fdq
             printf '\n\n**已作废：** AI 修改了不该动的文件，这次改动没有保留。涉及：\n\n```\n%s\n```\n' "$bad" >> "$RUNNER_TEMP/result.md"

@@ -1,7 +1,7 @@
 /**
- * 模型 / 精选资源 / 学术招聘 / 会议 四个栏目的内容。
+ * 模型 / 精选资源 / 学术招聘 三个栏目的内容（会议页另有版式，见 Conferences.vue）。
  *
- * 四页共用一个版式（theme/Collection.vue）：页头、已收录的条目、收录标准、投稿入口。
+ * 三页共用一个版式（theme/Collection.vue）：页头、已收录的条目、收录标准、投稿入口。
  * 要加一条内容，就在对应栏目的 items 数组里加一项；items 为空时页面会显示「还没有收录」。
  * 每一条必须有官方链接和核对日期，没核实过的不要写。
  */
@@ -45,7 +45,7 @@ export interface Collection {
   items: CollectionItem[]
 }
 
-export const collections: Record<'models' | 'premium' | 'jobs' | 'conferences', Collection> = {
+export const collections: Record<'models' | 'premium' | 'jobs', Collection> = {
   models: {
     eyebrow: '模型清单',
     title: '科研用得上的模型，逐个列清楚',
@@ -115,24 +115,6 @@ export const collections: Record<'models' | 'premium' | 'jobs' | 'conferences', 
     ],
     footnote: '内推、口头岗位这类还没有正式公告的机会，适合发到论坛里聊，不进这个列表。',
     submit: '提交招聘信息',
-    items: []
-  },
-  conferences: {
-    eyebrow: '会议',
-    title: 'AI4S 方向的会议、Workshop 与暑期学校',
-    lead: '只收有官网、时间明确的学术会议、Workshop、暑期学校和社区论坛。只在群里流传、说不清截稿日的不收。',
-    unit: '个会议',
-    listTitle: '近期会议',
-    empty: '还没有收录会议。',
-    fields: ['会议全称与简称', '举办日期与各轮截稿日', '形式（线下城市 / 线上 / 混合）', '覆盖的交叉方向', '报名入口与费用', '官网'],
-    rules: [
-      { t: '方向相关', d: 'AI 与交叉学科的结合，不只是泛泛的「AI 会议」。' },
-      { t: '信息可核', d: '时间、截稿、地点以官网为准，不转二手消息。' },
-      { t: '有官网', d: '找不到官方页面的不收。' },
-      { t: '不收费上榜', d: '参会收费是正常的，但花钱进这个列表不收。' }
-    ],
-    footnote: '',
-    submit: '推荐一个会议',
     items: []
   }
 }

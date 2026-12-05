@@ -89,10 +89,7 @@ const fields = ['竞赛名称与届次', '主办方', '学科与赛题', '报名
     <header class="ph">
       <p class="ph-eyebrow">竞赛</p>
       <h1 class="ph-title">用 AI 解科学问题的竞赛与挑战赛</h1>
-      <p class="ph-lead">
-        蛋白结构预测、分子鉴定、天气预报、数学难题、古卷识读……这里按学科收集正在进行和即将开始的竞赛、挑战赛与社区评测。
-        每条都写明截止日期、参赛资格和奖金，页面按今天的日期自动分组，过了截止日的会自己沉到底部。
-      </p>
+      <p class="ph-lead">蛋白结构预测、分子鉴定、天气预报、数学难题、古卷识读……这里按学科收集正在进行和即将开始的竞赛、挑战赛与社区评测。每条都写明截止日期、参赛资格和奖金，页面按今天的日期自动分组，过了截止日的会自己沉到底部。</p>
       <ul class="ph-stats">
         <li><b>{{ competitions.length }}</b>项竞赛</li>
         <li v-if="competitions.length"><b>{{ openCount }}</b>项现在可以参加</li>

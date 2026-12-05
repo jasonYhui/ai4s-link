@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { collections } from './collections'
 
 /**
- * 模型 / 精选资源 / 学术招聘 / 会议 四页共用的版式。
+ * 模型 / 精选资源 / 学术招聘 三页共用的版式。
  * 用法：在 markdown 里写 <Collection kind="models" />，内容在 theme/collections.ts。
  */
 const props = defineProps<{ kind: keyof typeof collections }>()

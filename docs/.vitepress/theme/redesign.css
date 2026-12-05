@@ -512,3 +512,46 @@ details.cp-group:not([open]) > summary { margin-bottom: 0; }
 @media (max-width: 720px) {
   .vp-doc .cp-rec li { grid-template-columns: 1fr; padding: 16px 18px; }
 }
+
+/* ---------- 会议页（Conferences.vue），分组标题沿用竞赛页的 .cp-head ---------- */
+.cf-filters { display: flex; flex-direction: column; gap: 12px; margin: 0 0 28px; }
+.cf-grades { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cf-grades-k { margin-right: 4px; font-size: 13px; color: var(--ink-3); }
+.cf-chip { padding: 3px 10px; font-size: 13px; line-height: 1.6; color: var(--ink-2); background: #fff; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; }
+.cf-chip:hover { border-color: var(--brand); color: var(--brand); }
+.cf-chip.is-active { color: var(--brand); background: var(--brand-soft); border-color: transparent; font-weight: 600; }
+.vp-doc .cf-list { margin: 0; padding: 0; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.vp-doc .cf-row { display: grid; grid-template-columns: 104px minmax(0, 1fr) 190px 190px; gap: 8px 24px; margin: 0; padding: 18px 24px; border-top: 1px solid var(--line); }
+.vp-doc .cf-row:first-child { border-top: 0; }
+.cf-grade { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.cf-ccf { padding: 2px 8px; font-size: 12.5px; font-weight: 700; line-height: 1.6; border-radius: 6px; white-space: nowrap; }
+.cf-ccf.is-A { color: #fff; background: #c2410c; }
+.cf-ccf.is-B { color: #9a3412; background: #ffedd5; }
+.cf-ccf.is-C { color: #6b5a2a; background: #f5efd9; }
+.cf-ccf.is-none { font-weight: 500; color: var(--ink-3); background: #eef0f4; }
+.cf-sub { font-size: 12px; line-height: 1.5; color: var(--ink-2); }
+.vp-doc a.cf-abbr { font-size: 17px; font-weight: 700; line-height: 1.4; color: var(--ink); text-decoration: none; }
+.vp-doc a.cf-abbr span { font-size: 13px; font-weight: 400; color: var(--ink-3); }
+.vp-doc a.cf-abbr:hover { color: var(--brand); }
+.vp-doc .cf-name { margin: 2px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+.vp-doc .cf-meta { margin: 4px 0 0; font-size: 13px; line-height: 1.6; color: var(--ink-3); }
+.vp-doc .cf-note { margin: 8px 0 0; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+.cf-dl, .cf-when { display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.6; color: var(--ink-3); }
+.cf-dl b, .cf-when b { font-size: 15px; font-weight: 600; color: var(--ink); }
+.cf-dl b.is-muted, .cf-when b.is-muted { font-weight: 500; color: var(--ink-3); }
+.cf-k { font-size: 12px; color: var(--ink-3); }
+.cf-tz { font-size: 12px; }
+.cf-count { margin-top: 2px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+.cf-count.is-hot { color: #c2410c; }
+.cf-date { margin-top: 4px; font-size: 12px; }
+.cp-group.is-past .cf-list { box-shadow: none; background: #fbfbfd; }
+@media (max-width: 860px) {
+  /* 手机上筛选条横向滚动，不占好几行 */
+  .cf-filters .feed-tabs, .cf-grades { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .cf-filters .feed-tabs::-webkit-scrollbar, .cf-grades::-webkit-scrollbar { display: none; }
+  .cf-filters .feed-tab, .cf-chip, .cf-grades-k { flex: none; white-space: nowrap; }
+  .cf-dl b, .cf-when b { font-size: 14px; white-space: nowrap; }
+  .vp-doc .cf-row { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: 16px; padding: 16px 18px; }
+  .cf-grade { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .cf-main { grid-column: 1 / -1; }
+}

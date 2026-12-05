@@ -1,0 +1,39 @@
+name: 推荐或更正会议
+description: 推荐一个 AI 或交叉学科的学术会议，或者报告会议页上日期、分级有误。
+title: '[会议] '
+labels: ['会议投稿']
+body:
+  - type: markdown
+    attributes:
+      value: 谢谢。日期和分级我们会去官网和官方目录再核对一遍；不确定的项可以留空。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 你要做什么
+      options:
+        - 推荐一个新会议
+        - 更正已收录会议的信息
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: 会议简称与届次
+      placeholder: 例如：ICML 2027
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 官网
+      description: 这一届的官方页面或征稿通知。
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 关键信息
+      description: 投稿截止（含时区）、会期、地点；分级请注明出处，如「CCF 推荐目录 A 类」。更正的话写清哪一项错了、正确的是什么。
+    validations:
+      required: true
