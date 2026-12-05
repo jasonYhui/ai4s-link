@@ -1,7 +1,7 @@
-# 竞赛与会议巡检：每周一检查竞赛页和会议页的数据，过期的、很久没核对的、写错的，各汇总到一个 Issue。
+# 竞赛、会议与期刊巡检：每周一检查竞赛页、会议页和期刊页的数据，过期的、很久没核对的、写错的，各汇总到一个 Issue。
 # 页面上的分组和倒计时按日期自动算，不需要这个流程；这里只提醒需要人动手的事。
 # 不调用 AI，不花 API 的钱。
-name: 竞赛与会议巡检
+name: 竞赛、会议与期刊巡检
 
 on:
   schedule:
@@ -53,3 +53,17 @@ jobs:
           fi
           echo -e "\n<sub>自动生成。处理完可以直接关闭，下次还有问题会重新开。</sub>" >> conf-report.md
           if [ -n "$num" ]; then gh issue edit "$num" --body-file conf-report.md; else gh issue create --title "$title" --label 链接巡检 --body-file conf-report.md; fi
+      - id: jr
+        run: node --experimental-strip-types scripts/check-journals.mjs jr-report.md
+      - name: 更新期刊巡检 Issue
+        env:
+          COUNT: ${{ steps.jr.outputs.count }}
+        run: |
+          title="期刊巡检：有条目需要更新"
+          num=$(gh issue list --label 链接巡检 --state open --json number,title --jq '[.[] | select(.title == "期刊巡检：有条目需要更新")][0].number // empty')
+          if [ "$COUNT" = "0" ]; then
+            if [ -n "$num" ]; then gh issue close "$num" --comment "本周巡检全部正常，关闭。"; fi
+            exit 0
+          fi
+          echo -e "\n<sub>自动生成。处理完可以直接关闭，下次还有问题会重新开。</sub>" >> jr-report.md
+          if [ -n "$num" ]; then gh issue edit "$num" --body-file jr-report.md; else gh issue create --title "$title" --label 链接巡检 --body-file jr-report.md; fi

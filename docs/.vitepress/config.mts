@@ -115,6 +115,7 @@ export default defineConfig({
       { text: '文章', link: '/articles/' },
       { text: '竞赛', link: '/competitions/' },
       { text: '会议', link: '/conferences/' },
+      { text: '期刊', link: '/journals/' },
       // 人物图谱（目前是演示数据）、招聘还没有内容，先不放进导航；页面本身保留，有内容后再加回来
       {
         text: '论坛',

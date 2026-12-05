@@ -555,3 +555,26 @@ details.cp-group:not([open]) > summary { margin-bottom: 0; }
   .cf-grade { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; }
   .cf-main { grid-column: 1 / -1; }
 }
+
+/* ---------- 期刊页（沿用会议页的行版式 .cf-*） ---------- */
+.vp-doc .jr-row { grid-template-columns: 112px minmax(0, 1fr) 200px 220px; }
+.jr-if { font-size: 22px; font-weight: 700; line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.jr-if small { margin-right: 3px; font-size: 11px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.02em; }
+.jr-if.is-none { color: var(--ink-3); }
+.cf-ccf.is-z1 { color: #fff; background: #c2410c; }
+.cf-ccf.is-z2 { color: #9a3412; background: #ffedd5; }
+.cf-ccf.is-z3 { color: #6b5a2a; background: #f5efd9; }
+.cf-ccf.is-z4 { color: var(--ink-2); background: #eef0f4; }
+.jr-tags { display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.jr-row .cf-dl span, .jr-row .cf-when span { font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.jr-row .cf-dl b { font-size: 14.5px; }
+.jr-row .cf-when b.jr-small { margin-right: 4px; font-size: 12px; font-weight: 600; color: var(--ink-3); }
+.jr-row .cf-dl .jr-free { color: #15803d; }
+.jr-row .cf-when .cf-date { font-size: 12px; color: var(--ink-3); }
+@media (max-width: 860px) {
+  .vp-doc .jr-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .jr-grade { gap: 6px 10px; }
+  .jr-if { font-size: 18px; }
+  .jr-row .cf-dl b { white-space: normal; }
+}
+.jr-row .cf-dl .jr-charge { color: #9a3412; }

@@ -1,0 +1,38 @@
+name: 推荐或更正期刊
+description: 推荐一本常发 AI 交叉研究的期刊，或者报告期刊页上的影响因子、分区、费用等信息有误。
+title: '[期刊] '
+labels: ['期刊投稿']
+body:
+  - type: markdown
+    attributes:
+      value: 谢谢。指标和费用我们会去官网和官方目录再核对一遍；不确定的项可以留空。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 你要做什么
+      options:
+        - 推荐一本新期刊
+        - 更正已收录期刊的信息
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: 期刊名
+      placeholder: 例如：Nature Computational Science
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 官网
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 关键信息
+      description: 推荐的话，说说它发表过哪些 AI 交叉研究（附一两篇文章链接更好）。更正的话写清哪一项错了、正确的是什么、出处在哪。
+    validations:
+      required: true
