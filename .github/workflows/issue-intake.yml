@@ -40,7 +40,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       NUM: ${{ github.event.issue.number || inputs.issue }}
-      # 模型只在这里写一次：账户检查和正式运行用同一个
+      # 首选模型。账户检查会确认它可用，不可用时自动换一个，正式运行用检查通过的那个
       MODEL: claude-sonnet-5-5
     steps:
       - uses: actions/checkout@v5
@@ -64,8 +64,15 @@ jobs:
           H=(-H "x-api-key: $ANTHROPIC_API_KEY" -H "anthropic-version: 2023-06-01" -H "content-type: application/json")
           code=$(curl -s -o models.json -w '%{http_code}' "${H[@]}" https://api.anthropic.com/v1/models)
           [ "$code" = "200" ] || { rm -f models.json; fail "API key 无效或已被作废（HTTP $code）。请在 console.anthropic.com 重新生成一个，更新仓库密钥 ANTHROPIC_API_KEY。"; }
-          jq -e --arg m "$MODEL" '.data[] | select(.id == $m)' models.json >/dev/null || echo "::warning::模型列表里没有 $MODEL，可用的有：$(jq -r '[.data[].id] | join(", ")' models.json)"
-          rm -f models.json; model=$MODEL
+          # 首选的模型如果不在这个账户的可用列表里，就自动换成列表里最新的 Sonnet（没有则用第一个）
+          model=$MODEL
+          if ! jq -e --arg m "$MODEL" '.data[] | select(.id == $m)' models.json >/dev/null; then
+            model=$(jq -r '([.data[].id | select(test("sonnet"))] | first) // .data[0].id' models.json)
+            echo "::warning::账户的模型列表里没有 $MODEL，改用 $model。可用的有：$(jq -r '[.data[].id] | join(", ")' models.json)"
+          fi
+          rm -f models.json
+          echo "model=$model" >> "$GITHUB_OUTPUT"
+          echo "使用模型：$model"
           code=$(curl -s -o reply.json -w '%{http_code}' "${H[@]}" https://api.anthropic.com/v1/messages \
             -d "{\"model\":\"$model\",\"max_tokens\":1,\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}]}")
           msg=$(jq -r '.error.message // empty' reply.json); rm -f reply.json
@@ -90,7 +97,7 @@ jobs:
             4. 不要运行 git，不要创建分支或 PR，后面的步骤会处理。不要修改或删除 intake-issue.md。
           # 模型用 Sonnet（默认是更贵的 Opus，处理投稿用不着）
           # 只给读写文件、联网核实和一个固定脚本；不给 git、gh 和任意命令
-          claude_args: '--model ${{ env.MODEL }} --max-turns 40 --allowedTools "Read,Edit,Write,Glob,Grep,WebFetch,Bash(node scripts/intake-fetch.mjs:*)"'
+          claude_args: '--model ${{ steps.preflight.outputs.model }} --max-turns 40 --allowedTools "Read,Edit,Write,Glob,Grep,WebFetch,Bash(node scripts/intake-fetch.mjs:*)"'
 
       - name: 整理结果
         id: result
