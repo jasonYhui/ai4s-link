@@ -7,6 +7,7 @@ import ArticleList from './ArticleList.vue'
 import PeopleGraph from './PeopleGraph.vue'
 import Collection from './Collection.vue'
 import Competitions from './Competitions.vue'
+import Conferences from './Conferences.vue'
 import SkillDirectory from './SkillDirectory.vue'
 import SkillDetail from './SkillDetail.vue'
 import Discuss from './Discuss.vue'
@@ -42,6 +43,8 @@ export default {
     app.component('Collection', Collection)
     // 竞赛页：按日期自动分组（报名中 / 即将开放 / 常年开放 / 已截止）
     app.component('Competitions', Competitions)
+    // 会议页：分级、截稿倒计时、会期
+    app.component('Conferences', Conferences)
     // 第三方 Skill 库索引
     app.component('SkillDirectory', SkillDirectory)
     // Skill 详情页

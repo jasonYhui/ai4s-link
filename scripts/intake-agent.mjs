@@ -32,7 +32,7 @@ const [P_IN, P_OUT, P_READ] = PRICES[MODEL] || [10, 50, 1]
 const WRITABLE = [
   /^intake-result\.md$/,
   /^docs\/(resources|skills)\/[^/]+\.md$/,
-  /^docs\/\.vitepress\/theme\/(resources|skills-more|articles|breakthroughs-recent|competitions)\.ts$/
+  /^docs\/\.vitepress\/theme\/(resources|skills-more|articles|breakthroughs-recent|competitions|conferences)\.ts$/
 ]
 
 function rel(p) {

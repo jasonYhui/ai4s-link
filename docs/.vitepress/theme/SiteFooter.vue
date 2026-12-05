@@ -13,6 +13,7 @@ const cols = [
       { t: '近一年突破', href: '/breakthroughs/' },
       { t: '文章', href: '/articles/' },
       { t: '竞赛', href: '/competitions/' },
+      { t: '会议', href: '/conferences/' },
       { t: '模型清单', href: '/models/' }
     ]
   },

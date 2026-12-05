@@ -1,10 +1,10 @@
 ---
 title: 会议
-description: AI4S 交叉学科相关的学术会议、Workshop、暑期学校与论坛，只收时间明确、有官网的
+description: AI 与交叉学科相关的学术会议：CCF 等国内通行分级、投稿截止倒计时、会期和地点
 pageClass: page-wide
 aside: false
 discuss: false
 ---
 
-<!-- 版式在 theme/Collection.vue，内容在 theme/collections.ts（往 items 里加条目即可） -->
-<Collection kind="conferences" />
+<!-- 版式在 theme/Conferences.vue，内容在 theme/conferences.ts（状态和倒计时按日期自动算） -->
+<Conferences />
