@@ -30,7 +30,8 @@ jobs:
           UNSURE: ${{ steps.run.outputs.unsure }}
         run: |
           gh label create 链接巡检 --color FBCA04 --description "自动巡检发现的失效或待确认链接" --force
-          num=$(gh issue list --label 链接巡检 --state open --json number --jq '.[0].number // empty')
+          # 同一个标签下还有「Skill 巡检」的 Issue，这里只认标题以「链接巡检」开头的
+          num=$(gh issue list --label 链接巡检 --state open --json number,title --jq '[.[] | select(.title | startswith("链接巡检"))][0].number // empty')
           if [ "$DEAD" = "0" ] && [ "$UNSURE" = "0" ]; then
             if [ -n "$num" ]; then gh issue close "$num" --comment "本周巡检全部正常，关闭。"; fi
             exit 0
