@@ -3,22 +3,22 @@ title: Skill
 description: 科研用得上的第三方 Skill 索引，按场景分类、可搜索
 aside: false
 pageClass: page-wide
+discuss: false
 ---
 
 <PageHead kind="skills" />
 
 <SkillDirectory />
 
-## 收录标准
-
-1. **能跑通**——不是概念，是复制过去就能用，或按 README 能装起来
-2. **写清依赖**——需要什么模型能力、什么数据、什么许可，一条不落
-3. **写明坑**——已知的失败情况必须写，不允许只写优点
-4. **可核实**——第三方库给出仓库地址与许可证，核对日期写清楚
-
-## 怎么投稿
-
-- **论坛**（推荐，先讨论这个 Skill 值不值得收）：[发到 GitHub Discussions](https://github.com/jasonYhui/ai4s-link/discussions)
-- **GitHub Issue**（直接给仓库地址）：[提交](https://github.com/jasonYhui/ai4s-link/issues/new)
-
-标题带 `[Skill]` 前缀，附仓库地址与一句话说明。
+<PageRules
+  :rules="[
+    { t: '能跑通', d: '不是概念，复制过去就能用，或按 README 能装起来。' },
+    { t: '写清依赖', d: '需要什么模型能力、什么数据、什么许可证，一条不落。' },
+    { t: '写明坑', d: '已知的失败情况必须写，不能只写优点。' },
+    { t: '可核实', d: '给出仓库地址和许可证，写清核对日期。' }
+  ]"
+  footnote="许可证照 GitHub 的识别结果写；显示「非标准许可证」或「未标注许可证」的，商用前请自己看仓库里的说明。"
+  :fields="['仓库地址', '一句话说明它做什么', '适合哪个学科或场景', '已知的坑']"
+  submit="推荐一个 Skill"
+  template="3-skill.yml"
+/>
