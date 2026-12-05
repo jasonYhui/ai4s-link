@@ -8,23 +8,32 @@ name: PR 检查
 on:
   pull_request:
     branches: [main]
+  # 机器人开的 PR（比如「投稿处理」）不会自动触发，由那边带着 PR 编号手动触发
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR 编号
+        required: true
 
 permissions:
   contents: write
   pull-requests: write
 
 concurrency:
-  group: pr-check-${{ github.event.pull_request.number }}
+  group: pr-check-${{ github.event.pull_request.number || inputs.pr }}
   cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      PR: ${{ github.event.pull_request.number }}
-      SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+      PR: ${{ github.event.pull_request.number || inputs.pr }}
+      SAME_REPO: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          # 手动触发时检出对应 PR 的代码；PR 事件用默认值
+          ref: ${{ inputs.pr && format('refs/pull/{0}/head', inputs.pr) || '' }}
       - uses: actions/setup-node@v6
         with:
           node-version: 20
@@ -49,7 +58,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: pr-${{ github.event.pull_request.number }}-shots
+          name: pr-${{ github.event.pull_request.number || inputs.pr }}-shots
           path: shots
           if-no-files-found: ignore
 
@@ -61,6 +70,7 @@ jobs:
           SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -e
+          SHA=${SHA:-$(git rev-parse HEAD)}
           short=${SHA:0:7}
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
