@@ -8,6 +8,7 @@ import PeopleGraph from './PeopleGraph.vue'
 import Collection from './Collection.vue'
 import Competitions from './Competitions.vue'
 import Conferences from './Conferences.vue'
+import Journals from './Journals.vue'
 import SkillDirectory from './SkillDirectory.vue'
 import SkillDetail from './SkillDetail.vue'
 import Discuss from './Discuss.vue'
@@ -45,6 +46,8 @@ export default {
     app.component('Competitions', Competitions)
     // 会议页：分级、截稿倒计时、会期
     app.component('Conferences', Conferences)
+    // 期刊页：影响因子、中科院分区、学会推荐等级、开放获取费用
+    app.component('Journals', Journals)
     // 第三方 Skill 库索引
     app.component('SkillDirectory', SkillDirectory)
     // Skill 详情页
