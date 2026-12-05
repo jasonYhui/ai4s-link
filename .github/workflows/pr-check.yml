@@ -1,0 +1,103 @@
+# PR 检查：每个 PR 自动构建一遍；构建通过后截几张关键页面的图，贴在 PR 评论里。
+# 目的是让不看代码的人也能判断「这个改动有没有把页面弄坏」。
+#
+# 截图存在 pr-previews 分支（只放图片，可以随时整个删掉重来）。
+# 从 fork 提的 PR 没有写权限，只做构建检查，不贴图。
+name: PR 检查
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      PR: ${{ github.event.pull_request.number }}
+      SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: 构建
+        run: npm run docs:build
+
+      - name: 准备截图环境
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: 截图
+        run: |
+          npx vitepress preview docs --port 4173 &
+          npx --yes wait-on -t 30000 http://localhost:4173
+          node scripts/pr-shots.mjs http://localhost:4173 shots
+
+      - name: 上传截图（备份，可在 Actions 页面下载）
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr-${{ github.event.pull_request.number }}-shots
+          path: shots
+          if-no-files-found: ignore
+
+      - name: 把截图贴到 PR
+        if: env.SAME_REPO == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -e
+          short=${SHA:0:7}
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git"
+
+          # pr-previews 分支：有就接着用，没有就新建一个空分支
+          if git ls-remote --exit-code "$remote" refs/heads/pr-previews >/dev/null 2>&1; then
+            git clone -q --depth 1 --branch pr-previews "$remote" previews
+          else
+            mkdir previews && git -C previews init -q -b pr-previews
+            echo "PR 预览截图，由 .github/workflows/pr-check.yml 自动生成。可以随时删掉整个分支。" > previews/README.md
+          fi
+          rm -rf "previews/pr-$PR" && mkdir -p "previews/pr-$PR/$short"
+          cp shots/*.jpg "previews/pr-$PR/$short/"
+          git -C previews add -A
+          git -C previews commit -q -m "PR #$PR @ $short"
+          git -C previews push -q "$remote" pr-previews
+
+          raw="https://raw.githubusercontent.com/${GH_REPO}/pr-previews/pr-$PR/$short"
+          {
+            echo "<!-- pr-check -->"
+            echo "### 构建通过，这是这次改动后的页面截图"
+            echo
+            echo "对应提交 \`$short\`。只截了首屏；觉得哪里不对，就不要合并，在下面留言说明。"
+            echo
+            echo "| 页面 | 电脑 | 手机 |"
+            echo "| --- | --- | --- |"
+            for row in "home:首页" "skills:Skill 目录" "articles:文章" "breakthroughs:突破" "resource:资源详情" "skill:Skill 详情"; do
+              n=${row%%:*}; t=${row#*:}
+              echo "| $t | <img src=\"$raw/$n-desktop.jpg\" width=\"520\"> | <img src=\"$raw/$n-mobile.jpg\" width=\"180\"> |"
+            done
+          } > comment.md
+
+          # 同一个 PR 只保留一条截图评论，新的覆盖旧的
+          id=$(gh api "repos/${GH_REPO}/issues/${PR}/comments" --paginate --jq '[.[] | select(.body | startswith("<!-- pr-check -->"))][0].id // empty')
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${GH_REPO}/issues/comments/${id}" -F body=@comment.md >/dev/null
+          else
+            gh pr comment "$PR" --body-file comment.md
+          fi
