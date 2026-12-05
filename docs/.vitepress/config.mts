@@ -1,4 +1,8 @@
+import { writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { defineConfig } from 'vitepress'
+import { articles } from './theme/articles'
+import { recentBreakthroughs } from './theme/breakthroughs-recent'
 
 // 站点部署路径。
 // 绑定自定义域名后在根路径运行，必须是 '/'
@@ -18,8 +22,48 @@ const BUILD_STAMP = new Date().toLocaleString('zh-CN', {
   minute: '2-digit'
 })
 
+// RSS：文章和突破合成一个订阅源，按日期取最近 50 条。条目链接指向原文
+function buildFeed() {
+  const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  const items = [
+    ...articles.map((a) => ({ date: a.date, title: a.title, url: a.originalUrl, desc: a.summary, tag: `文章 · ${a.category}`, id: `article:${a.slug}` })),
+    ...recentBreakthroughs.map((b) => ({ date: b.date, title: b.title, url: b.url, desc: b.summary, tag: `${b.impact} · ${b.category}`, id: `breakthrough:${b.date}:${b.titleEn}` }))
+  ]
+    .filter((i) => i.url && /^\d{4}-\d{2}-\d{2}$/.test(i.date))
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 50)
+  const body = items
+    .map(
+      (i) => `  <item>
+    <title>${esc(i.title)}</title>
+    <link>${esc(i.url)}</link>
+    <guid isPermaLink="false">${esc(i.id)}</guid>
+    <pubDate>${new Date(i.date + 'T00:00:00Z').toUTCString()}</pubDate>
+    <category>${esc(i.tag)}</category>
+    <description>${esc(i.desc)}</description>
+  </item>`
+    )
+    .join('\n')
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>科学涌现 · 文章与突破</title>
+  <link>https://ai4s.link/</link>
+  <atom:link href="https://ai4s.link/feed.xml" rel="self" type="application/rss+xml" />
+  <description>AI for Science 领域的精选文章译述与近期突破，条目链接指向原文。</description>
+  <language>zh-CN</language>
+  <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+${body}
+</channel>
+</rss>
+`
+}
+
 export default defineConfig({
   base,
+  buildEnd(site) {
+    writeFileSync(join(site.outDir, 'feed.xml'), buildFeed())
+  },
   // 构建时间交给页脚组件显示
   vite: { define: { __BUILD_STAMP__: JSON.stringify(BUILD_STAMP) } },
   // 分享到微信、飞书、推特时的卡片信息：每页用自己的标题和描述
@@ -47,7 +91,8 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', href: asset('favicon.ico'), sizes: 'any' }],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: asset('favicon.svg') }],
-    ['link', { rel: 'apple-touch-icon', href: asset('apple-touch-icon.png') }]
+    ['link', { rel: 'apple-touch-icon', href: asset('apple-touch-icon.png') }],
+    ['link', { rel: 'alternate', type: 'application/rss+xml', title: '科学涌现 · 文章与突破', href: 'https://ai4s.link/feed.xml' }]
   ],
   sitemap: {
     // 结尾斜杠必须保留：VitePress 把 hostname 当 base URL 解析相对路径，

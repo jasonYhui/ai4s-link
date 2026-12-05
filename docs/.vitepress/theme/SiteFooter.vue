@@ -27,6 +27,7 @@ const cols = [
     title: '关于',
     links: [
       { t: '常见问题', href: '/qa/' },
+      { t: 'RSS 订阅', href: '/feed.xml', ext: true },
       { t: 'GitHub 仓库', href: repo, ext: true }
     ]
   }
