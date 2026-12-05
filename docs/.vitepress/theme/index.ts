@@ -6,6 +6,7 @@ import BreakthroughTimeline from './BreakthroughTimeline.vue'
 import ArticleList from './ArticleList.vue'
 import PeopleGraph from './PeopleGraph.vue'
 import Collection from './Collection.vue'
+import PageRules from './PageRules.vue'
 import Competitions from './Competitions.vue'
 import Conferences from './Conferences.vue'
 import Journals from './Journals.vue'
@@ -42,6 +43,7 @@ export default {
     // 科研人员关系图谱
     app.component('PeopleGraph', PeopleGraph)
     app.component('Collection', Collection)
+    app.component('PageRules', PageRules)
     // 竞赛页：按日期自动分组（报名中 / 即将开放 / 常年开放 / 已截止）
     app.component('Competitions', Competitions)
     // 会议页：分级、截稿倒计时、会期

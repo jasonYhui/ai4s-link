@@ -101,9 +101,9 @@ export default defineConfig({
     // 少了斜杠页面 URL 会错
     hostname: 'https://ai4s.link/',
     // 不给搜索引擎的页：/resources/ 只是跳回首页；人物图谱目前是演示数据（人物虚构）；
-    // 招聘和精选资源还没有内容、也没放进导航。有内容后从这里删掉即可
+    // 招聘、精选资源、模型清单还没什么内容，也没放进导航和页脚。有内容后从这里删掉，并撤掉页面里的 noindex
     transformItems: (items) =>
-      items.filter((i) => !/^(resources|people|jobs|premium)\/$/.test(i.url))
+      items.filter((i) => !/^(resources|people|jobs|premium|models)\/$/.test(i.url))
   },
   themeConfig: {
     // 导航栏显示完整 logo（螺旋标记 + 渐变字标），隐藏重复的文字站名
@@ -120,7 +120,7 @@ export default defineConfig({
       { text: '竞赛', link: '/competitions/' },
       { text: '会议', link: '/conferences/' },
       { text: '期刊', link: '/journals/' },
-      // 人物图谱（目前是演示数据）、招聘还没有内容，先不放进导航；页面本身保留，有内容后再加回来
+      // 人物图谱（目前是演示数据）、招聘、精选资源、模型清单还没什么内容，先不放进导航和页脚；页面本身保留，有内容后再加回来
       {
         text: '论坛',
         link: 'https://github.com/jasonYhui/ai4s-link/discussions',

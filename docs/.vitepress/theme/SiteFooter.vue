@@ -14,15 +14,14 @@ const cols = [
       { t: '文章', href: '/articles/' },
       { t: '竞赛', href: '/competitions/' },
       { t: '会议', href: '/conferences/' },
-      { t: '期刊', href: '/journals/' },
-      { t: '模型清单', href: '/models/' }
+      { t: '期刊', href: '/journals/' }
     ]
   },
   {
     title: '参与',
     links: [
-      { t: '推荐一条资源', href: `${repo}/issues/new/choose`, ext: true },
-      { t: '报告失效或错误', href: `${repo}/issues/new/choose`, ext: true },
+      { t: '推荐一条资源', href: `${repo}/issues/new?template=1-resource.yml`, ext: true },
+      { t: '报告失效或错误', href: `${repo}/issues/new?template=2-report.yml`, ext: true },
       { t: '去论坛讨论', href: `${repo}/discussions`, ext: true }
     ]
   },
