@@ -1,0 +1,45 @@
+name: 推荐一个 Skill
+description: 能装到 Claude Code、Codex 等 Agent 里用的科研 Skill。
+title: '[Skill] '
+labels: ['Skill 投稿']
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: 仓库地址
+      placeholder: https://github.com/作者/仓库
+    validations:
+      required: true
+  - type: input
+    id: summary
+    attributes:
+      label: 一句话说明它能做什么
+      placeholder: 例如：按 Nature 的图表规范生成论文配图
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 场景分类
+      options:
+        - 通用科研方法
+        - 数学与计算
+        - 物质与工程
+        - 地球与环境
+        - 生命与医学
+        - 社会科学
+        - 人文与艺术
+    validations:
+      required: true
+  - type: textarea
+    id: caveat
+    attributes:
+      label: 依赖和已知问题
+      description: 需要什么模型、数据或许可；你知道的失败情况。收录标准要求写明坑，不能只写优点。
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我按 README 装过并跑通了，或者我就是作者
+          required: true

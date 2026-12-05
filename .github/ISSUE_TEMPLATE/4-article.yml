@@ -1,0 +1,29 @@
+name: 推荐文章或突破
+description: 值得读的 AI4S 论文、长文，或近一年的重要进展。
+title: '[文章] '
+labels: ['内容投稿']
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 投到哪里
+      options:
+        - 文章（论文或深度长文）
+        - 突破（把某个科研环节的能力边界推过去的进展）
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 原文链接
+      description: 期刊论文页、arXiv 页或机构的正式公告。
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 为什么值得收
+      description: 两三句话：它解决了什么问题，方法上新在哪。如果你愿意，可以直接写好中文标题和摘要译述。
+    validations:
+      required: true
