@@ -147,6 +147,7 @@ const latest = computed(() => conferences.map((c) => c.verified).sort().at(-1) ?
               <span v-if="c.ccf" class="cf-ccf" :class="`is-${c.ccf}`">CCF-{{ c.ccf }}</span>
               <span v-else class="cf-ccf is-none">未列入 CCF</span>
               <span v-if="c.caai" class="cf-sub">CAAI-{{ c.caai }}</span>
+              <span v-if="c.caa" class="cf-sub">CAA-{{ c.caa }}</span>
             </div>
             <div class="cf-main">
               <a class="cf-abbr" :href="c.url" target="_blank" rel="noopener">{{ c.abbr }} {{ c.year }} <span>↗</span></a>
@@ -198,13 +199,13 @@ const latest = computed(() => conferences.map((c) => c.verified).sort().at(-1) ?
         </li>
         <li>
           <span class="col-n">3</span>
-          <b>为什么不标中国科协</b>
-          <span>中国科协的高质量科技期刊分级目录（T1、T2、T3）只评期刊，本页的会议都不在其中。</span>
+          <b>生物信息方向另标 CAA</b>
+          <span>中国自动化学会推荐会议目录设有生物信息学领域，ISMB、MICCAI、BIBM 列为 A 类，PSB 为 B 类，比 CCF 的等级高，这几个会议另外标出。</span>
         </li>
         <li>
           <span class="col-n">4</span>
           <b>其他学科</b>
-          <span>生命、化学、物理、地学等学科在国内主要按期刊评价，没有全国通行的会议分级；科技部文件把「顶级学术会议」交给各单位学术委员会自己认定。这些会议标「未列入 CCF」，只注明会议类型。</span>
+          <span>生命、化学、物理、地学等学科在国内主要按期刊评价，没有全国通行的会议分级；科技部文件把「顶级学术会议」交给各单位学术委员会自己认定。中国科协的分级目录（T1–T3）也只评期刊。这些会议标「未列入 CCF」，只注明会议类型。</span>
         </li>
       </ol>
       <p class="col-footnote">AoE 指地球上最晚的时区（UTC−12），AoE 当天 23:59 截止，相当于北京时间次日 19:59。各单位认定口径不同，以本单位文件为准。</p>
