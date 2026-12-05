@@ -20,6 +20,16 @@ export const recentCategories = ['全部', '生命与医学', '物质与工程',
 
 export const recentBreakthroughs: BreakthroughRecent[] = [
   {
+    date: '2026-12-02',
+    title: 'PEINT：模拟整条蛋白序列的演化',
+    titleEn: 'A general framework for modelling realistic protein evolution in time',
+    summary: '编码器—解码器 Transformer 直接从未比对序列学习替换与插入缺失，摆脱位点独立和比对误差的假设；沿系统发育树模拟出的碳酸酐酶变体经实验验证仍有酶活。',
+    category: '生命与医学',
+    impact: '突破',
+    journal: 'Nature',
+    url: 'https://www.nature.com/articles/s41586-026-11370-1'
+  },
+  {
     date: '2026-11-27',
     title: 'ProDiT：按指定功能与构象状态生成蛋白',
     titleEn: 'Generating proteins with computationally predicted functions and multiple states via multimodal diffusion',
