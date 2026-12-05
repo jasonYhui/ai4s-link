@@ -1,0 +1,62 @@
+# Skill 数据刷新：每周一自动更新 Skill 目录里的 star、fork 和最近推送日期。
+# 只改这三个数字和页面上的「核对日期」，构建通过后直接提交到 main 并重新部署。
+# 仓库查不到、已归档或改名的，汇总到一个带「链接巡检」标签的 Issue 里，由人决定是否下架。
+# 不调用 AI，不花 API 的钱。
+name: Skill 数据刷新
+
+on:
+  schedule:
+    - cron: '30 1 * * 1' # 每周一 09:30（北京时间）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: skill-stats
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: 刷新数据
+        id: stats
+        run: node scripts/update-skill-stats.mjs
+
+      - name: 构建检查
+        run: npm ci && npm run docs:build
+
+      - name: 提交并部署
+        run: |
+          # 只允许动这三个文件，别的改动一律不提交
+          git add docs/.vitepress/theme/skills.ts docs/.vitepress/theme/skills-more.ts docs/.vitepress/theme/skills-meta.ts
+          if git diff --cached --quiet; then echo "没有变化"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "data: 刷新 Skill 的 star / fork / 最近推送"
+          git push -q origin HEAD:main
+          # 机器人的提交不会自动触发部署，这里手动触发一次
+          gh workflow run deploy.yml
+
+      - name: 汇总需要人看的仓库
+        if: steps.stats.outputs.problems != ''
+        env:
+          PROBLEMS: ${{ steps.stats.outputs.problems }}
+        run: |
+          title="Skill 巡检：有仓库失效、归档或改名"
+          { echo "每周刷新 Skill 数据时发现下面这些仓库有情况，请看一下是否要下架或更新地址。"; echo; echo "$PROBLEMS"; echo; echo "<sub>自动生成，$(date -u +%F)。处理完可以直接关闭，下次还有问题会重新开。</sub>"; } > body.md
+          num=$(gh issue list --state open --label 链接巡检 --search "$title in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then gh issue edit "$num" --body-file body.md; else gh issue create --title "$title" --label 链接巡检 --body-file body.md; fi
