@@ -53,7 +53,7 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.03400',
     authors: 'Qiang Zhang , Weihao Jiang , Jian Jiang , Wei Wu , Peifeng Su',
     summary: '把跨越多个数量级的非共价作用按组分拆开建模，缓解能量尺度差异导致的拟合困难。',
-    image: '/articles/2612.03400.png'
+    image: '/articles/2612.03400.webp'
   },
   {
     slug: '2612-04257',
@@ -65,7 +65,7 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.04257',
     authors: 'Benjamin Holzschuh , Cristiana Diaconu , Yann Dreze , Louis Serrano , Maria Marchenko , Bernhard Stadlbauer , Quercus Hernández , Nathan Simpson , Léo Cotteleer',
     summary: '用基础模型替代耗时数小时到数天的显式有限元碰撞计算，目标是保留关键结构响应的同时大幅缩短周期。',
-    image: '/articles/2612.04257.png',
+    image: '/articles/2612.04257.webp',
     featured: true,
   },
   {
@@ -150,7 +150,7 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.04313',
     authors: 'Peiyu Zang , Chenheng Xu , Yixin Zhu',
     summary: '指出按整面平均误差排名会掩盖局部部件的严重错误，力积分还会抵消方向相反的误差。',
-    image: '/articles/2612.04313.png'
+    image: '/articles/2612.04313.webp'
   },
   {
     slug: '2612-04258',
@@ -186,7 +186,7 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.03730',
     authors: 'Orin Pechler , Pedro M. P. Curvo , Abhi Gupta , Cees G. M. Snoek , Jan-Willem van de Meent , Floor Eijkelboom',
     summary: '在冻结策略的输入噪声上学习一个条件分布，让高回报行为被采样到的概率变高。',
-    image: '/articles/2612.03730.png'
+    image: '/articles/2612.03730.webp'
   },
   {
     slug: '2612-03672',
@@ -210,7 +210,7 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.03900',
     authors: 'Zhenglin Cheng , Peng Sun , Jun Xie , Jiacheng Liu , Jiaming Liu , Jiaqi Wang , Tao Lin',
     summary: '直接在少步生成器上做 RL，省去教师模型与蒸馏环节，缓解多步 RL 后接蒸馏带来的奖励退化。',
-    image: '/articles/2612.03900.png'
+    image: '/articles/2612.03900.webp'
   },
   {
     slug: '2612-03711',
@@ -258,7 +258,7 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.03698',
     authors: 'Kizzy Terra , Diogo Cortiz',
     summary: '当带检索的 LLM 回答问题时，它自己改写查询再综合答案，本文给出审计这套过程的外部方法。',
-    image: '/articles/2612.03698.png'
+    image: '/articles/2612.03698.webp'
   },
   {
     slug: '2612-03904',
@@ -282,7 +282,7 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.03154',
     authors: 'Chengping Chai , Youngkyu Kim , Avigyan Chatterjee , Derek Rose , Qingkai Kong , Jason Randal Van Tuinen , Scott Stewart , Daniel Merl',
     summary: '把地震数据处理中异构软件与配置的协调封装成 MCP 工具生态，让 agent 能跑通端到端流程。',
-    image: '/articles/2612.03154.png',
+    image: '/articles/2612.03154.webp',
     featured: true,
   },
   {
@@ -307,7 +307,7 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.03748',
     authors: 'Giovanni Astante , Corinna Hertweck , Lucas G. Uberti-Bona Marin , Aleksandra Urman , Oliver Marsh , Angela Müller , Anikó Hannák',
     summary: '在瑞士公投前审计搜索引擎生成的政见摘要，按 DSA 要求考察其是否遗漏关键争议。',
-    image: '/articles/2612.03748.png'
+    image: '/articles/2612.03748.webp'
   },
   {
     slug: '2612-03035',
@@ -319,7 +319,7 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.03035',
     authors: 'Yuki Okamura , Tomoya Yamashita , Miho Ikeda , Masanobu Kii',
     summary: '讨论雇主让员工配合数据采集与训练的合法性，以及员工可主张的救济。',
-    image: '/articles/2612.03035.png'
+    image: '/articles/2612.03035.webp'
   },
   {
     slug: '2612-00782',
@@ -331,7 +331,7 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.00782',
     authors: 'Shangqian Chen , Guojiang Zhao , Jiawen Wang , Jiankun Wang , Hongshuai Wang , Zhifeng Gao , Linfeng Zhang',
     summary: '用等变流匹配同时生成原子坐标、元素类型、形式电荷与化学键，把可生成空间从主族元素扩展到更宽的元素范围，解决现有模型只覆盖窄元素表的问题。',
-    image: '/articles/2612.00782.png'
+    image: '/articles/2612.00782.webp'
   },
   {
     slug: '2612-02286',
@@ -367,7 +367,7 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.01303',
     authors: 'Binyao Guo , Honghui Du',
     summary: '训练小模型从英文问题描述直接生成地下水流动求解器，并用收敛阶等指标验证代码正确，而不只是「能跑」。',
-    image: '/articles/2612.01303.png',
+    image: '/articles/2612.01303.webp',
     featured: true,
   },
   {
@@ -429,7 +429,7 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.00567',
     authors: 'Anoop Ajaya Kumar Nair , Moritz Sallermann , Magnus Andreas Hilduberg Christiansen , Hannes Jónsson , Elvar Örn Jónsson',
     summary: '在没有显式多体项的情况下同时刻画长程自洽极化响应与短程量子效应，提升水体系模拟精度。',
-    image: '/articles/2612.00567.png'
+    image: '/articles/2612.00567.webp'
   },
   {
     slug: '2611-41464',
@@ -453,7 +453,7 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2611.41340',
     authors: 'T. D. Sandnes , L. Chen , D. P. Cummins , C. J. Davies , J. Li , P. W. Livermore',
     summary: '用不完备观测加控制方程重建物理状态，给出 PINN 在该逆问题上的适用范围与失效情形。',
-    image: '/articles/2611.41340.png'
+    image: '/articles/2611.41340.webp'
   },
   {
     slug: 'msr-unlearn',
@@ -477,7 +477,7 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2611.39819',
     authors: 'Anh Vu Tran , Ziheng Deng , Yilin Lyu , Mengxiao Wang , Vivek Muthurangu , Mark YY Chan , Ching-Hui Sia , Lei Li',
     summary: '神经代理在长时间推演上容易漂移，本文把动作电位传播的动力学结构作为约束固定住，改善心脏数字孪生的长程仿真。',
-    image: '/articles/2611.39819.png'
+    image: '/articles/2611.39819.webp'
   },
   {
     slug: '2611-39241',
@@ -489,7 +489,7 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2611.39241',
     authors: 'Mikhail Kuvakin , Luis Lehner , Di Luo , Huan Yang',
     summary: '高频模态失控会让不适定方程的数值演化崩掉，本文给出针对该问题的控制手段，并讨论有效场论与广义相对论扩展中的情形。',
-    image: '/articles/2611.39241.png'
+    image: '/articles/2611.39241.webp'
   },
   {
     slug: '2611-39869',
@@ -513,7 +513,7 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2611.40168',
     authors: 'Weiquan Ouyang , Su Jiang',
     summary: '把裂缝几何的不确定性与连通性对流动的影响放进贝叶斯反演框架，减少对密集观测的依赖。',
-    image: '/articles/2611.40168.png'
+    image: '/articles/2611.40168.webp'
   },
   {
     slug: '2611-39336',
