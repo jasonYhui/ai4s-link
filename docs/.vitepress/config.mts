@@ -21,6 +21,8 @@ const BUILD_STAMP = new Date().toLocaleString('zh-CN', {
   hour: '2-digit',
   minute: '2-digit'
 })
+// 构建当天的日期（北京时间，YYYY-MM-DD），竞赛页用它做首屏的状态分组
+const BUILD_DATE = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10)
 
 // RSS：文章和突破合成一个订阅源，按日期取最近 50 条。条目链接指向原文
 function buildFeed() {
@@ -65,7 +67,7 @@ export default defineConfig({
     writeFileSync(join(site.outDir, 'feed.xml'), buildFeed())
   },
   // 构建时间交给页脚组件显示
-  vite: { define: { __BUILD_STAMP__: JSON.stringify(BUILD_STAMP) } },
+  vite: { define: { __BUILD_STAMP__: JSON.stringify(BUILD_STAMP), __BUILD_DATE__: JSON.stringify(BUILD_DATE) } },
   // 分享到微信、飞书、推特时的卡片信息：每页用自己的标题和描述
   transformHead({ pageData }) {
     const title = pageData.title && pageData.title !== '科学涌现' ? `${pageData.title} | 科学涌现` : '科学涌现 · AI for Science 交叉学科社区'
@@ -111,6 +113,7 @@ export default defineConfig({
       { text: 'Skill', link: '/skills/' },
       { text: '突破', link: '/breakthroughs/' },
       { text: '文章', link: '/articles/' },
+      { text: '竞赛', link: '/competitions/' },
       // 人物图谱（目前是演示数据）、会议、招聘还没有内容，先不放进导航；页面本身保留，有内容后再加回来
       {
         text: '论坛',

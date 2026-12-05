@@ -6,6 +6,7 @@ import BreakthroughTimeline from './BreakthroughTimeline.vue'
 import ArticleList from './ArticleList.vue'
 import PeopleGraph from './PeopleGraph.vue'
 import Collection from './Collection.vue'
+import Competitions from './Competitions.vue'
 import SkillDirectory from './SkillDirectory.vue'
 import SkillDetail from './SkillDetail.vue'
 import Discuss from './Discuss.vue'
@@ -39,6 +40,8 @@ export default {
     // 科研人员关系图谱
     app.component('PeopleGraph', PeopleGraph)
     app.component('Collection', Collection)
+    // 竞赛页：按日期自动分组（报名中 / 即将开放 / 常年开放 / 已截止）
+    app.component('Competitions', Competitions)
     // 第三方 Skill 库索引
     app.component('SkillDirectory', SkillDirectory)
     // Skill 详情页

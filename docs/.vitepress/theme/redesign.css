@@ -480,3 +480,22 @@ body { background: var(--paper); color: var(--ink); -webkit-font-smoothing: anti
   .col-submit { flex-direction: column; align-items: flex-start; padding: 22px 20px; }
   .col-actions { flex-wrap: wrap; }
 }
+
+/* ---------- 竞赛页（Competitions.vue），沿用上面的栏目页样式 ---------- */
+.cp-tabs { margin: 0 0 28px; }
+.cp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 16px; }
+.vp-doc .cp-head .col-h { margin: 0; }
+.cp-count { margin-left: 4px; font-size: 14px; font-weight: 500; color: var(--ink-3); }
+.cp-hint { font-size: 13px; color: var(--ink-3); }
+details.cp-group > summary { cursor: pointer; list-style: none; }
+details.cp-group > summary::-webkit-details-marker { display: none; }
+details.cp-group > summary .col-h::before { content: '▸'; display: inline-block; width: 1em; margin-right: 4px; color: var(--ink-3); transition: transform .2s; }
+details.cp-group[open] > summary .col-h::before { transform: rotate(90deg); }
+details.cp-group:not([open]) > summary { margin-bottom: 0; }
+.cp-group.is-closed .cp-card { box-shadow: none; background: #fbfbfd; }
+/* 已截止的只留标题、日期和一句话，细节去官网看 */
+.cp-group.is-closed .col-facts, .cp-group.is-closed .col-note, .cp-group.is-closed .cp-tags { display: none; }
+.vp-doc .cp-group.is-closed .cp-when { color: var(--ink-3); }
+.vp-doc .cp-when { margin: 10px 0 0; font-size: 14px; font-weight: 600; line-height: 1.6; color: var(--ink); }
+.vp-doc .cp-when.is-hot { color: #c2410c; }
+.cp-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }

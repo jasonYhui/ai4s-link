@@ -1,0 +1,41 @@
+# 竞赛巡检：每周一检查竞赛页的数据，截止很久的、很久没核对的、写错的，汇总到一个 Issue。
+# 页面上的「报名中 / 已截止」分组按日期自动算，不需要这个流程；这里只提醒需要人动手的事。
+# 不调用 AI，不花 API 的钱。
+name: 竞赛巡检
+
+on:
+  schedule:
+    - cron: '15 1 * * 1' # 每周一 09:15（北京时间）
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - id: run
+        run: node --experimental-strip-types scripts/check-competitions.mjs report.md
+      # 只维护一个 Issue：有问题就更新（没有就新建），全部正常就关掉
+      - name: 更新巡检 Issue
+        env:
+          COUNT: ${{ steps.run.outputs.count }}
+        run: |
+          title="竞赛巡检：有条目需要更新"
+          gh label create 链接巡检 --color FBCA04 --description "自动巡检发现的失效链接或仓库" 2>/dev/null || true
+          num=$(gh issue list --label 链接巡检 --state open --json number,title --jq '[.[] | select(.title == "竞赛巡检：有条目需要更新")][0].number // empty')
+          if [ "$COUNT" = "0" ]; then
+            if [ -n "$num" ]; then gh issue close "$num" --comment "本周巡检全部正常，关闭。"; fi
+            exit 0
+          fi
+          echo -e "\n<sub>自动生成。处理完可以直接关闭，下次还有问题会重新开。</sub>" >> report.md
+          if [ -n "$num" ]; then gh issue edit "$num" --body-file report.md; else gh issue create --title "$title" --label 链接巡检 --body-file report.md; fi
