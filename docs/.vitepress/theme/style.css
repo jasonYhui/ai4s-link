@@ -2263,7 +2263,8 @@ body.skills-full .VPDoc,
 
 .skdp-src { margin: 0.5rem 0 0; font-size: 0.75rem; color: var(--vp-c-text-3); }
 
-.skdp-caveat {
+.vp-doc .skdp-caveat {
+  margin: 0.9rem 0 0;
   padding: 0.6rem 0.85rem;
   border-radius: 8px;
   background: #fdf3e3;
