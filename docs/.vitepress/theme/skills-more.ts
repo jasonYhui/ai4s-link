@@ -2508,4 +2508,21 @@ export const moreSkills: SkillRepoMore[] = [
     descZh: '汉语言文学专业 AI 技能合集。含半文半白写作（王力语法）、说文解字、诗词格律、古籍句读、声韵学、训诂、经学引证等。严小焕 · 数字人文方向。',
     descEn: '汉语言文学专业 AI 技能合集。含半文半白写作（王力语法）、说文解字、诗词格律、古籍句读、声韵学、训诂、经学引证等。严小焕 · 数字人文方向。'
   },
+  {
+    slug: 'sk-panzhzh-yanshu-workbench',
+    name: 'yanshu-workbench',
+    repo: 'panzhzh/yanshu-workbench',
+    summary: '科研选题到返修的全流程 Skills',
+    category: '通用科研方法',
+    source: 'GitHub',
+    covers: [],
+    excerpt: '',
+    stars: 5,
+    forks: 0,
+    pushed: '2026-09-07',
+    license: 'NOASSERTION',
+    caveat: '需在 Codex 中安装插件；主要面向计算机领域，其他学科有待验证；许可证未声明，商用前请确认。',
+    descZh: '研术台（YanShu）是面向 CS 研究者的科研方法工作台，在线生成中英文 Prompt。插件含十个 Codex 子 Skill，覆盖选题、论文初稿、引文核查、全文重构、科研绘图、审稿与返修审查。生成结果仍需人工核查。',
+    descEn: ''
+  },
 ]
