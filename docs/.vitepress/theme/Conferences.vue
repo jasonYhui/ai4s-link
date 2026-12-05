@@ -162,11 +162,11 @@ const latest = computed(() => conferences.map((c) => c.verified).sort().at(-1) ?
               <template v-if="c.deadline">
                 <b>{{ c.deadline }}</b>
                 <span v-if="c.tz" class="cf-tz">{{ c.tz }}</span>
-                <span v-if="c.abstract" class="cf-abs">摘要注册 {{ c.abstract }}</span>
+                <span v-if="c.abstract" class="cf-abs">摘要注册 <span class="cf-nw">{{ c.abstract }}</span></span>
               </template>
               <template v-else>
                 <b class="is-muted">未公布</b>
-                <span v-if="c.lastDeadline" class="cf-abs">上次截止 {{ c.lastDeadline }}</span>
+                <span v-if="c.lastDeadline" class="cf-abs">上次截止 <span class="cf-nw">{{ c.lastDeadline }}</span></span>
               </template>
               <span class="cf-count" :class="{ 'is-hot': countdown(c, g.key).hot }">{{ countdown(c, g.key).text }}</span>
             </div>

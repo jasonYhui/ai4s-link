@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useData } from 'vitepress'
-import { skillRepos } from './skills'
+import { licenseLabel, skillRepos } from './skills'
 import { skillsChecked } from './skills-meta'
 
 const { frontmatter } = useData()
@@ -57,7 +57,7 @@ async function copyPrompt() {
         <p class="skdp-repo">@{{ s.repo }}</p>
         <div class="skdp-chips">
           <span class="skdp-chip">{{ s.category }}</span>
-          <span class="skdp-chip skdp-chip--dash">{{ s.license }}</span>
+          <span class="skdp-chip skdp-chip--dash">{{ licenseLabel(s.license) }}</span>
           <span class="skdp-chip">{{ s.source }}</span>
         </div>
         <div class="skdp-meta">

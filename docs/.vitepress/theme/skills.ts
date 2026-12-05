@@ -179,5 +179,15 @@ const coreSkills: SkillRepo[] = [
   }
 ]
 
+/**
+ * 许可证在页面上的叫法。数据里照 GitHub 写 SPDX 标识；GitHub 认不出的是 NOASSERTION，
+ * 仓库没放许可证文件的写「未标注」，这两种直接显示读者看不懂，这里换成中文。
+ */
+export function licenseLabel(license: string) {
+  if (license === 'NOASSERTION') return '非标准许可证'
+  if (!license || license === '未标注') return '未标注许可证'
+  return license
+}
+
 /** 全部 Skill：本站精编的 9 条 + 按学科检索挑选的 147 条 */
 export const skillRepos: SkillRepo[] = [...coreSkills, ...moreSkills]
