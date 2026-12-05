@@ -6,9 +6,10 @@
 //   1. 截止超过 60 天的：删掉，或者更新成下一届
 //   2. 还没截止、但超过 90 天没核对的：去官网确认日期和规则有没有变
 //   3. 数据写错的：日期格式不对、学科不在列表里、开放日期晚于截止日期、既没截止日期也没标常年开放
+//   4. 「每年都办的竞赛」里，已经过了一年、又超过 120 天没核对的：下一届可能已经公布，去官网看看
 // Node 22 可以直接 import .ts 文件（类型会被去掉），所以不用再写一套解析。
 import { appendFileSync, writeFileSync } from 'node:fs'
-import { competitions, competitionCategories } from '../docs/.vitepress/theme/competitions.ts'
+import { competitions, competitionCategories, recurringCompetitions } from '../docs/.vitepress/theme/competitions.ts'
 
 const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10)
 const daysSince = (d) => Math.round((Date.parse(today) - Date.parse(d)) / 864e5)
@@ -38,11 +39,19 @@ for (const c of competitions) {
   }
 }
 
-const count = stale.length + unverified.length + broken.length
+const year = Number(today.slice(0, 4))
+const recurringOld = []
+for (const c of recurringCompetitions) {
+  if (!competitionCategories.includes(c.category) || c.category === '全部') broken.push(`- **${c.title}**（每年都办）：学科不在列表里：${c.category}`)
+  else if (year > c.lastYear && daysSince(c.verified) > 120) recurringOld.push(`- **${c.title}**：记录的还是 ${c.lastYear} 年那一届，上次核对是 ${c.verified}。去官网看下一届是否已公布：公布了就加进正式列表并删掉这一项；还没公布就把 verified 改成当天。[官网](${c.url})`)
+}
+
+const count = stale.length + unverified.length + broken.length + recurringOld.length
 const parts = [`竞赛页共 ${competitions.length} 条，${today} 巡检，${count} 条需要处理。数据在 \`docs/.vitepress/theme/competitions.ts\`。`]
 if (broken.length) parts.push('### 数据写错了', ...broken)
 if (stale.length) parts.push('### 截止很久了', ...stale)
 if (unverified.length) parts.push('### 很久没核对', ...unverified)
+if (recurringOld.length) parts.push('### 每年都办的竞赛，记录过时了', ...recurringOld)
 const report = parts.join('\n\n').replace(/\n\n- /g, '\n- ').replace(/(###[^\n]*)\n- /g, '$1\n\n- ')
 console.log(report)
 

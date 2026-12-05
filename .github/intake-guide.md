@@ -76,6 +76,7 @@
    - `opens` / `deadline` 写 `YYYY-MM-DD`，不知道就留空串；常年开放的 `deadline` 留空并加 `rolling: true`。状态由页面按日期自动算，不要自己写。
    - `facts` 至少写「时间」（各阶段日期）「参赛资格」「奖金」三项；形式有特别要求（只能用 Notebook、需 Docker、提供算力等）再加「形式」。报名免费是收录前提，不用写费用。
    - `verified` 写处理当天的日期。
+5. 文件下半部分的 `recurringCompetitions` 是「每年都办、下一届还没公布」的竞赛。投稿的竞赛如果是其中某一项的新一届，正式条目加好后，把 `recurringCompetitions` 里对应的那项删掉。投稿的竞赛已经截止、但确认每年都办的，可以加到 `recurringCompetitions`，只写上一届官网上的时间，不猜下一届。
 
 ### 报告失效或错误（标签：纠错）
 

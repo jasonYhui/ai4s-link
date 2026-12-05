@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
-import { competitions, competitionCategories, type Competition } from './competitions'
+import { competitions, competitionCategories, recurringCompetitions, type Competition } from './competitions'
 
 /**
  * 竞赛页。内容在 theme/competitions.ts。
@@ -49,10 +49,14 @@ const groupMeta: { key: Status; title: string; hint: string }[] = [
 
 const activeCat = ref('全部')
 const counts = computed(() => {
-  const m: Record<string, number> = { 全部: competitions.length }
-  for (const c of competitions) m[c.category] = (m[c.category] || 0) + 1
+  const all = [...competitions, ...recurringCompetitions]
+  const m: Record<string, number> = { 全部: all.length }
+  for (const c of all) m[c.category] = (m[c.category] || 0) + 1
   return m
 })
+const recurring = computed(() =>
+  recurringCompetitions.filter((c) => activeCat.value === '全部' || c.category === activeCat.value)
+)
 const visibleCats = computed(() => competitionCategories.filter((c) => counts.value[c]))
 
 const groups = computed(() => {
@@ -142,6 +146,28 @@ const fields = ['竞赛名称与届次', '主办方', '学科与赛题', '报名
         </div>
       </component>
     </template>
+
+    <section v-if="recurring.length" class="col-sec cp-group">
+      <div class="cp-head">
+        <h2 class="col-h">每年都办的竞赛 <span class="cp-count">{{ recurring.length }}</span></h2>
+        <span class="cp-hint">下一届还没公布日期，先记下上一届的时间，方便提前准备</span>
+      </div>
+      <ul class="cp-rec">
+        <li v-for="c in recurring" :key="c.title">
+          <div class="cp-rec-main">
+            <a class="cp-rec-t" :href="c.url" target="_blank" rel="noopener">{{ c.title }} ↗</a>
+            <p class="cp-rec-org">{{ c.org }} · {{ c.category }}</p>
+            <p class="cp-rec-d">{{ c.desc }}</p>
+          </div>
+          <dl class="cp-rec-meta">
+            <dt>{{ c.lastYear }} 年</dt>
+            <dd>{{ c.lastSchedule }}</dd>
+            <dt>参赛</dt>
+            <dd>{{ c.brief }}</dd>
+          </dl>
+        </li>
+      </ul>
+    </section>
 
     <div v-if="!competitions.length" class="col-sec col-empty">
       <p class="col-empty-t">还没有收录竞赛。</p>
