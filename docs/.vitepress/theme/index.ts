@@ -10,7 +10,11 @@ import SkillDetail from './SkillDetail.vue'
 import Discuss from './Discuss.vue'
 import ResourceHeader from './ResourceHeader.vue'
 import ResourceList from './ResourceList.vue'
+import HomeHero from './HomeHero.vue'
+import HomeJoin from './HomeJoin.vue'
+import PageHead from './PageHead.vue'
 import './style.css'
+import './redesign.css'
 
 export default {
   extends: DefaultTheme,
@@ -18,6 +22,11 @@ export default {
     // 资源详情页头部组件，可直接在 markdown 里用 <ResourceHeader />
     app.component('ResourceHeader', ResourceHeader)
     app.component('ResourceList', ResourceList)
+    // 首页 hero（定位、分类入口、最新动态）与底部参与入口
+    app.component('HomeHero', HomeHero)
+    app.component('HomeJoin', HomeJoin)
+    // Skill / 文章 / 突破 三个列表页共用的页头
+    app.component('PageHead', PageHead)
     // 首页顶部轮播广告位，可直接在 markdown 里用 <AdCarousel />
     app.component('AdCarousel', AdCarousel)
     // AI4S 重大突破时间线

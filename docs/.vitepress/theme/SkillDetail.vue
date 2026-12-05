@@ -61,7 +61,7 @@ async function copyPrompt() {
         </div>
         <div class="skdp-meta">
           <span>★ {{ starsText }}</span>
-          <span>⑂ {{ forksText }}</span>
+          <span>Fork {{ forksText }}</span>
           <span>最近推送 {{ s.pushed }}</span>
           <span>核对 2026-12-03</span>
         </div>

@@ -49,27 +49,11 @@ const counts = computed(() => {
   return m
 })
 
-const lastUpdated = computed(() => recentBreakthroughs.map((b) => b.date).sort().pop() ?? '')
-const thisMonth = computed(() => {
-  const now = '2026-12'
-  return recentBreakthroughs.filter((b) => b.date.startsWith(now)).length
-})
-
 const classics = computed(() => [...breakthroughs].sort((a, b) => b.date.localeCompare(a.date)))
 </script>
 
 <template>
   <section class="bt" aria-label="AI4S 突破">
-    <header class="bt-head">
-      <div>
-        <h2 class="bt-title">近一年突破</h2>
-        <p class="bt-sub">
-          只看 2025 年 12 月以来的进展 · 共 {{ recentBreakthroughs.length }} 条 · 本月新增 {{ thisMonth }} 条
-          <span class="bt-updated">最后更新 {{ lastUpdated }}</span>
-        </p>
-      </div>
-    </header>
-
     <div class="bt-bar">
       <div class="bt-tabs">
         <button

@@ -59,9 +59,6 @@ const list = computed(() => {
 
 <template>
   <section ref="rootEl" class="skh" aria-label="Skill 目录">
-    <!-- 视觉上不显示标题，保留给屏幕阅读器与搜索引擎 -->
-    <h1 class="skh-sr">全部技能</h1>
-
     <div class="skh-bar">
       <div class="skh-ctrl">
         <button
@@ -154,7 +151,7 @@ const list = computed(() => {
           </div>
           <div class="skh-meta">
             <span class="skh-star" title="GitHub star">☆ {{ s.starsText }}</span>
-            <span class="skh-fork" title="GitHub fork">⑂ {{ s.forksText }}</span>
+            <span class="skh-fork" title="GitHub fork">Fork {{ s.forksText }}</span>
             <span class="skh-src">{{ s.source }}</span>
           </div>
         </a>
@@ -181,7 +178,7 @@ const list = computed(() => {
     <p v-else class="skh-empty">该分类下暂时没有 Skill，换个分类或关键词试试。</p>
 
     <p class="skh-note">
-      star 与 fork 数为 2026-12-03 核对的量级参考；点任意一行跳到对应仓库。
+      star 与 fork 数为 2026-12-03 核对的量级参考；点任意一行看简介和安装方法。
     </p>
   </section>
 </template>

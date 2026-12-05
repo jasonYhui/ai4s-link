@@ -44,23 +44,32 @@ export default defineConfig({
     // 导航靠右显示：首页本身就是资源库（回资源库点左上角 logo），
     // 所以这里只列资源库之外的新模块与站外入口
     nav: [
+      { text: '资源库', link: '/', activeMatch: '^/($|resources/)' },
       { text: 'Skill', link: '/skills/' },
       { text: '突破', link: '/breakthroughs/' },
       { text: '文章', link: '/articles/' },
-      { text: '人物图谱', link: '/people/' },
-      { text: '会议', link: '/conferences/' },
+      // 人物图谱（目前是演示数据）、会议、招聘还没有内容，先不放进导航；页面本身保留，有内容后再加回来
       {
         text: '论坛',
         link: 'https://github.com/jasonYhui/ai4s-link/discussions',
         target: '_blank',
         rel: 'noopener noreferrer'
-      },
-      { text: '招聘', link: '/jobs/' }
+      }
     ],
+    outline: { level: [2, 3], label: '本页目录' },
+    docFooter: { prev: '上一页', next: '下一页' },
+    returnToTopLabel: '回到顶部',
+    sidebarMenuLabel: '菜单',
+    notFound: {
+      title: '页面不存在',
+      quote: '这个页面可能被移走了，或者还没写出来。',
+      linkLabel: '回首页',
+      linkText: '回到资源库'
+    },
     footer: {
       // 页脚 message 支持 HTML；链接放在动作「点击加入」上
       message:
-        '<a href="https://github.com/jasonYhui/ai4s-link/discussions" target="_blank" rel="noopener">点击加入</a>，欢迎成为科学涌现社区成员' +
+        '科学涌现 · AI for Science 交叉学科社区 · <a href="https://github.com/jasonYhui/ai4s-link" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/jasonYhui/ai4s-link/discussions" target="_blank" rel="noopener">论坛</a>' +
         `<span class="build-stamp">构建于 ${BUILD_STAMP}（如与当前内容不符，请强制刷新）</span>`,
       copyright: ''
     },
