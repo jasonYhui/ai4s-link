@@ -232,3 +232,75 @@ export const competitions: Competition[] = [
     verified: '2026-12-05'
   }
 ]
+
+/**
+ * 每年都办、但下一届还没公布日期的竞赛。只写上一届官网上的真实时间，不猜下一届。
+ * 下一届公布日期后，在上面的 competitions 里加一条正式条目，并把这里的对应项删掉。
+ */
+export interface RecurringCompetition {
+  /** 竞赛名称，不带届次 */
+  title: string
+  /** 主办方 */
+  org: string
+  /** 官网（最好是长期有效的首页，不是某一届的页面） */
+  url: string
+  /** 学科，规则同上 */
+  category: string
+  /** 一句话说明赛题方向 */
+  desc: string
+  /** 最近一届的年份 */
+  lastYear: number
+  /** 最近一届的时间安排，照官网写 */
+  lastSchedule: string
+  /** 参赛资格和奖金，一句话 */
+  brief: string
+  /** 最后一次核对日期 YYYY-MM-DD */
+  verified: string
+}
+
+export const recurringCompetitions: RecurringCompetition[] = [
+  {
+    title: '世界科学智能大赛',
+    org: '上海科学智能研究院 · 复旦大学',
+    url: 'https://sais-competition-web.ai4s.com.cn/',
+    category: '通用科研方法',
+    desc: '每届设多个赛道，2026 年是电力市场、可控核聚变、RNA–蛋白复合物结构、古文字识别和科研智能体。',
+    lastYear: 2026,
+    lastSchedule: '4 月 2 日开放报名；3–5 月报名和初赛，6–8 月复赛和决赛',
+    brief: '面向全球，组队参赛；每个赛道一等奖 10 万元',
+    verified: '2026-12-05'
+  },
+  {
+    title: '全球数智教育创新大赛 · AI for Science 赛道',
+    org: 'DI-IDEA 联盟 · 北京大学 · 武汉大学',
+    url: 'https://diidea.pku.edu.cn/competition2026/',
+    category: '地球与环境',
+    desc: '用人工智能和大模型智能体做空天信息、地理信息方向的跨学科创新，题目开放。',
+    lastYear: 2026,
+    lastSchedule: '4 月 28 日至 6 月 15 日报名和初赛，6 月 16 日起复赛，11 月颁奖',
+    brief: '限全球高校全日制在校生，每队不超过 10 人',
+    verified: '2026-12-05'
+  },
+  {
+    title: '上海国际计算生物学创新大赛（SICBC）',
+    org: '上海市生物医药科技产业促进中心',
+    url: 'https://www.bioshanghaiweek.com/2026/SICBC',
+    category: '生命与医学',
+    desc: '用计算方法设计小分子药物和抗体，入围方案会做湿实验验证。',
+    lastYear: 2026,
+    lastSchedule: '抗体赛道 7 月 26 日、小分子赛道 8 月 9 日报名截止，12 月上旬决赛',
+    brief: '面向全球，个人或团队；总奖金 50 万元',
+    verified: '2026-12-05'
+  },
+  {
+    title: '清华蛋白设计竞赛（PDC）',
+    org: '清华大学 FRCBS',
+    url: 'https://www.fbs.frcbs.tsinghua.edu.cn/competition/PDC2026',
+    category: '生命与医学',
+    desc: '每届一个设计目标，2026 年是设计能单独激活 NK2R 受体的纳米抗体，提交的序列会合成并测试。',
+    lastYear: 2026,
+    lastSchedule: '9 月 24 日至 11 月 11 日报名并提交序列，次年 4 月公布结果',
+    brief: '不限身份，鼓励组队；金奖 3.5 万元',
+    verified: '2026-12-05'
+  }
+]
