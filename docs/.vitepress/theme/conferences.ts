@@ -7,6 +7,8 @@
  * 分级只照抄官方目录，不自己评：
  *   ccf  —— 中国计算机学会《推荐国际学术会议和期刊目录》第七版（2026 年 3 月发布）
  *   caai —— 中国人工智能学会《推荐国际学术会议和国际/国内期刊目录》（2024 年 8 月发布）
+ *   caa  —— 中国自动化学会《推荐学术会议目录（2024 年）》，用官网 2026 年 3 月重新上传的版本。
+ *           只给该目录归在「生物信息学」领域的会议标，因为这个方向 CCF 等级偏低、CAA 更常被引用
  * 没列入的就不写这个字段。中国科协的分级目录基本只评期刊，所以不标；
  * 非计算机学科在国内主要按期刊评价，会议没有全国通行的分级。目录出新版时要整体重新核对一遍。
  */
@@ -23,6 +25,8 @@ export interface Conference {
   ccf?: 'A' | 'B' | 'C'
   /** CAAI 推荐目录等级 */
   caai?: 'A' | 'B' | 'C'
+  /** CAA 推荐目录等级（只标生物信息学领域的会议） */
+  caa?: 'A' | 'B' | 'C'
   /** 官网（这一届的页面） */
   url: string
   /** 摘要截止 YYYY-MM-DD；没有单独的摘要截止或未公布就留空串 */
@@ -539,6 +543,7 @@ export const conferences: Conference[] = [
     field: '生物信息与医学',
     ccf: 'B',
     caai: 'B',
+    caa: 'A',
     url: 'https://ieeebibm.org/',
     abstract: '',
     deadline: '',
@@ -574,6 +579,7 @@ export const conferences: Conference[] = [
     year: 2027,
     field: '生物信息与医学',
     ccf: 'B',
+    caa: 'A',
     url: 'https://www.iscb.org/ismbeccb2027',
     abstract: '',
     deadline: '2027-01-14',
@@ -592,6 +598,7 @@ export const conferences: Conference[] = [
     year: 2027,
     field: '生物信息与医学',
     ccf: 'B',
+    caa: 'A',
     url: 'https://conferences.miccai.org/2027/en/',
     abstract: '2027-02-11',
     deadline: '2027-02-25',
@@ -643,6 +650,7 @@ export const conferences: Conference[] = [
     name: 'Pacific Symposium on Biocomputing',
     year: 2027,
     field: '生物信息与医学',
+    caa: 'B',
     url: 'https://psb.stanford.edu/',
     abstract: '',
     deadline: '2026-08-03',

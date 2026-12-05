@@ -27,7 +27,7 @@ for (const c of conferences) {
   if (!conferenceFields.includes(c.field) || c.field === '全部') errs.push(`领域不在列表里：${c.field}`)
   if (c.ccf && !['A', 'B', 'C'].includes(c.ccf)) errs.push(`ccf 只能是 A/B/C：${c.ccf}`)
   if (c.caai && !['A', 'B', 'C'].includes(c.caai)) errs.push(`caai 只能是 A/B/C：${c.caai}`)
-  if (c.cast && !['T1', 'T2', 'T3'].includes(c.cast)) errs.push(`cast 只能是 T1/T2/T3：${c.cast}`)
+  if (c.caa && !['A', 'B', 'C'].includes(c.caa)) errs.push(`caa 只能是 A/B/C：${c.caa}`)
   if (!['论文', '摘要'].includes(c.kind)) errs.push(`kind 只能是 论文/摘要：${c.kind}`)
   if (c.start && c.end && c.start > c.end) errs.push('开幕晚于闭幕')
   if (c.deadline && c.start && c.deadline > c.start) errs.push('截稿晚于开幕')
