@@ -58,5 +58,6 @@ jobs:
         run: |
           title="Skill 巡检：有仓库失效、归档或改名"
           { echo "每周刷新 Skill 数据时发现下面这些仓库有情况，请看一下是否要下架或更新地址。"; echo; echo "$PROBLEMS"; echo; echo "<sub>自动生成，$(date -u +%F)。处理完可以直接关闭，下次还有问题会重新开。</sub>"; } > body.md
+          gh label create 链接巡检 --color FBCA04 --description "自动巡检发现的失效链接或仓库" 2>/dev/null || true
           num=$(gh issue list --state open --label 链接巡检 --search "$title in:title" --json number --jq '.[0].number // empty')
           if [ -n "$num" ]; then gh issue edit "$num" --body-file body.md; else gh issue create --title "$title" --label 链接巡检 --body-file body.md; fi
