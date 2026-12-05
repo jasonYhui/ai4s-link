@@ -65,7 +65,10 @@ const handlers = {
   search({ pattern, dir = 'docs' }) {
     const re = new RegExp(pattern, 'i')
     const hits = []
-    for (const f of walk(rel(dir))) {
+    const target = rel(dir)
+    // dir 可以是目录，也可以直接是一个文件
+    const files = statSync(path.join(ROOT, target)).isDirectory() ? walk(target) : [target]
+    for (const f of files) {
       const lines = readFileSync(path.join(ROOT, f), 'utf8').split('\n')
       for (let i = 0; i < lines.length && hits.length < 60; i++) {
         if (re.test(lines[i])) hits.push(`${f}:${i + 1}: ${lines[i].trim().slice(0, 240)}`)
@@ -136,7 +139,7 @@ const tools = [
   }, ['path']),
   tool('search', '在仓库文件里按正则搜索（不分大小写），返回 文件:行号: 内容，最多 60 条。查重时用它。', {
     pattern: str('正则表达式'),
-    dir: str('搜索的目录，默认 docs')
+    dir: str('搜索的目录或单个文件，默认 docs')
   }, ['pattern']),
   tool('write_file', '新建或整体覆盖一个文件。只能写指南允许的内容文件和 intake-result.md。已有的数据文件不要整体覆盖，用 edit_file。', {
     path: str('相对仓库根目录的路径'),
