@@ -141,7 +141,7 @@ const rest = computed(() => list.value.length - shown.value.length)
         <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.6" />
         <path d="M13.5 13.5 18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
       </svg>
-      <input ref="searchInput" v-model="keyword" type="search" placeholder="搜索技能名称、描述或关键词…" />
+      <input ref="searchInput" v-model="keyword" type="search" placeholder="搜索 Skill 名称、描述或关键词…" />
     </label>
 
     <ul v-if="list.length && view === 'list'" class="skh-list">

@@ -44,7 +44,7 @@ async function copyPrompt() {
 <template>
   <div v-if="s" class="skd-page">
     <nav class="skdp-crumb" aria-label="面包屑">
-      <a href="/skills/">技能</a>
+      <a href="/skills/">Skill</a>
       <span>›</span>
       <em>{{ s.name }}</em>
     </nav>
@@ -72,7 +72,7 @@ async function copyPrompt() {
       <a class="skdp-btn skdp-btn--primary" :href="`https://github.com/${s.repo}`" target="_blank" rel="noopener">
         打开 GitHub 仓库 ↗
       </a>
-      <a class="skdp-btn" href="/skills/">← 返回全部技能</a>
+      <a class="skdp-btn" href="/skills/">← 返回全部 Skill</a>
     </div>
 
     <!-- 1. 简介 -->
@@ -113,7 +113,7 @@ async function copyPrompt() {
       <p class="skdp-way">方式二：自己动手，三步</p>
       <ol class="skdp-steps">
         <li>打开仓库，按 README 的安装段落操作（多数支持 <code>npx skills add</code> 或 Claude Code 插件市场）。</li>
-        <li>在 Agent 里按技能名或触发词调用；不同客户端的 skills 目录不一样，以 README 为准。</li>
+        <li>在 Agent 里按 Skill 名或触发词调用；不同客户端的 skills 目录不一样，以 README 为准。</li>
         <li>先跑仓库给的最小示例，确认环境正常，再接到自己的工作流里。</li>
       </ol>
 
