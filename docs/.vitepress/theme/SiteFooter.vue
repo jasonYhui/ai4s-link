@@ -18,8 +18,8 @@ const cols = [
   {
     title: '参与',
     links: [
-      { t: '推荐一条资源', href: `${repo}/issues/new`, ext: true },
-      { t: '报告失效或错误', href: `${repo}/issues/new`, ext: true },
+      { t: '推荐一条资源', href: `${repo}/issues/new/choose`, ext: true },
+      { t: '报告失效或错误', href: `${repo}/issues/new/choose`, ext: true },
       { t: '去论坛讨论', href: `${repo}/discussions`, ext: true }
     ]
   },
