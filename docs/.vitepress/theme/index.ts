@@ -13,6 +13,8 @@ import ResourceList from './ResourceList.vue'
 import HomeHero from './HomeHero.vue'
 import HomeJoin from './HomeJoin.vue'
 import PageHead from './PageHead.vue'
+import SiteFooter from './SiteFooter.vue'
+import Related from './Related.vue'
 import './style.css'
 import './redesign.css'
 
@@ -43,7 +45,10 @@ export default {
   Layout() {
     return h(DefaultTheme.Layout, null, {
       // 正文之后、页脚之前插入站外讨论入口
-      'doc-after': () => h(Discuss)
+      // 详情页先给同类推荐，再给讨论入口
+      'doc-after': () => [h(Related), h(Discuss)],
+      // 全站统一页脚（默认页脚在带侧边栏的页面不显示，所以自己放）
+      'layout-bottom': () => h(SiteFooter)
     })
   }
 } satisfies Theme

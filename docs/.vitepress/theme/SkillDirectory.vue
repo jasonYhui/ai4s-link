@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { skillCategories, skillRepos } from './skills'
 
 type SortKey = 'all' | 'recent'
@@ -55,6 +55,13 @@ const list = computed(() => {
       forksText: s.forks >= 10000 ? `${(s.forks / 10000).toFixed(1)} 万` : s.forks.toLocaleString('en-US')
     }))
 })
+
+/** 一次显示一屏，其余点「再看」展开；筛选、搜索、排序变了就回到第一屏 */
+const PAGE = 24
+const limit = ref(PAGE)
+watch([category, source, keyword, sortBy], () => { limit.value = PAGE })
+const shown = computed(() => list.value.slice(0, limit.value))
+const rest = computed(() => list.value.length - shown.value.length)
 </script>
 
 <template>
@@ -138,7 +145,7 @@ const list = computed(() => {
     </label>
 
     <ul v-if="list.length && view === 'list'" class="skh-list">
-      <li v-for="s in list" :key="s.repo" class="skh-item">
+      <li v-for="s in shown" :key="s.repo" class="skh-item">
         <a class="skh-row" :href="`/skills/${s.slug}`">
           <img class="skh-ico" :src="`/logos/${s.slug}.png`" :alt="s.name" width="48" height="48" loading="lazy" />
           <div class="skh-body">
@@ -159,7 +166,7 @@ const list = computed(() => {
     </ul>
 
     <ul v-else-if="list.length" class="skh-grid">
-      <li v-for="s in list" :key="s.repo" class="skh-card">
+      <li v-for="s in shown" :key="s.repo" class="skh-card">
         <a :href="`/skills/${s.slug}`">
           <img class="skh-ico" :src="`/logos/${s.slug}.png`" :alt="s.name" width="40" height="40" loading="lazy" />
           <div class="skh-name-row">
@@ -176,6 +183,11 @@ const list = computed(() => {
     </ul>
 
     <p v-else class="skh-empty">该分类下暂时没有 Skill，换个分类或关键词试试。</p>
+
+    <div v-if="rest > 0" class="rmore">
+      <button type="button" class="rmore-btn" @click="limit += PAGE">再看 {{ Math.min(PAGE, rest) }} 个</button>
+      <button type="button" class="rmore-all" @click="limit = list.length">显示全部 {{ list.length }} 个</button>
+    </div>
 
     <p class="skh-note">
       star 与 fork 数为 2026-12-03 核对的量级参考；点任意一行看简介和安装方法。

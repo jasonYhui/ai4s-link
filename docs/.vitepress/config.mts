@@ -20,6 +20,24 @@ const BUILD_STAMP = new Date().toLocaleString('zh-CN', {
 
 export default defineConfig({
   base,
+  // 构建时间交给页脚组件显示
+  vite: { define: { __BUILD_STAMP__: JSON.stringify(BUILD_STAMP) } },
+  // 分享到微信、飞书、推特时的卡片信息：每页用自己的标题和描述
+  transformHead({ pageData }) {
+    const title = pageData.title && pageData.title !== '科学涌现' ? `${pageData.title} | 科学涌现` : '科学涌现 · AI for Science 交叉学科社区'
+    const desc = pageData.description || '公益、开源的 AI4S 社区：核实过的免费算力、数据、文献、模型 API 与科研工具。'
+    const url = 'https://ai4s.link/' + pageData.relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+    return [
+      ['meta', { property: 'og:type', content: 'website' }],
+      ['meta', { property: 'og:site_name', content: '科学涌现' }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: desc }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:image', content: 'https://ai4s.link/og.png' }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+      ['link', { rel: 'canonical', href: url }]
+    ]
+  },
   // 关闭深色模式：导航栏只保留 logo，不显示明暗切换开关，
   // 站点固定浅色（否则访客系统是深色时会自动变暗，却没有开关可切回）
   appearance: false,
@@ -66,13 +84,7 @@ export default defineConfig({
       linkLabel: '回首页',
       linkText: '回到资源库'
     },
-    footer: {
-      // 页脚 message 支持 HTML；链接放在动作「点击加入」上
-      message:
-        '科学涌现 · AI for Science 交叉学科社区 · <a href="https://github.com/jasonYhui/ai4s-link" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/jasonYhui/ai4s-link/discussions" target="_blank" rel="noopener">论坛</a>' +
-        `<span class="build-stamp">构建于 ${BUILD_STAMP}（如与当前内容不符，请强制刷新）</span>`,
-      copyright: ''
-    },
+    // 页脚改由 theme/SiteFooter.vue 渲染（全站统一，带侧边栏的页面也有）
     sidebar: {
       '/qa/': [
         {

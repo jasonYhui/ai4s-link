@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { resources, topics } from './resources'
 import { recentBreakthroughs } from './breakthroughs-recent'
 import { articles } from './articles'
+import { skillRepos } from './skills'
 import { resFilter } from './store'
 
 /** 每个分类的一句说明与图标（24×24 线框，stroke 用 currentColor） */
@@ -33,6 +34,14 @@ const latestBreak = computed(() =>
 const latestArticles = computed(() =>
   [...articles].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
 )
+
+/** 热门 Skill：每个分类取 star 最多的一个，再取前 4，避免一排全是同一类 */
+const topSkills = computed(() => {
+  const best = new Map<string, (typeof skillRepos)[number]>()
+  for (const s of [...skillRepos].sort((a, b) => b.stars - a.stars)) if (!best.has(s.category)) best.set(s.category, s)
+  return [...best.values()].slice(0, 4)
+})
+const wan = (n: number) => (n >= 10000 ? `${(n / 10000).toFixed(1)} 万` : n.toLocaleString('en-US'))
 
 const lastVerified = computed(() =>
   resources.map((r) => r.verified).sort().at(-1) ?? ''
@@ -81,6 +90,7 @@ function md(d: string) {
       <ul class="hh-stats">
         <li><b>{{ resources.length }}</b>条免费资源</li>
         <li><b>{{ recentBreakthroughs.length }}</b>项近一年突破</li>
+        <li><b>{{ skillRepos.length }}</b>个科研 Skill</li>
         <li><b>{{ articles.length }}</b>篇精选文章</li>
         <li class="hh-stats-date">最近核验 {{ lastVerified }}</li>
       </ul>
@@ -121,6 +131,21 @@ function md(d: string) {
           <span class="hf-meta"><i>{{ a.source }}</i>{{ a.category }} · {{ md(a.date) }}</span>
           <span class="hf-title">{{ a.title }}</span>
           <span class="hf-sum">{{ a.summary }}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hs">
+      <div class="hf-head">
+        <h2>热门 Skill</h2>
+        <a href="/skills/">全部 {{ skillRepos.length }} 个 →</a>
+      </div>
+      <div class="hs-grid">
+        <a v-for="s in topSkills" :key="s.slug" class="hs-card" :href="`/skills/${s.slug}`">
+          <img :src="`/logos/${s.slug}.png`" :alt="s.name" width="40" height="40" loading="lazy" />
+          <span class="hs-name">{{ s.name }}</span>
+          <span class="hs-desc">{{ s.summary }}</span>
+          <span class="hs-meta">☆ {{ wan(s.stars) }} · {{ s.category }}</span>
         </a>
       </div>
     </div>
