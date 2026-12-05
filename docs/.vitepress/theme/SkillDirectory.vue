@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { skillCategories, skillRepos } from './skills'
+import { licenseLabel, skillCategories, skillRepos } from './skills'
 import { skillsChecked } from './skills-meta'
 
 type SortKey = 'all' | 'recent'
@@ -153,7 +153,7 @@ const rest = computed(() => list.value.length - shown.value.length)
             <div class="skh-name-row">
               <span class="skh-name">{{ s.name }}</span>
               <span class="skh-chip">{{ s.category }}</span>
-              <span class="skh-chip skh-chip--lic">{{ s.license }}</span>
+              <span class="skh-chip skh-chip--lic">{{ licenseLabel(s.license) }}</span>
             </div>
             <p class="skh-desc">{{ s.summary }}</p>
           </div>

@@ -3,6 +3,10 @@ title: 人物图谱
 description: 用关系网络呈现 AI4S 科研人员之间的师承、合著、同机构与合作关系
 aside: false
 pageClass: page-wide
+head:
+  - - meta
+    - name: robots
+      content: noindex
 ---
 
 <PageHead eyebrow="人物图谱" title="把科研人员之间的关系摊开看" lead="谁是谁的学生、谁和谁一起发过论文、谁在同一个实验室、谁在跨机构合作。只画能核实的四类关系。" />

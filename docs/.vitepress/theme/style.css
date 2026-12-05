@@ -442,6 +442,8 @@
 }
 .rd-step-text code {
   font-size: 0.82em;
+  /* 长命令（如 git clone 整条网址）在手机上要能折行，不然撑出横向滚动 */
+  overflow-wrap: anywhere;
 }
 
 /* 主按钮 */

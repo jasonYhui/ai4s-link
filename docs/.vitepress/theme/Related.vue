@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vitepress'
 import { resources } from './resources'
-import { skillRepos } from './skills'
+import { licenseLabel, skillRepos } from './skills'
 
 /**
  * 详情页底部的「同类推荐」：资源页推同用途里热度最高的 3 条，Skill 页推同分类里 star 最多的 3 个。
@@ -31,7 +31,7 @@ const block = computed(() => {
       .filter((s) => s.slug !== cur.slug && s.category === cur.category)
       .sort((a, b) => b.stars - a.stars)
       .slice(0, 3)
-      .map((s) => ({ href: `/skills/${s.slug}`, img: `/logos/${s.slug}.png`, char: '', title: s.name, tag: s.license, sub: '', desc: s.summary }))
+      .map((s) => ({ href: `/skills/${s.slug}`, img: `/logos/${s.slug}.png`, char: '', title: s.name, tag: licenseLabel(s.license), sub: '', desc: s.summary }))
     return { title: `「${cur.category}」分类下的其他 Skill`, more: { t: '全部 Skill', href: '/skills/' }, items }
   }
   return null

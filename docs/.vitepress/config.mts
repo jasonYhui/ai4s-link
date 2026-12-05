@@ -99,7 +99,11 @@ export default defineConfig({
   sitemap: {
     // 结尾斜杠必须保留：VitePress 把 hostname 当 base URL 解析相对路径，
     // 少了斜杠页面 URL 会错
-    hostname: 'https://ai4s.link/'
+    hostname: 'https://ai4s.link/',
+    // 不给搜索引擎的页：/resources/ 只是跳回首页；人物图谱目前是演示数据（人物虚构）；
+    // 招聘和精选资源还没有内容、也没放进导航。有内容后从这里删掉即可
+    transformItems: (items) =>
+      items.filter((i) => !/^(resources|people|jobs|premium)\/$/.test(i.url))
   },
   themeConfig: {
     // 导航栏显示完整 logo（螺旋标记 + 渐变字标），隐藏重复的文字站名
