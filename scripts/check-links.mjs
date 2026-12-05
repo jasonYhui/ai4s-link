@@ -3,8 +3,10 @@
 //       node scripts/check-links.mjs report.md  同时把报告写成 Markdown（给 GitHub Action 贴到 Issue）
 //
 // 判定规则（宁可漏报，不要误报）：
-//   失效   = 域名解析不到、连接被拒，或返回 404 / 410，重试一次后仍然如此
-//   待确认 = 超时、403 / 429 / 5xx 等。很多站会拦截机房 IP 或自动请求，这类不能说明链接坏了，需要人点开看一眼
+//   失效   = 返回 404 / 410，或域名确实不存在（本机解析不到时，再问两家公共 DNS，都说没有这个域名才算），
+//            并且隔 10 秒重试后仍然如此
+//            （只凭本机一次解析失败不算：试跑时 ChinaXiv 就因为 DNS 临时抖动被误判过）
+//   待确认 = 超时、连接被拒、403 / 429 / 5xx 等。很多站会拦截机房 IP 或自动请求，这类不能说明链接坏了，需要人点开看一眼
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
@@ -27,6 +29,23 @@ const items = readdirSync(DIR)
   })
   .filter((i) => /^https?:\/\//.test(i.url))
 
+/** 向两家公共 DNS 确认域名是否真的不存在（NXDOMAIN）。查不了或意见不一致都按「还在」处理 */
+async function domainGone(host) {
+  const ask = async (api) => {
+    try {
+      const res = await fetch(`${api}?name=${encodeURIComponent(host)}&type=A`, {
+        headers: { accept: 'application/dns-json' },
+        signal: AbortSignal.timeout(10000)
+      })
+      return (await res.json()).Status === 3
+    } catch {
+      return false
+    }
+  }
+  const answers = await Promise.all([ask('https://cloudflare-dns.com/dns-query'), ask('https://dns.alidns.com/resolve')])
+  return answers.every(Boolean)
+}
+
 async function probe(url) {
   const ctrl = new AbortController()
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT)
@@ -42,8 +61,12 @@ async function probe(url) {
     return { state: 'unsure', note: `返回 ${res.status}` }
   } catch (e) {
     const code = e?.cause?.code || e?.name || 'error'
-    if (code === 'ENOTFOUND') return { state: 'dead', note: '域名解析不到' }
-    if (code === 'ECONNREFUSED') return { state: 'dead', note: '连接被拒绝' }
+    if (code === 'ENOTFOUND') {
+      return (await domainGone(new URL(url).hostname))
+        ? { state: 'dead', note: '域名不存在' }
+        : { state: 'unsure', note: '检查时域名解析失败，但域名还在' }
+    }
+    if (code === 'ECONNREFUSED') return { state: 'unsure', note: '连接被拒绝' }
     if (code === 'AbortError') return { state: 'unsure', note: `${TIMEOUT / 1000} 秒内没有响应` }
     return { state: 'unsure', note: `请求出错（${code}）` }
   } finally {
@@ -54,7 +77,7 @@ async function probe(url) {
 async function check(item) {
   let r = await probe(item.url)
   if (r.state !== 'ok') {
-    await new Promise((s) => setTimeout(s, 3000))
+    await new Promise((s) => setTimeout(s, 10000))
     const again = await probe(item.url)
     if (again.state === 'ok' || r.state === 'dead') r = again
   }
