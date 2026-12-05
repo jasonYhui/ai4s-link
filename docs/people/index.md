@@ -2,11 +2,10 @@
 title: 人物图谱
 description: 用关系网络呈现 AI4S 科研人员之间的师承、合著、同机构与合作关系
 aside: false
+pageClass: page-wide
 ---
 
-# 人物图谱
-
-把科研人员之间的关系摊开看：谁是谁的学生、谁和谁一起发过论文、谁在同一个实验室、谁在跨机构合作。
+<PageHead eyebrow="人物图谱" title="把科研人员之间的关系摊开看" lead="谁是谁的学生、谁和谁一起发过论文、谁在同一个实验室、谁在跨机构合作。只画能核实的四类关系。" />
 
 <PeopleGraph />
 
@@ -37,7 +36,7 @@ aside: false
 ## 想补充真实数据？
 
 - **论坛**（推荐，先讨论这条关系值不值得收）：[发到 GitHub Discussions](https://github.com/jasonYhui/ai4s-link/discussions)
-- **GitHub Issue**（附依据链接）：[提交](https://github.com/jasonYhui/ai4s-link/issues/new)
+- **GitHub Issue**（附依据链接）：[提交](https://github.com/jasonYhui/ai4s-link/issues/new/choose)
 
 标题带 `[图谱]` 前缀，并请给出**可核实的依据**（论文 DOI、实验室主页、机构页面）。只有姓名和「据我所知」的，暂不收录。
 

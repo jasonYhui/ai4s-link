@@ -9,11 +9,15 @@ import { recentBreakthroughs } from './breakthroughs-recent'
  * 列表页统一页头：Skill / 文章 / 突破 三页共用，和首页 hero 同一套视觉。
  * 用法：在 markdown 里写 <PageHead kind="skills" />，数字自动从数据文件里算。
  */
-const props = defineProps<{ kind: 'skills' | 'articles' | 'breakthroughs' }>()
+// 其他页面也可以不传 kind，直接写文字：<PageHead eyebrow="…" title="…" lead="…" note="…" />
+const props = defineProps<{ kind?: 'skills' | 'articles' | 'breakthroughs'; eyebrow?: string; title?: string; lead?: string; note?: string }>()
 
 const latest = (dates: string[]) => [...dates].sort().at(-1) ?? ''
 
 const head = computed(() => {
+  if (!props.kind) {
+    return { eyebrow: props.eyebrow ?? '', title: props.title ?? '', lead: props.lead ?? '', stats: [] as { n: number; t: string }[], note: props.note ?? '' }
+  }
   if (props.kind === 'skills') {
     return {
       eyebrow: 'Skill 目录',
