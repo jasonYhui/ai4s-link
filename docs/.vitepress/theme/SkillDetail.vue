@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { useData } from 'vitepress'
 import { skillRepos } from './skills'
+import { skillsChecked } from './skills-meta'
 
 const { frontmatter } = useData()
 const s = computed(() => skillRepos.find((x) => x.slug === frontmatter.value.skill))
@@ -63,7 +64,7 @@ async function copyPrompt() {
           <span>★ {{ starsText }}</span>
           <span>Fork {{ forksText }}</span>
           <span>最近推送 {{ s.pushed }}</span>
-          <span>核对 2026-12-03</span>
+          <span>核对 {{ skillsChecked }}</span>
         </div>
       </div>
     </header>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { skillCategories, skillRepos } from './skills'
+import { skillsChecked } from './skills-meta'
 
 type SortKey = 'all' | 'recent'
 type ViewKey = 'list' | 'grid'
@@ -190,7 +191,7 @@ const rest = computed(() => list.value.length - shown.value.length)
     </div>
 
     <p class="skh-note">
-      star 与 fork 数为 2026-12-03 核对的量级参考；点任意一行看简介和安装方法。
+      star 与 fork 数为 {{ skillsChecked }} 核对的量级参考；点任意一行看简介和安装方法。
     </p>
   </section>
 </template>
