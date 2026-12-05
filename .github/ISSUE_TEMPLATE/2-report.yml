@@ -1,0 +1,32 @@
+name: 报告失效或错误
+description: 链接打不开、免费额度变了、信息写错了。
+title: '[纠错] '
+labels: ['纠错']
+body:
+  - type: input
+    id: page
+    attributes:
+      label: 哪个页面
+      description: 贴上页面地址，或者写资源 / Skill 的名字。
+      placeholder: https://ai4s.link/resources/...
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 什么问题
+      options:
+        - 链接打不开
+        - 免费额度或政策变了
+        - 信息写错了
+        - 页面显示有问题
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 具体情况
+      description: 现在实际是什么样；如果知道正确的信息或新链接，请一并写上。页面显示问题请附截图，并说明用的是什么设备和浏览器。
+    validations:
+      required: true

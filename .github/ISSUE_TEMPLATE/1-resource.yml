@@ -1,0 +1,64 @@
+name: 推荐一条免费资源
+description: 算力、数据、文献、模型 API、科研工具等。只收有免费额度或免费使用方式的。
+title: '[资源] '
+labels: ['资源投稿']
+body:
+  - type: markdown
+    attributes:
+      value: 谢谢投稿。填得越具体，越快能上线；不确定的项可以留空，我们核实时会补。
+  - type: input
+    id: name
+    attributes:
+      label: 资源名称
+      placeholder: 例如：魔搭社区免费算力
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 官方链接
+      description: 请给官方页面，不要给转载或推广链接。
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: topic
+    attributes:
+      label: 它能帮人做什么
+      multiple: true
+      options:
+        - 找文献
+        - 找数据
+        - 找算力
+        - 找 token
+        - 找模型
+        - 找工具
+    validations:
+      required: true
+  - type: input
+    id: quota
+    attributes:
+      label: 免费额度或免费方式
+      description: 一句话说清免费到什么程度。
+      placeholder: 例如：每月 100 小时 GPU；注册送 500 万 token；完全免费
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: 怎么拿到
+      description: 注册、认证、申请的步骤，有什么门槛（教育邮箱、实名、地区限制等）。
+  - type: textarea
+    id: caveat
+    attributes:
+      label: 限制和踩过的坑
+      description: 额度多久重置、并发限制、哪些情况会被拒。没有可以不填。
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我自己用过，或者已经在官方页面核实过上面的信息
+          required: true
+        - label: 我和这个资源的提供方没有利益关系；如果有，我会在上面写明
+          required: true

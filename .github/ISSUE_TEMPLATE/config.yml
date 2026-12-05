@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 提问、讨论
+    url: https://github.com/jasonYhui/ai4s-link/discussions
+    about: 使用上的问题、想法和闲聊请到论坛（GitHub Discussions），这里只收可以直接处理的投稿和报错。
