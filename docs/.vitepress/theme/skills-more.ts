@@ -2245,7 +2245,7 @@ export const moreSkills: SkillRepoMore[] = [
     source: 'GitHub',
     covers: [],
     excerpt: '',
-    stars: 31666,
+    stars: 31667,
     forks: 3331,
     pushed: '2026-12-04',
     license: 'MIT',
