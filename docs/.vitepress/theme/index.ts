@@ -5,6 +5,7 @@ import AdCarousel from './AdCarousel.vue'
 import BreakthroughTimeline from './BreakthroughTimeline.vue'
 import ArticleList from './ArticleList.vue'
 import PeopleGraph from './PeopleGraph.vue'
+import Collection from './Collection.vue'
 import SkillDirectory from './SkillDirectory.vue'
 import SkillDetail from './SkillDetail.vue'
 import Discuss from './Discuss.vue'
@@ -37,6 +38,7 @@ export default {
     app.component('ArticleList', ArticleList)
     // 科研人员关系图谱
     app.component('PeopleGraph', PeopleGraph)
+    app.component('Collection', Collection)
     // 第三方 Skill 库索引
     app.component('SkillDirectory', SkillDirectory)
     // Skill 详情页

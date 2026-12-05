@@ -140,15 +140,6 @@ export default defineConfig({
             // 后续添加更多问答页面
           ]
         }
-      ],
-      '/jobs/': [
-        {
-          text: '学术招聘',
-          collapsed: false,
-          items: [
-            { text: '招聘信息', link: '/jobs/' }
-          ]
-        }
       ]
     }
   }
