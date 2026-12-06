@@ -1,10 +1,10 @@
 // 投稿处理的 AI 部分：直接调用 Claude API，让模型按 .github/intake-guide.md 处理一条投稿。
 // 由 .github/workflows/issue-intake.yml 调用，不单独使用。
 //
-// 模型只能用下面定义的六个工具：读文件、搜索、写文件、改文件、打开网页、查 GitHub 仓库。
-// 它不能运行任意命令，写文件也只能写内容文件和结论文件。
+// 模型只能用下面定义的工具：读文件、搜索仓库、写文件、改文件、打开网页、查 GitHub 仓库，
+// 外加 Anthropic 服务端的网页搜索和网页读取。它不能运行任意命令，写文件也只能写内容文件和结论文件。
 //
-// 环境变量：ANTHROPIC_API_KEY（必需）、MODEL、COST_CAP（单次花费上限，美元，默认 0.5）、
+// 环境变量：ANTHROPIC_API_KEY（必需）、MODEL、COST_CAP（单次花费上限，美元，默认 1）、
 //          MAX_TURNS（默认 40）、RUNNER_TEMP（出错信息和花费写到这里）。
 import Anthropic from '@anthropic-ai/sdk'
 import { execFile } from 'node:child_process'
@@ -15,7 +15,7 @@ import { promisify } from 'node:util'
 const run = promisify(execFile)
 const ROOT = process.cwd()
 const MODEL = process.env.MODEL || 'claude-sonnet-5-5'
-const COST_CAP = Number(process.env.COST_CAP || 0.5)
+const COST_CAP = Number(process.env.COST_CAP || 1)
 const MAX_TURNS = Number(process.env.MAX_TURNS || 40)
 const OUT = process.env.RUNNER_TEMP || ROOT
 
@@ -52,6 +52,28 @@ function walk(dir, out = []) {
     else if (st.size < 2_000_000 && /\.(md|ts|mts|vue|json|yml|mjs|css)$/.test(name)) out.push(p)
   }
   return out
+}
+
+// 网页转成纯文字时链接会丢，单独列出来，模型才能顺着官方页面点进模型卡、论文、仓库。
+// 站外链接排前面（导航栏多是站内链接），最多 120 条
+function pageLinks(html, base) {
+  const here = new URL(base)
+  here.hash = ''
+  const seen = new Set([here.href])
+  const outside = []
+  const inside = []
+  for (const m of html.matchAll(/<a\b[^>]*?\bhref\s*=\s*["']?([^"'\s>]+)["']?[^>]*>([\s\S]*?)<\/a>/gi)) {
+    let u
+    try { u = new URL(m[1].replace(/&amp;/g, '&'), here) } catch { continue }
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') continue
+    u.hash = ''
+    if (seen.has(u.href)) continue
+    seen.add(u.href)
+    const label = m[2].replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&amp;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60)
+    ;(u.hostname === here.hostname ? inside : outside).push(label ? `${label}：${u.href}` : u.href)
+  }
+  const all = [...outside, ...inside].slice(0, 120)
+  return all.length ? `\n\n页面上的链接（站外的排前面）：\n${all.join('\n')}` : ''
 }
 
 const handlers = {
@@ -101,9 +123,11 @@ const handlers = {
       signal: AbortSignal.timeout(20_000)
     })
     const type = res.headers.get('content-type') || ''
-    if (!/text|json|xml/.test(type)) return `HTTP ${res.status}，内容类型 ${type}，不是文本，无法读取`
+    if (!/text|json|xml/.test(type)) return `HTTP ${res.status}，内容类型 ${type}，不是文本，读不了。PDF 这类文件改用 web_fetch`
     let text = await res.text()
+    let links = ''
     if (/html/.test(type)) {
+      links = pageLinks(text, res.url)
       text = text
         .replace(/<(script|style|noscript|svg)[\s\S]*?<\/\1>/gi, ' ')
         .replace(/<[^>]+>/g, ' ')
@@ -114,7 +138,7 @@ const handlers = {
     }
     text = text.replace(/[ \t]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim()
     const cut = text.length > 20_000 ? '\n（内容过长，只显示前 20000 字）' : ''
-    return `HTTP ${res.status} ${res.url}\n\n${text.slice(0, 20_000)}${cut}`
+    return `HTTP ${res.status} ${res.url}\n\n${text.slice(0, 20_000)}${cut}${links}`
   },
   async repo_info({ repo }) {
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error('格式是 owner/repo')
@@ -150,18 +174,24 @@ const tools = [
     old_text: str('要替换的原文，带足够上下文保证唯一'),
     new_text: str('替换后的文字')
   }, ['path', 'old_text', 'new_text']),
-  tool('fetch_url', '打开一个网页并返回它的文字内容（最多 20000 字），用来核实投稿信息。读 GitHub 的 README 用 https://raw.githubusercontent.com/<owner>/<repo>/HEAD/README.md 。', {
+  tool('fetch_url', '打开一个网页并返回它的文字内容（最多 20000 字），末尾附页面上的链接，用来核实投稿信息、顺着官方页面找模型卡和论文。常用一手来源的地址写在指南「核实怎么做」里。', {
     url: str('完整网址')
   }, ['url']),
   tool('repo_info', '查一个 GitHub 仓库的 star、fork、最近推送、许可证、英文简介，并把图标存到 docs/public/logos/。等同于指南里说的运行 scripts/intake-fetch.mjs。', {
     repo: str('owner/repo')
-  }, ['repo'])
+  }, ['repo']),
+  // 下面两个在 Anthropic 服务端运行：搜索用来找投稿里没给链接的官方页面；
+  // web_fetch 能读 PDF 和要脚本渲染的页面，但只能打开对话里出现过的地址
+  { type: 'web_search_20260209', name: 'web_search', max_uses: 8 },
+  { type: 'web_fetch_20260209', name: 'web_fetch', max_uses: 8 }
 ]
 
 const system = `你在处理 ai4s.link（科学涌现）的一条投稿。下面是处理指南，严格按它执行。
 
-指南里说的「WebFetch」对应你的 fetch_url 工具，「运行 node scripts/intake-fetch.mjs」对应 repo_info 工具。
+指南里说的「WebFetch」对应你的 fetch_url 工具（它读不了的 PDF 等用 web_fetch），「运行 node scripts/intake-fetch.mjs」对应 repo_info 工具。
+投稿人和官方页面都没给链接的，用 web_search 找官方来源。
 你不能运行命令，也不需要创建分支或 PR，后面的步骤会处理。
+核实是这份工作最要紧的部分：照指南「核实怎么做」逐条查，宁可多打开几个网页，不要只读一页就下结论。
 不管结论是什么，最后一定要用 write_file 写 intake-result.md，写完就结束，不用再复述。
 
 <处理指南>
@@ -198,14 +228,18 @@ try {
       tools,
       messages,
       cache_control: { type: 'ephemeral' },
-      output_config: { effort: 'medium' },
+      output_config: { effort: 'high' },
       ...(withFallback ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' } : {})
     })
 
     const u = res.usage
     cost += ((u.input_tokens || 0) * P_IN + (u.cache_creation_input_tokens || 0) * P_IN * 1.25 +
       (u.cache_read_input_tokens || 0) * P_READ + (u.output_tokens || 0) * P_OUT) / 1e6
-    for (const b of res.content) if (b.type === 'text' && b.text.trim()) console.log(`[${turn}] ${b.text.trim().slice(0, 500)}`)
+    cost += (u.server_tool_use?.web_search_requests || 0) * 0.01 // 搜索每次 1 美分；web_fetch 只按 token 计
+    for (const b of res.content) {
+      if (b.type === 'text' && b.text.trim()) console.log(`[${turn}] ${b.text.trim().slice(0, 500)}`)
+      if (b.type === 'server_tool_use') console.log(`[${turn}] ${b.name}(${JSON.stringify(b.input).slice(0, 160)})`)
+    }
 
     if (res.stop_reason === 'refusal') { stopped = `模型拒绝处理（${res.stop_details?.category || '未说明原因'}）`; break }
     if (res.stop_reason === 'max_tokens') { stopped = '单次回复超出长度上限'; break }

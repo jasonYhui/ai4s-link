@@ -83,13 +83,13 @@ jobs:
           fi
 
       # 直接调用 Claude API（不经过 Claude Code），模型只能用脚本里定义的几个工具：
-      # 读文件、搜索、写内容文件、打开网页、查 GitHub 仓库。不能运行任意命令
+      # 读文件、搜索、写内容文件、打开网页、网页搜索、查 GitHub 仓库。不能运行任意命令
       - name: 让 AI 处理
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           MODEL: ${{ steps.preflight.outputs.model }}
           # 单次处理的花费上限（美元），到了就中止
-          COST_CAP: '0.5'
+          COST_CAP: '1'
         run: |
           npm install --no-save --no-audit --no-fund @anthropic-ai/sdk@1
           node scripts/intake-agent.mjs
