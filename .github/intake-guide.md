@@ -46,7 +46,7 @@
 
 ### 推荐一个 Skill（标签：Skill 投稿）
 
-1. 运行 `node scripts/intake-fetch.mjs <owner>/<repo>`。它会输出 slug、star、fork、最近推送、许可证、英文简介，并把图标存到 `docs/public/logos/<slug>.png`。仓库查不到或已归档（`archived: true`）就不收。
+1. 运行 `node scripts/intake-fetch.mjs <owner>/<repo>`（用 repo_info 工具时传 `logo: true`）。它会输出 slug、star、fork、最近推送、许可证、英文简介，并把图标存到 `docs/public/logos/<slug>.png`。仓库查不到或已归档（`archived: true`）就不收。
 2. 查重：在 `docs/.vitepress/theme/skills.ts` 和 `skills-more.ts` 里搜 `repo` 字段。
 3. 用 WebFetch 读仓库 README，确认它确实是能装进 Agent 的 Skill，并核对投稿人写的说明。
 4. 在 `docs/.vitepress/theme/skills-more.ts` 的 `moreSkills` 数组**末尾**加一条，字段照抄相邻条目：

@@ -137,7 +137,9 @@ jobs:
             gh workflow run pr-check.yml -f pr="${url##*/}" || true
           else
             echo "url=" >> "$GITHUB_OUTPUT"
-            echo "compare=https://github.com/$GH_REPO/compare/main...$branch?expand=1" >> "$GITHUB_OUTPUT"
+            # 链接里预填标题和正文，手动开的 PR 合并后也会自动关掉投稿 Issue
+            q=$(jq -rn --arg t "$title" --arg b "Closes #$NUM"$'\n\n'"结论和核对表见 #$NUM。合并前请人工看一眼内容是否属实。" '"title=\($t|@uri)&body=\($b|@uri)"')
+            echo "compare=https://github.com/$GH_REPO/compare/main...$branch?expand=1&$q" >> "$GITHUB_OUTPUT"
           fi
 
       - name: 在 Issue 里回复

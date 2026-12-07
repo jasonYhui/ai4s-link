@@ -1,5 +1,5 @@
 // 投稿处理用：查一个 GitHub 仓库的公开信息，并把作者头像存成 Skill 的图标。
-// 用法：node scripts/intake-fetch.mjs <owner>/<repo>
+// 用法：node scripts/intake-fetch.mjs <owner>/<repo> [--no-logo]
 // 输出一段 JSON（slug、star、fork、最近推送、许可证、英文简介），图标存到 docs/public/logos/<slug>.png。
 // 只访问 api.github.com 和 github.com 的头像地址，不接受别的网址。
 import { writeFileSync } from 'node:fs'
@@ -21,7 +21,8 @@ if (!res.ok) {
 const r = await res.json()
 const slug = `sk-${r.owner.login}-${r.name}`.toLowerCase().replace(/[^a-z0-9-]+/g, '-')
 
-const avatar = await fetch(`https://github.com/${r.owner.login}.png?size=128`)
+// 只有 Skill 要图标；查资源、竞赛等仓库时加 --no-logo，免得留下没人用的图片
+const avatar = process.argv.includes('--no-logo') ? { ok: false } : await fetch(`https://github.com/${r.owner.login}.png?size=128`)
 let logo = ''
 if (avatar.ok) {
   logo = `docs/public/logos/${slug}.png`
