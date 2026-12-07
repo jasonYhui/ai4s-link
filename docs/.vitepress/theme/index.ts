@@ -1,7 +1,6 @@
 import { h } from 'vue'
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
-import AdCarousel from './AdCarousel.vue'
 import BreakthroughTimeline from './BreakthroughTimeline.vue'
 import ArticleList from './ArticleList.vue'
 import PeopleGraph from './PeopleGraph.vue'
@@ -34,8 +33,6 @@ export default {
     app.component('HomeJoin', HomeJoin)
     // Skill / 文章 / 突破 三个列表页共用的页头
     app.component('PageHead', PageHead)
-    // 首页顶部轮播广告位，可直接在 markdown 里用 <AdCarousel />
-    app.component('AdCarousel', AdCarousel)
     // AI4S 重大突破时间线
     app.component('BreakthroughTimeline', BreakthroughTimeline)
     // 海外 AI4S 文章的中文译文列表

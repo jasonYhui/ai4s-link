@@ -8,6 +8,7 @@ import { competitions } from './competitions'
 import { conferences } from './conferences'
 import { journals } from './journals'
 import { resFilter } from './store'
+import HomeEvents from './HomeEvents.vue'
 
 /** 每个分类的一句说明与图标（24×24 线框，stroke 用 currentColor） */
 const topicMeta: Record<string, { hint: string; icon: string }> = {
@@ -191,6 +192,8 @@ function md(d: string) {
         <span class="ht-samples">{{ t.samples.join(' · ') }}</span>
       </button>
     </div>
+
+    <HomeEvents />
 
     <div class="hf">
       <div class="hf-col">
