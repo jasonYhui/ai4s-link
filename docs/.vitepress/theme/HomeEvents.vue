@@ -22,8 +22,17 @@ const submit = 'https://github.com/jasonYhui/ai4s-link/discussions'
       <a :href="submit" target="_blank" rel="noopener">你的社区有活动？告诉我们 →</a>
     </div>
     <div class="he-grid" :class="{ 'is-single': events.length === 1 }">
-      <article v-for="e in events" :key="e.id" class="he-card">
-        <span class="he-mark" :style="{ background: e.markBg, color: e.markInk }" aria-hidden="true">{{ e.mark }}</span>
+      <article
+        v-for="e in events"
+        :key="e.id"
+        class="he-card"
+        :class="{ 'is-banner': !!e.theme }"
+        :style="e.theme ? { '--ev-bg': e.theme.bg, '--ev-ink': e.theme.ink, '--ev-sub': e.theme.sub, '--ev-accent': e.theme.accent, '--ev-accent-ink': e.theme.accentInk } : undefined"
+      >
+        <a v-if="e.image" class="he-img" :href="e.cta.href" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <img :src="e.image" alt="" width="220" height="220" loading="lazy" />
+        </a>
+        <span v-else class="he-mark" aria-hidden="true">{{ e.mark }}</span>
         <div class="he-body">
           <p class="he-host"><span class="he-tag">合作推广</span>{{ e.host }}<template v-if="e.end"> · {{ e.end }} 截止</template></p>
           <h3 class="he-title">
