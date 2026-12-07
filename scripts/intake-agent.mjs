@@ -140,11 +140,12 @@ const handlers = {
     const cut = text.length > 20_000 ? '\n（内容过长，只显示前 20000 字）' : ''
     return `HTTP ${res.status} ${res.url}\n\n${text.slice(0, 20_000)}${cut}${links}`
   },
-  async repo_info({ repo }) {
+  async repo_info({ repo, logo = false }) {
     if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error('格式是 owner/repo')
     // 子进程只拿到 PATH 和 GitHub 令牌，拿不到 API key
     const env = { PATH: process.env.PATH, GH_TOKEN: process.env.GH_TOKEN || '' }
-    const { stdout } = await run('node', ['scripts/intake-fetch.mjs', repo], { cwd: ROOT, env, timeout: 30_000 })
+    const args = ['scripts/intake-fetch.mjs', repo, ...(logo ? [] : ['--no-logo'])]
+    const { stdout } = await run('node', args, { cwd: ROOT, env, timeout: 30_000 })
     return stdout
   }
 }
@@ -177,8 +178,9 @@ const tools = [
   tool('fetch_url', '打开一个网页并返回它的文字内容（最多 20000 字），末尾附页面上的链接，用来核实投稿信息、顺着官方页面找模型卡和论文。常用一手来源的地址写在指南「核实怎么做」里。', {
     url: str('完整网址')
   }, ['url']),
-  tool('repo_info', '查一个 GitHub 仓库的 star、fork、最近推送、许可证、英文简介，并把图标存到 docs/public/logos/。等同于指南里说的运行 scripts/intake-fetch.mjs。', {
-    repo: str('owner/repo')
+  tool('repo_info', '查一个 GitHub 仓库的 star、fork、最近推送、许可证、英文简介。等同于指南里说的运行 scripts/intake-fetch.mjs。', {
+    repo: str('owner/repo'),
+    logo: { type: 'boolean', description: '是否把作者头像存成图标（docs/public/logos/）。只有 Skill 投稿要，其他一律不传' }
   }, ['repo']),
   // 下面两个在 Anthropic 服务端运行：搜索用来找投稿里没给链接的官方页面；
   // web_fetch 能读 PDF 和要脚本渲染的页面，但只能打开对话里出现过的地址
