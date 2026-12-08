@@ -57,8 +57,15 @@ const groupMeta: { key: Status; title: string; hint: string }[] = [
 
 const activeField = ref('全部')
 const activeGrade = ref('全部')
-const gradeOptions = ['全部', 'CCF-A', 'CCF-B', 'CCF-C', '未列入 CCF']
-const gradeOf = (c: Conference) => (c.ccf ? `CCF-${c.ccf}` : '未列入 CCF')
+const chemistryLabel = (grade: NonNullable<Conference['tsinghuaChemistry']>) => `清华化学 · ${grade}`
+const gradeOptions = ['全部', 'CCF-A', 'CCF-B', 'CCF-C', '未列入 CCF',
+  chemistryLabel('顶尖级国际会议'), chemistryLabel('A 类会议'), chemistryLabel('B 类会议')]
+const ccfLabel = (c: Conference) => (c.ccf ? `CCF-${c.ccf}` : '未列入 CCF')
+
+function matchesGrade(c: Conference, grade: string) {
+  return grade === '全部' || ccfLabel(c) === grade ||
+    (!!c.tsinghuaChemistry && chemistryLabel(c.tsinghuaChemistry) === grade)
+}
 
 const fieldCounts = computed(() => {
   const m: Record<string, number> = { 全部: conferences.length }
@@ -67,16 +74,15 @@ const fieldCounts = computed(() => {
 })
 const visibleFields = computed(() => conferenceFields.filter((f) => fieldCounts.value[f]))
 const gradeCounts = computed(() => {
-  const m: Record<string, number> = { 全部: conferences.length }
-  for (const c of conferences) m[gradeOf(c)] = (m[gradeOf(c)] || 0) + 1
-  return m
+  const inField = conferences.filter(c => activeField.value === '全部' || c.field === activeField.value)
+  return Object.fromEntries(gradeOptions.map(g => [g, inField.filter(c => matchesGrade(c, g)).length]))
 })
 
 const groups = computed(() => {
   const list = conferences.filter(
     (c) =>
       (activeField.value === '全部' || c.field === activeField.value) &&
-      (activeGrade.value === '全部' || gradeOf(c) === activeGrade.value)
+      matchesGrade(c, activeGrade.value)
   )
   const sorters: Record<Status, (a: Conference, b: Conference) => number> = {
     open: (a, b) => a.deadline.localeCompare(b.deadline),
@@ -115,7 +121,7 @@ const latest = computed(() => conferences.map((c) => c.verified).sort().at(-1) ?
           type="button"
           class="feed-tab"
           :class="{ 'is-active': activeField === f }"
-          @click="activeField = f"
+          @click="activeField = f; activeGrade = '全部'"
         >
           {{ f }} <span class="feed-n">{{ fieldCounts[f] }}</span>
         </button>
@@ -145,7 +151,8 @@ const latest = computed(() => conferences.map((c) => c.verified).sort().at(-1) ?
           <li v-for="c in g.items" :key="c.abbr + c.year" class="cf-row">
             <div class="cf-grade">
               <span v-if="c.ccf" class="cf-ccf" :class="`is-${c.ccf}`">CCF-{{ c.ccf }}</span>
-              <span v-else class="cf-ccf is-none">未列入 CCF</span>
+              <span v-else-if="!c.tsinghuaChemistry && c.field !== '化学'" class="cf-ccf is-none">未列入 CCF</span>
+              <span v-if="c.tsinghuaChemistry" class="cf-sub">{{ chemistryLabel(c.tsinghuaChemistry) }}</span>
               <span v-if="c.caai" class="cf-sub">CAAI-{{ c.caai }}</span>
               <span v-if="c.caa" class="cf-sub">CAA-{{ c.caa }}</span>
             </div>
@@ -204,8 +211,13 @@ const latest = computed(() => conferences.map((c) => c.verified).sort().at(-1) ?
         </li>
         <li>
           <span class="col-n">4</span>
+          <b>清华大学化学学科目录（2023 年版）</b>
+          <span>美国化学会年会、IUPAC 世界化学大会和材料研究学会春秋季会议列为顶尖级国际会议。国际催化大会（ICC）和国际有机合成大会（ICOS）列为 A 类会议，亚洲化学大会（ACC）列为 B 类会议。标签按会议系列标注。<a href="https://lib.tsinghua.edu.cn/resource/qh/guide/international_conference_2023.pdf#page=156">查看清华大学目录化学学科原文</a></span>
+        </li>
+        <li>
+          <span class="col-n">5</span>
           <b>其他学科</b>
-          <span>生命、化学、物理、地学等学科在国内主要按期刊评价，没有全国通行的会议分级；科技部文件把「顶级学术会议」交给各单位学术委员会自己认定。中国科协的分级目录（T1–T3）也只评期刊。这些会议标「未列入 CCF」，只注明会议类型。</span>
+          <span>生命、物理、地学等学科在国内主要按期刊评价，没有全国通行的会议分级；科技部文件把「顶级学术会议」交给各单位学术委员会自己认定。中国科协的分级目录（T1–T3）也只评期刊。这些会议标「未列入 CCF」，只注明会议类型。</span>
         </li>
       </ol>
       <p class="col-footnote">AoE 指地球上最晚的时区（UTC−12），AoE 当天 23:59 截止，相当于北京时间次日 19:59。各单位认定口径不同，以本单位文件为准。</p>
