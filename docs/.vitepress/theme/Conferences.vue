@@ -38,7 +38,7 @@ function countdown(c: Conference, s: Status) {
     if (today.value >= c.start) return { text: '正在召开', hot: true }
     return { text: `${days(today.value, c.start)} 天后开幕`, hot: false }
   }
-  if (s === 'tba') return { text: '截稿日期未公布', hot: false }
+  if (s === 'tba') return { text: '', hot: false }
   return { text: '已结束', hot: false }
 }
 
@@ -51,7 +51,7 @@ function dateRange(c: Conference) {
 const groupMeta: { key: Status; title: string; hint: string }[] = [
   { key: 'open', title: '征稿中', hint: '按截稿日期排序，快截稿的在前' },
   { key: 'closed', title: '已截稿，即将召开', hint: '按开幕日期排序' },
-  { key: 'tba', title: '截稿日期待公布', hint: '还没公布截稿日，先列上一次的截止日期作参考，大致按往年顺序排' },
+  { key: 'tba', title: '截稿日期待公布', hint: '本届截稿还没公布，按会期排序；查得到往届截止的会标为参考，查不到就不写' },
   { key: 'past', title: '已结束', hint: '等更新成下一届' }
 ]
 
@@ -81,8 +81,8 @@ const groups = computed(() => {
   const sorters: Record<Status, (a: Conference, b: Conference) => number> = {
     open: (a, b) => a.deadline.localeCompare(b.deadline),
     closed: (a, b) => (a.start || '9999').localeCompare(b.start || '9999'),
-    // 按上一届截稿的月日排，大致就是今年截稿的先后
-    tba: (a, b) => (a.lastDeadline.slice(5) || '99').localeCompare(b.lastDeadline.slice(5) || '99'),
+    // 没截稿日的按会期排，先开的在前
+    tba: (a, b) => (a.start || '9999').localeCompare(b.start || '9999'),
     past: (a, b) => b.end.localeCompare(a.end)
   }
   return groupMeta

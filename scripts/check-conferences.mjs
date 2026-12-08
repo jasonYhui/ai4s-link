@@ -32,7 +32,6 @@ for (const c of conferences) {
   if (c.start && c.end && c.start > c.end) errs.push('开幕晚于闭幕')
   if (c.deadline && c.start && c.deadline > c.start) errs.push('截稿晚于开幕')
   if (c.abstract && c.deadline && c.abstract > c.deadline) errs.push('摘要截止晚于投稿截止')
-  if (!c.deadline && !c.lastDeadline) errs.push('本届截稿未公布时要写 lastDeadline')
   if (!/^https?:\/\//.test(c.url)) errs.push('官网不是 http(s) 地址')
   if (errs.length) {
     broken.push(`- **${id}**：${errs.join('；')}`)
@@ -41,7 +40,8 @@ for (const c of conferences) {
   if (c.end && daysSince(c.end) > 30) {
     past.push(`- **${id}**：${c.end} 已经开完。更新成下一届（年份、日期、官网），下一届截稿没公布就把这届的截稿写进 lastDeadline。[官网](${c.url})`)
   } else if (!c.deadline && daysSince(c.verified) > 30) {
-    tba.push(`- **${id}**：截稿日期还没填，上次核对是 ${c.verified}。去官网看是否已公布；没公布也把 verified 改成当天。[官网](${c.url})`)
+    const ref = c.lastDeadline ? `上次核到的往届截止是 ${c.lastDeadline}，` : '连往届截止也没核到，'
+    tba.push(`- **${id}**：${ref}本届截稿还没填，上次核对是 ${c.verified}。去官网看是否已公布；没公布也把 verified 改成当天。[官网](${c.url})`)
   } else if (daysSince(c.verified) > 90) {
     unverified.push(`- **${id}**：上次核对是 ${c.verified}（${daysSince(c.verified)} 天前），确认日期有没有变。[官网](${c.url})`)
   }
