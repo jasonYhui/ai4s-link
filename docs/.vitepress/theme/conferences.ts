@@ -13,6 +13,7 @@
  *   caai —— 中国人工智能学会《推荐国际学术会议和国际/国内期刊目录》（2024 年 8 月发布）
  *   caa  —— 中国自动化学会《推荐学术会议目录（2024 年）》，用官网 2026 年 3 月重新上传的版本。
  *           只给该目录归在「生物信息学」领域的会议标，因为这个方向 CCF 等级偏低、CAA 更常被引用
+ *   tsinghuaChemistry —— 清华大学 2023 年版《重要国际会议目录》化学系条目，按会议系列核对。
  * 没列入的就不写这个字段。中国科协的分级目录基本只评期刊，所以不标；
  * 非计算机学科在国内主要按期刊评价，会议没有全国通行的分级。目录出新版时要整体重新核对一遍。
  */
@@ -31,6 +32,8 @@ export interface Conference {
   caai?: 'A' | 'B' | 'C'
   /** CAA 推荐目录等级（只标生物信息学领域的会议） */
   caa?: 'A' | 'B' | 'C'
+  /** 清华大学 2023 年版化学学科目录等级 */
+  tsinghuaChemistry?: '顶尖级国际会议' | 'A 类会议' | 'B 类会议'
   /** 官网（这一届的页面） */
   url: string
   /** 摘要截止 YYYY-MM-DD；没有单独的摘要截止或未公布就留空串 */
@@ -770,6 +773,7 @@ export const conferences: Conference[] = [
     name: 'ACS Spring Meeting（美国化学会春季年会）',
     year: 2027,
     field: '化学',
+    tsinghuaChemistry: '顶尖级国际会议',
     url: 'https://www.acs.org/events/spring.html',
     abstract: '',
     deadline: '2026-09-28',
@@ -804,6 +808,7 @@ export const conferences: Conference[] = [
     name: 'MRS Spring Meeting（美国材料研究学会春季会议）',
     year: 2027,
     field: '材料',
+    tsinghuaChemistry: '顶尖级国际会议',
     url: 'https://www.mrs.org/meetings-events/annual-meetings/2027-mrs-spring-meeting-exhibit',
     abstract: '',
     deadline: '2026-10-14',
@@ -957,6 +962,7 @@ export const conferences: Conference[] = [
     name: 'IUPAC World Chemistry Congress · CSC 2027（世界化学大会）',
     year: 2027,
     field: '化学',
+    tsinghuaChemistry: '顶尖级国际会议',
     url: 'https://www.cheminst.ca/conference/iupac-csc-2027/',
     abstract: '',
     deadline: '2027-02-15',
@@ -974,6 +980,7 @@ export const conferences: Conference[] = [
     name: 'Asian Chemical Congress（亚洲化学大会）',
     year: 2027,
     field: '化学',
+    tsinghuaChemistry: 'B 类会议',
     url: 'https://www.acc2027.org/',
     abstract: '',
     deadline: '2027-02-28',

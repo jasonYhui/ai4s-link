@@ -28,6 +28,7 @@ for (const c of conferences) {
   if (c.ccf && !['A', 'B', 'C'].includes(c.ccf)) errs.push(`ccf 只能是 A/B/C：${c.ccf}`)
   if (c.caai && !['A', 'B', 'C'].includes(c.caai)) errs.push(`caai 只能是 A/B/C：${c.caai}`)
   if (c.caa && !['A', 'B', 'C'].includes(c.caa)) errs.push(`caa 只能是 A/B/C：${c.caa}`)
+  if (c.tsinghuaChemistry !== undefined && !['顶尖级国际会议', 'A 类会议', 'B 类会议'].includes(c.tsinghuaChemistry)) errs.push(`清华化学目录等级无效：${c.tsinghuaChemistry}`)
   if (!['论文', '摘要'].includes(c.kind)) errs.push(`kind 只能是 论文/摘要：${c.kind}`)
   if (c.start && c.end && c.start > c.end) errs.push('开幕晚于闭幕')
   if (c.deadline && c.start && c.deadline > c.start) errs.push('截稿晚于开幕')
