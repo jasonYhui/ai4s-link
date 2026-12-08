@@ -1,7 +1,8 @@
 /**
  * 会议：AI 与交叉学科相关的学术会议，带国内通行的分级、截稿日期和会期。
  *
- * 领域口径：AI/ML、CV、NLP、数据挖掘与信息检索、机器人、AI for Science 综合统一归到「AI 相关」，
+ * 领域口径：AI/ML、CV、NLP、数据挖掘与信息检索、机器人、AI for Science 综合、高性能与科学计算
+ * 统一归到「AI 相关」，
  * 不再按子领域细分——读者找的是「这个会是不是 AI 方向」，不是学科树。
  *
  * 版式在 theme/Conferences.vue。页面按今天的日期自动分成「征稿中 / 已截稿，即将召开 / 截稿日期待公布 / 已结束」，
@@ -56,7 +57,6 @@ export interface Conference {
 export const conferenceFields = [
   '全部',
   'AI 相关',
-  '高性能与科学计算',
   '生物信息与医学',
   '地球与环境',
   '物理与天文',
@@ -504,7 +504,7 @@ export const conferences: Conference[] = [
     abbr: 'PASC',
     name: 'Platform for Advanced Scientific Computing Conference',
     year: 2027,
-    field: '高性能与科学计算',
+    field: 'AI 相关',
     url: 'https://pasc-conference.org/pasc27/',
     abstract: '',
     deadline: '2026-12-12',
@@ -521,7 +521,7 @@ export const conferences: Conference[] = [
     abbr: 'SC',
     name: 'International Conference for High Performance Computing, Networking, Storage, and Analysis',
     year: 2027,
-    field: '高性能与科学计算',
+    field: 'AI 相关',
     ccf: 'A',
     url: 'https://sc27.supercomputing.org/',
     abstract: '2027-03-25',
