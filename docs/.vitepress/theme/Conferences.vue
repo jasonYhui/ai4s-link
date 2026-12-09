@@ -57,8 +57,9 @@ const groupMeta: { key: Status; title: string; hint: string }[] = [
 
 const activeField = ref('全部')
 const activeGrade = ref('全部')
-const gradeOptions = ['全部', 'CCF-A', 'CCF-B', 'CCF-C', '清华-A', '清华-B', '清华-C', '未评级']
-const gradeOf = (c: Conference) => (c.ccf ? `CCF-${c.ccf}` : c.tsinghua ? `清华-${c.tsinghua}` : '未评级')
+const gradeOptions = ['全部', '顶级国际会议', 'A 类会议', 'B 类会议', 'C 类会议', '未列入目录']
+const TIER_LABEL: Record<string, string> = { 顶级: '顶级国际会议', A: 'A 类会议', B: 'B 类会议', C: 'C 类会议' }
+const gradeOf = (c: Conference) => (c.tier ? TIER_LABEL[c.tier] : '未列入目录')
 
 const fieldCounts = computed(() => {
   const m: Record<string, number> = { 全部: conferences.length }
@@ -144,12 +145,7 @@ const latest = computed(() => conferences.map((c) => c.verified).sort().at(-1) ?
         <ul class="cf-list">
           <li v-for="c in g.items" :key="c.abbr + c.year" class="cf-row">
             <div class="cf-grade">
-              <span v-if="c.ccf" class="cf-ccf" :class="`is-${c.ccf}`">CCF-{{ c.ccf }}</span>
-              <span v-else-if="c.tsinghua" class="cf-ccf" :class="`is-${c.tsinghua}`">清华-{{ c.tsinghua }}</span>
-              <span v-else class="cf-ccf is-none">未评级</span>
-              <span v-if="c.caai" class="cf-sub">CAAI-{{ c.caai }}</span>
-              <span v-if="c.caa" class="cf-sub">CAA-{{ c.caa }}</span>
-              <span v-if="c.tsinghua" class="cf-sub">清华-{{ c.tsinghua }}</span>
+              <span class="cf-ccf" :class="c.tier === '顶级' ? 'is-top' : (c.tier ? `is-${c.tier}` : 'is-none')">{{ gradeOf(c) }}</span>
             </div>
             <div class="cf-main">
               <a class="cf-abbr" :href="c.url" target="_blank" rel="noopener">{{ c.abbr }} {{ c.year }} <span>↗</span></a>
@@ -191,23 +187,23 @@ const latest = computed(() => conferences.map((c) => c.verified).sort().at(-1) ?
       <ol class="col-rules">
         <li>
           <span class="col-n">1</span>
-          <b>CCF 推荐目录（第七版）</b>
-          <span>中国计算机学会 2026 年 3 月发布，分 A、B、C 三类，是国内计算机和人工智能方向评价会议论文最常用的依据。和 2022 年版相比，ICLR 新列为 A 类，IJCAI 从 A 类调为 B 类。</span>
+          <b>清华大学《重要国际会议目录》</b>
+          <span>研究生院 2023 年 10 月汇编，按院系分册。分三档：顶尖级国际会议、A 类会议、B 类会议；计算机科学与技术系分册另设 C 类。本站的分级照抄这份目录，不做二次评判。</span>
         </li>
         <li>
           <span class="col-n">2</span>
-          <b>CAAI 推荐目录（2024 年版）</b>
-          <span>中国人工智能学会发布，分 A、B、C 三类，人工智能方向的部分单位会参考。同一个会议在两个目录里的等级可能不同，比如 IJCAI 在 CAAI 目录里仍是 A 类。</span>
+          <b>同一会议在不同分册等级可能不同</b>
+          <span>例如 NeurIPS 在计算机系分册是 B 类、在深圳国际研究生院 BIO3 项目分册是顶尖级。本站取各分册中的最高等级，并在会议备注里注明出处院系。</span>
         </li>
         <li>
           <span class="col-n">3</span>
-          <b>生物信息方向另标 CAA</b>
-          <span>中国自动化学会推荐会议目录设有生物信息学领域，ISMB、MICCAI、BIBM 列为 A 类，PSB 为 B 类，比 CCF 的等级高，这几个会议另外标出。</span>
+          <b>顶级国际会议</b>
+          <span>只在部分分册（如电子系信息与通信工程、深圳国际研究生院）单列。目前标为顶级的：AAAI、CVPR、ICML、NeurIPS、KDD。</span>
         </li>
         <li>
           <span class="col-n">4</span>
-          <b>其他学科</b>
-          <span>生命、化学、物理、地学等学科在国内主要按期刊评价，没有全国通行的会议分级；科技部文件把「顶级学术会议」交给各单位学术委员会自己认定。中国科协的分级目录（T1–T3）也只评期刊。这些会议标「未列入 CCF」，只注明会议类型。</span>
+          <b>未列入目录</b>
+          <span>目录没收录的会议（多为 2023 年后新设，或 AI 与学科交叉方向尚未被分册覆盖），一律标「未列入目录」，不臆测等级。</span>
         </li>
       </ol>
       <p class="col-footnote">AoE 指地球上最晚的时区（UTC−12），AoE 当天 23:59 截止，相当于北京时间次日 19:59。各单位认定口径不同，以本单位文件为准。</p>

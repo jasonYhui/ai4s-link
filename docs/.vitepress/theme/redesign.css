@@ -591,6 +591,7 @@ details.cp-group:not([open]) > summary { margin-bottom: 0; }
 .vp-doc .cf-row:first-child { border-top: 0; }
 .cf-grade { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .cf-ccf { padding: 2px 8px; font-size: 12.5px; font-weight: 700; line-height: 1.6; border-radius: 6px; white-space: nowrap; }
+.cf-ccf.is-top { color: #fff; background: #7c2d12; letter-spacing: .2px; }
 .cf-ccf.is-A { color: #fff; background: #c2410c; }
 .cf-ccf.is-B { color: #9a3412; background: #ffedd5; }
 .cf-ccf.is-C { color: #6b5a2a; background: #f5efd9; }
