@@ -20,6 +20,16 @@ export const recentCategories = ['全部', '生命与医学', '物质与工程',
 
 export const recentBreakthroughs: BreakthroughRecent[] = [
   {
+    date: '2026-12-07',
+    title: 'RFDpoly 与 NA-MPNN：从头设计从蛋白扩展到 RNA 与核蛋白复合物',
+    titleEn: 'De novo design of RNA and nucleoprotein complexes',
+    summary: 'Baker 团队的扩散模型 RFDpoly 生成全新的 RNA、DNA 与蛋白-核酸三维骨架，配套的 NA-MPNN 再设计碱基序列。50 个 RNA 设计经 SHAPE-seq 检验，42 个达到目标阈值，电镜确认整体折叠；一个蛋白-DNA 复合物的晶体结构与设计模型仅差 1.76 Å。代码和权重已开源。',
+    category: '生命与医学',
+    impact: '突破',
+    journal: 'Nature Methods',
+    url: 'https://www.nature.com/articles/s41592-026-03340-2'
+  },
+  {
     date: '2026-12-02',
     title: 'PEINT：模拟整条蛋白序列的演化',
     titleEn: 'A general framework for modelling realistic protein evolution in time',
