@@ -56,10 +56,21 @@ const groupMeta: { key: Status; title: string; hint: string }[] = [
 ]
 
 const activeField = ref('全部')
+const activeStatus = ref('全部')
 const activeGrade = ref('全部')
 const gradeOptions = ['全部', '顶级国际会议', 'A 类会议', 'B 类会议', 'C 类会议', '未列入目录']
 const TIER_LABEL: Record<string, string> = { 顶级: '顶级国际会议', A: 'A 类会议', B: 'B 类会议', C: 'C 类会议' }
 const gradeOf = (c: Conference) => (c.tier ? TIER_LABEL[c.tier] : '未列入目录')
+const statusOptions = ['全部', '征稿中', '已结束']
+const statusCounts = computed(() => {
+  const m: Record<string, number> = { 全部: conferences.length, 征稿中: 0, 已结束: 0 }
+  for (const c of conferences) {
+    const s = statusOf(c)
+    if (s === 'open') m['征稿中']++
+    if (s === 'past') m['已结束']++
+  }
+  return m
+})
 
 const fieldCounts = computed(() => {
   const m: Record<string, number> = { 全部: conferences.length }
@@ -109,7 +120,9 @@ const latest = computed(() => conferences.map((c) => c.verified).sort().at(-1) ?
     </header>
 
     <div v-if="conferences.length" class="cf-filters">
-      <div class="feed-tabs" role="tablist" aria-label="按领域筛选">
+      <div class="cf-grades" role="tablist" aria-label="按学科筛选">
+        <span class="cf-grades-k">学科</span>
+        <div class="feed-tabs">
         <button
           v-for="f in visibleFields"
           :key="f"
@@ -120,6 +133,7 @@ const latest = computed(() => conferences.map((c) => c.verified).sort().at(-1) ?
         >
           {{ f }} <span class="feed-n">{{ fieldCounts[f] }}</span>
         </button>
+        </div>
       </div>
       <div class="cf-grades" role="group" aria-label="按分级筛选">
         <span class="cf-grades-k">分级</span>
@@ -132,6 +146,19 @@ const latest = computed(() => conferences.map((c) => c.verified).sort().at(-1) ?
           @click="activeGrade = g"
         >
           {{ g }}
+        </button>
+      </div>
+      <div class="cf-grades" role="group" aria-label="按状态筛选">
+        <span class="cf-grades-k">状态</span>
+        <button
+          v-for="st in statusOptions"
+          :key="st"
+          type="button"
+          class="cf-chip"
+          :class="{ 'is-active': activeStatus === st }"
+          @click="activeStatus = st"
+        >
+          {{ st }}
         </button>
       </div>
     </div>
