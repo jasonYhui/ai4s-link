@@ -1,6 +1,7 @@
-import { h } from 'vue'
+import { h, defineComponent } from 'vue'
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
+import LocalizeA11y from './LocalizeA11y.vue'
 import BreakthroughTimeline from './BreakthroughTimeline.vue'
 import ArticleList from './ArticleList.vue'
 import PeopleGraph from './PeopleGraph.vue'
@@ -25,6 +26,8 @@ import './redesign.css'
 export default {
   extends: DefaultTheme,
   enhanceApp({ app }) {
+    // 把 VitePress 内置英文无障碍字符串（Skip to content 等）替换为中文
+    app.component('LocalizeA11y', LocalizeA11y)
     // 资源详情页头部组件，可直接在 markdown 里用 <ResourceHeader />
     app.component('ResourceHeader', ResourceHeader)
     app.component('ResourceList', ResourceList)
@@ -53,12 +56,18 @@ export default {
     app.component('SkillDetail', SkillDetail)
   },
   Layout() {
-    return h(DefaultTheme.Layout, null, {
-      // 正文之后、页脚之前插入站外讨论入口
-      // 详情页先给同类推荐，再给讨论入口
-      'doc-after': () => [h(Related), h(Discuss)],
-      // 全站统一页脚（默认页脚在带侧边栏的页面不显示，所以自己放）
-      'layout-bottom': () => h(SiteFooter)
-    })
+    // 外层包一个 LocalizeA11y：挂载后把主题内置英文无障碍字符串替换为中文
+    return h(
+      LocalizeA11y,
+      null,
+      () =>
+        h(DefaultTheme.Layout, null, {
+          // 正文之后、页脚之前插入站外讨论入口
+          // 详情页先给同类推荐，再给讨论入口
+          'doc-after': () => [h(Related), h(Discuss)],
+          // 全站统一页脚（默认页脚在带侧边栏的页面不显示，所以自己放）
+          'layout-bottom': () => h(SiteFooter)
+        })
+    )
   }
 } satisfies Theme
