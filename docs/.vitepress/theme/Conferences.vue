@@ -99,7 +99,7 @@ const latest = computed(() => conferences.map((c) => c.verified).sort().at(-1) ?
     <header class="ph">
       <p class="ph-eyebrow">会议</p>
       <h1 class="ph-title">AI 与交叉学科的学术会议</h1>
-      <p class="ph-lead">按与 AI 的相关程度分两档整理：AI 核心（会议主线就是 AI/ML/CV/NLP/信息检索与机器人）与 AI for Science（AI 方法用于生命、医学、气候、社会科学与化学信息）。附国内通行分级、投稿截止、会期和地点，分级照抄官方目录，没列入的不标。</p>
+      <p class="ph-lead">按与 AI 的相关程度整理：AI 相关（会议主线就是 AI/ML/CV/NLP/信息检索、机器人、高性能计算）单独一栏，AI 方法用于具体学科的会议按学科分列（生物与生命科学、医学与健康、地球气候与环境、化学与材料、数学与形式化、社会科学）。附国内通行分级、投稿截止、会期和地点，分级照抄官方目录，没列入的不标。</p>
       <ul class="ph-stats">
         <li><b>{{ conferences.length }}</b>个会议</li>
         <li v-if="conferences.length"><b>{{ openCount }}</b>个正在征稿</li>
