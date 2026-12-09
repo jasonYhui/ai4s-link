@@ -94,7 +94,10 @@ export default defineConfig({
     ['link', { rel: 'icon', href: asset('favicon.ico'), sizes: 'any' }],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: asset('favicon.svg') }],
     ['link', { rel: 'apple-touch-icon', href: asset('apple-touch-icon.png') }],
-    ['link', { rel: 'alternate', type: 'application/rss+xml', title: '科学涌现 · 文章与突破', href: 'https://ai4s.link/feed.xml' }]
+    ['link', { rel: 'alternate', type: 'application/rss+xml', title: '科学涌现 · 文章与突破', href: 'https://ai4s.link/feed.xml' }],
+    // 访问统计（GoatCounter，账户 ai4s）：无 cookie、开源；async 加载不阻塞渲染，
+    // count.js 内置 history 监听，SPA 路由切换也会自动上报，无需额外代码
+    ['script', { 'data-goatcounter': 'https://ai4s.goatcounter.com/count', async: 'true', src: '//gc.zgo.at/count.js' }]
   ],
   sitemap: {
     // 结尾斜杠必须保留：VitePress 把 hostname 当 base URL 解析相对路径，
