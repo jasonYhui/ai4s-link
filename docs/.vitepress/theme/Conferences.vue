@@ -63,13 +63,9 @@ const TIER_LABEL: Record<string, string> = { 顶级: '顶级国际会议', A: 'A
 const gradeOf = (c: Conference) => (c.tier ? TIER_LABEL[c.tier] : '其他')
 const statusOptions = ['全部', '征稿中', '已结束']
 const statusCounts = computed(() => {
-  const m: Record<string, number> = { 全部: conferences.length, 征稿中: 0, 已结束: 0 }
-  for (const c of conferences) {
-    const s = statusOf(c)
-    if (s === 'open') m['征稿中']++
-    if (s === 'past') m['已结束']++
-  }
-  return m
+  // 只有两类：截稿日还没到 = 征稿中；其余（已截稿待召开、截稿待公布、已开完）一律算已结束
+  const open = conferences.filter((c) => statusOf(c) === 'open').length
+  return { 全部: conferences.length, 征稿中: open, 已结束: conferences.length - open }
 })
 
 const fieldCounts = computed(() => {
@@ -88,7 +84,9 @@ const groups = computed(() => {
   const list = conferences.filter(
     (c) =>
       (activeField.value === '全部' || c.field === activeField.value) &&
-      (activeGrade.value === '全部' || gradeOf(c) === activeGrade.value)
+      (activeGrade.value === '全部' || gradeOf(c) === activeGrade.value) &&
+      (activeStatus.value === '全部' ||
+        (activeStatus.value === '征稿中' ? statusOf(c) === 'open' : statusOf(c) !== 'open'))
   )
   const sorters: Record<Status, (a: Conference, b: Conference) => number> = {
     open: (a, b) => a.deadline.localeCompare(b.deadline),
