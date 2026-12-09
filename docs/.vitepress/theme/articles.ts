@@ -32,6 +32,30 @@ export const articleCategories = ['全部', '通用科研方法', '数学与计�
 
 export const articles: Article[] = [
   {
+    slug: '2612-10515',
+    title: 'BioMedEureka：把真实世界病历变成能自我进化的生物医学发现引擎',
+    originalTitle: 'BioMedEureka: Turning Real-World Patient Journeys Into A Self-Improving Biomedical Discovery Engine',
+    source: 'arXiv',
+    category: '生命与医学',
+    date: '2026-12-07',
+    originalUrl: 'https://arxiv.org/abs/2612.10515',
+    authors: 'Alejandro Lozano, Jeya Maria Jose Valanarasu, Peniel Argaw, Timothy Ossowski, Cliff Wong, Naoto Usuyama 等（微软研究院、斯坦福、Providence；通讯作者 Hoifung Poon）',
+    summary: '把真实临床结局当作强化学习的可验证奖励，让开源大模型在病历、基因测序、病理切片等数据里找能区分生存期的病人亚组。在 Providence 医疗系统 3.6 万多名肿瘤患者、51 个癌种-用药队列上，找到的统计学支持关联是 GPT-6.2 Astra 等前沿模型的两倍以上，其中 82% 在 3.32 亿篇文献里查不到先例。预印本，未经同行评议。',
+    image: ''
+  },
+  {
+    slug: '2612-09490',
+    title: 'AISLE：让 AI 科学家在真实自动化实验室里接受「最后一考」',
+    originalTitle: "AI Scientists' Last Exam: Nature as the Last Verifier Towards Closed-Loop Discovery",
+    source: 'arXiv',
+    category: '通用科研方法',
+    date: '2026-12-06',
+    originalUrl: 'https://arxiv.org/abs/2612.09490',
+    authors: 'Gan Zhang, Xu Huang, Hubert He 等 41 人（含 Gerhard Ceder、Alán Aspuru-Guzik、Ian Foster、Philippe Schwaller；通讯作者 Tong Xie）',
+    summary: '搭了一个开放的分布式自动化实验室网络，让 9 个语言模型在真实仪器上做闭环实验，共 4,303 次。同类优化任务的成功率从仿真里的 87% 跌到真机上的 7%；仿真安全测试中，达标的运行有 73% 至少违反一次安全约束；仪器被悄悄扰动后 62% 能恢复目标，但没有一个诊断出是仪器故障。预印本，未经同行评议。',
+    image: ''
+  },
+  {
     slug: '2612-03347',
     title: 'SymDCT：从原子跃迁动力学符号推导扩散张量',
     originalTitle: 'SymDCT: Symbolic diffusion-tensor computation from atomic-scale jump kinetics in anisotropic crystals',
