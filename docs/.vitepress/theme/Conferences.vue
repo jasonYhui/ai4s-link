@@ -57,8 +57,8 @@ const groupMeta: { key: Status; title: string; hint: string }[] = [
 
 const activeField = ref('全部')
 const activeGrade = ref('全部')
-const gradeOptions = ['全部', 'CCF-A', 'CCF-B', 'CCF-C', '未列入 CCF']
-const gradeOf = (c: Conference) => (c.ccf ? `CCF-${c.ccf}` : '未列入 CCF')
+const gradeOptions = ['全部', 'CCF-A', 'CCF-B', 'CCF-C', '清华-A', '清华-B', '清华-C', '未评级']
+const gradeOf = (c: Conference) => (c.ccf ? `CCF-${c.ccf}` : c.tsinghua ? `清华-${c.tsinghua}` : '未评级')
 
 const fieldCounts = computed(() => {
   const m: Record<string, number> = { 全部: conferences.length }
@@ -145,9 +145,11 @@ const latest = computed(() => conferences.map((c) => c.verified).sort().at(-1) ?
           <li v-for="c in g.items" :key="c.abbr + c.year" class="cf-row">
             <div class="cf-grade">
               <span v-if="c.ccf" class="cf-ccf" :class="`is-${c.ccf}`">CCF-{{ c.ccf }}</span>
-              <span v-else class="cf-ccf is-none">未列入 CCF</span>
+              <span v-else-if="c.tsinghua" class="cf-ccf" :class="`is-${c.tsinghua}`">清华-{{ c.tsinghua }}</span>
+              <span v-else class="cf-ccf is-none">未评级</span>
               <span v-if="c.caai" class="cf-sub">CAAI-{{ c.caai }}</span>
               <span v-if="c.caa" class="cf-sub">CAA-{{ c.caa }}</span>
+              <span v-if="c.tsinghua" class="cf-sub">清华-{{ c.tsinghua }}</span>
             </div>
             <div class="cf-main">
               <a class="cf-abbr" :href="c.url" target="_blank" rel="noopener">{{ c.abbr }} {{ c.year }} <span>↗</span></a>
