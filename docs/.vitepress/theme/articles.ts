@@ -32,6 +32,30 @@ export const articleCategories = ['全部', '通用科研方法', '数学与计�
 
 export const articles: Article[] = [
   {
+    slug: '2612-15283',
+    title: 'AI 智能体写出比 OpenMM 快 4 倍的 GPU 分子动力学引擎',
+    originalTitle: 'AI agents write the fastest GPU molecular dynamics engine',
+    source: 'arXiv',
+    category: '物质与工程',
+    date: '2026-12-09',
+    originalUrl: 'https://arxiv.org/abs/2612.15283',
+    authors: 'Gianni De Fabritiis, Stefan Doerr',
+    summary: '最多 20 个编码智能体并行约 49 小时，从 2009 年的 ACEMD 源码出发重写 GPU 分子动力学引擎，唯一约束是一个它们改不了的物理验证器。在相同 GPU 上比 OpenMM 快 3.8–4.4 倍，比加了 NVIDIA cuPotential 的 OpenMM 快 1.22–1.32 倍，受力误差不超过 OpenMM 默认设置；CDK2、p38 相对结合自由能与实验的吻合程度和 AToM-OpenMM 相当。代码 MIT 开源（acellera/acemd-engine）。预印本，未经同行评议。',
+    image: ''
+  },
+  {
+    slug: 's41592-026-03376-4',
+    title: 'ICEBERG 2.0：用神经网络预测串联质谱，帮助鉴定未知分子',
+    originalTitle: 'Neural spectral prediction for structure annotation with tandem mass spectrometry',
+    source: 'Nature Methods',
+    category: '生命与医学',
+    date: '2026-12-09',
+    originalUrl: 'https://www.nature.com/articles/s41592-026-03376-4',
+    authors: 'Runzhong Wang, Mrunali Manjrekar, Babak Mahjour 等（MIT、Broad 研究所；通讯作者 Connor W. Coley）',
+    summary: '几何深度学习模型模拟碰撞诱导解离，按碰撞能量和极性预测碎片及相对强度，再与实测谱图比对给候选结构排序。NIST\'20 上 top-1 注释准确率从上一版的 25% 提到 40%，正确结构 92% 落在前 10；在 MSnLib 基准上检索准确率高于 SIRIUS。已用于抑郁症与心血管生物标志物候选物筛选、农药降解产物鉴定等。代码开源，预训练权重只提供给持有 NIST 许可的用户。',
+    image: ''
+  },
+  {
     slug: '2612-10515',
     title: 'BioMedEureka：把真实世界病历变成能自我进化的生物医学发现引擎',
     originalTitle: 'BioMedEureka: Turning Real-World Patient Journeys Into A Self-Improving Biomedical Discovery Engine',
