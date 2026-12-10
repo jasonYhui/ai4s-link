@@ -11,7 +11,7 @@
  * 分级只照抄清华大学研究生院《重要国际会议目录》（2023 年 10 月版），不自己评：
  *   顶尖级国际会议 / A 类会议 / B 类会议；计算机科学与技术系分册另设 C 类。
  * 同一会议在不同院系分册等级不同时取最高等级（如 NeurIPS 在计算机系是 B 类、
- * 在深圳国际研究生院 BIO3 项目分册是顶尖级）；目录未收录的会议标「未列入目录」，不臆测。
+ * 在社会科学学院心理学学科等分册是顶尖级）；目录未收录的会议标「未列入目录」，不臆测。
  */
 export interface Conference {
   /** 简称，如 ICML */
@@ -81,7 +81,7 @@ export const conferences: Conference[] = [
     abbr: 'ACL',
     name: 'Annual Meeting of the Association for Computational Linguistics',
     year: 2027,
-    tier: 'A',
+    tier: '顶级',
     field: 'AI 相关',
     url: 'https://2027.aclweb.org/',
     abstract: '',
@@ -258,7 +258,7 @@ export const conferences: Conference[] = [
     abbr: 'WWW',
     name: 'The ACM Web Conference',
     year: 2027,
-    tier: 'B',
+    tier: 'A',
     field: 'AI 相关',
     url: 'https://www2027.thewebconf.org/',
     abstract: '2026-10-18',
@@ -307,7 +307,7 @@ export const conferences: Conference[] = [
     abbr: 'COLT',
     name: 'Conference on Learning Theory',
     year: 2027,
-    tier: 'B',
+    tier: 'A',
     field: 'AI 相关',
     url: 'https://learningtheory.org/colt2027/',
     abstract: '',
@@ -343,7 +343,7 @@ export const conferences: Conference[] = [
     abbr: 'EMNLP',
     name: 'Conference on Empirical Methods in Natural Language Processing',
     year: 2027,
-    tier: 'B',
+    tier: 'A',
     field: 'AI 相关',
     url: 'https://www.aclweb.org/portal/content/joint-call-workshops-proposals-2027',
     abstract: '',
@@ -376,7 +376,7 @@ export const conferences: Conference[] = [
     abbr: 'ICDM',
     name: 'IEEE International Conference on Data Mining',
     year: 2027,
-    tier: 'B',
+    tier: 'A',
     field: 'AI 相关',
     url: 'https://icdm2026.neu.edu.cn/',
     abstract: '',
@@ -409,7 +409,7 @@ export const conferences: Conference[] = [
     abbr: 'ICRA',
     name: 'IEEE International Conference on Robotics and Automation',
     year: 2027,
-    tier: 'B',
+    tier: '顶级',
     field: 'AI 相关',
     url: 'https://2027.ieee-icra.org/',
     abstract: '',
@@ -462,7 +462,7 @@ export const conferences: Conference[] = [
     abbr: 'NAACL',
     name: 'Annual Conference of the Nations of the Americas Chapter of the ACL',
     year: 2027,
-    tier: 'C',
+    tier: 'B',
     field: 'AI 相关',
     url: 'https://2027.naacl.org/',
     abstract: '',
@@ -516,7 +516,7 @@ export const conferences: Conference[] = [
     abbr: 'ACCV',
     name: 'Asian Conference on Computer Vision',
     year: 2026,
-    tier: 'C',
+    tier: 'B',
     field: 'AI 相关',
     url: 'https://accv2026.org/',
     abstract: '',
@@ -534,7 +534,7 @@ export const conferences: Conference[] = [
     abbr: 'ICASSP',
     name: 'IEEE International Conference on Acoustics, Speech and Signal Processing',
     year: 2027,
-    tier: 'C',
+    tier: '顶级',
     field: 'AI 相关',
     url: 'https://2027.ieeeicassp.org/',
     abstract: '',
@@ -552,7 +552,7 @@ export const conferences: Conference[] = [
     abbr: 'WSDM',
     name: 'ACM International Conference on Web Search and Data Mining',
     year: 2027,
-    tier: 'C',
+    tier: 'A',
     field: 'AI 相关',
     url: 'https://www.wsdm-conference.org/2027/',
     abstract: '2026-08-17',
@@ -619,7 +619,7 @@ export const conferences: Conference[] = [
     abbr: 'SC',
     name: 'International Conference for High Performance Computing, Networking, Storage, and Analysis',
     year: 2027,
-    tier: 'B',
+    tier: 'A',
     field: 'AI 相关',
     url: 'https://sc27.supercomputing.org/',
     abstract: '2027-03-25',
@@ -651,7 +651,7 @@ export const conferences: Conference[] = [
     abbr: 'ISMB/ECCB',
     name: 'Intelligent Systems for Molecular Biology / European Conference on Computational Biology',
     year: 2027,
-    tier: 'B',
+    tier: 'A',
     field: '生物与生命科学',
     url: 'https://www.iscb.org/ismbeccb2027',
     abstract: '',
@@ -669,6 +669,7 @@ export const conferences: Conference[] = [
     abbr: 'MICCAI',
     name: 'Medical Image Computing and Computer Assisted Intervention',
     year: 2027,
+    tier: 'A',
     field: '医学与健康',
     url: 'https://conferences.miccai.org/2027/en/',
     abstract: '2027-02-11',
@@ -685,7 +686,7 @@ export const conferences: Conference[] = [
     abbr: 'RECOMB',
     name: 'Research in Computational Molecular Biology',
     year: 2027,
-    tier: 'B',
+    tier: 'A',
     field: '生物与生命科学',
     url: 'https://recomb.org/recomb2027',
     abstract: '2026-10-28',
@@ -770,6 +771,7 @@ export const conferences: Conference[] = [
     abbr: 'IC2S2',
     name: 'International Conference on Computational Social Science',
     year: 2027,
+    tier: 'B',
     field: '社会科学',
     url: 'https://www.ic2s2-2027.org/',
     abstract: '',
@@ -787,6 +789,7 @@ export const conferences: Conference[] = [
     abbr: 'MIDL',
     name: 'Medical Imaging with Deep Learning',
     year: 2027,
+    tier: 'A',
     field: '医学与健康',
     url: 'https://2027.midl.io/',
     abstract: '',
@@ -851,7 +854,7 @@ export const conferences: Conference[] = [
     abbr: 'SPIE MI',
     name: 'SPIE Medical Imaging',
     year: 2027,
-    tier: 'B',
+    tier: 'A',
     field: '医学与健康',
     url: 'https://spie.org/conferences-and-exhibitions/medical-imaging',
     abstract: '',
@@ -869,7 +872,7 @@ export const conferences: Conference[] = [
     abbr: 'COSYNE',
     name: 'Computational and Systems Neuroscience',
     year: 2027,
-    tier: 'B',
+    tier: 'A',
     field: '生物与生命科学',
     url: 'https://www.cosyne.org/',
     abstract: '',
@@ -880,7 +883,7 @@ export const conferences: Conference[] = [
     end: '2027-03-16',
     location: '蒙特利尔，加拿大',
     kind: '论文',
-    note: '计算与系统神经科学年会，清华目录生命科学学院列为 B 类；会期 2027-03-11 至 03-16，摘要截止官网未列。',
+    note: '计算与系统神经科学年会，清华目录社会科学学院心理学学科列为 A 类；会期 2027-03-11 至 03-16，摘要截止官网未列。',
     verified: '2026-12-09'
   },
   {
@@ -941,7 +944,7 @@ export const conferences: Conference[] = [
     abbr: 'ICIP',
     name: 'IEEE International Conference on Image Processing',
     year: 2027,
-    tier: 'B',
+    tier: 'A',
     field: 'AI 相关',
     url: 'https://2027.ieeeicip.org/',
     abstract: '',
@@ -952,7 +955,7 @@ export const conferences: Conference[] = [
     end: '2027-12-03',
     location: '新加坡',
     kind: '论文',
-    note: 'IEEE 信号处理学会的图像处理主会，清华目录深圳国际研究生院 BIO3 项目列为 B 类；2027-11-29 至 12-03 在新加坡举办。',
+    note: 'IEEE 信号处理学会的图像处理主会，清华目录电子工程系、医学院生物医学工程学科列为 A 类；2027-11-29 至 12-03 在新加坡举办。',
     verified: '2026-12-09'
   },
   {
@@ -1474,7 +1477,7 @@ export const conferences: Conference[] = [
     end: '',
     location: '',
     kind: '摘要',
-    note: '清华大学《重要国际会议目录》顶级 类；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
+    note: '清华大学《重要国际会议目录》顶级；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
     verified: '2026-12-10'
   },
   {
@@ -1528,7 +1531,7 @@ export const conferences: Conference[] = [
     end: '',
     location: '',
     kind: '摘要',
-    note: '清华大学《重要国际会议目录》顶级 类；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
+    note: '清华大学《重要国际会议目录》顶级；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
     verified: '2026-12-10'
   },
   {
@@ -1546,7 +1549,7 @@ export const conferences: Conference[] = [
     end: '',
     location: '',
     kind: '摘要',
-    note: '清华大学《重要国际会议目录》顶级 类；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
+    note: '清华大学《重要国际会议目录》顶级；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
     verified: '2026-12-10'
   },
   {
@@ -1564,14 +1567,14 @@ export const conferences: Conference[] = [
     end: '',
     location: '',
     kind: '摘要',
-    note: '清华大学《重要国际会议目录》顶级 类；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
+    note: '清华大学《重要国际会议目录》顶级；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
     verified: '2026-12-10'
   },
   {
     abbr: 'EGU',
     name: 'EGU General Assembly',
     year: 2027,
-    tier: '顶级',
+    tier: 'A',
     field: '地球、气候与环境',
     url: 'https://www.egu.eu/',
     abstract: '',
@@ -1582,14 +1585,14 @@ export const conferences: Conference[] = [
     end: '',
     location: '',
     kind: '摘要',
-    note: '清华大学《重要国际会议目录》顶级 类；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
+    note: '清华大学《重要国际会议目录》A 类；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
     verified: '2026-12-10'
   },
   {
     abbr: 'IAHS',
     name: 'IAHS Scientific Assembly',
     year: 2027,
-    tier: '顶级',
+    tier: 'A',
     field: '地球、气候与环境',
     url: 'https://iahs.info/',
     abstract: '',
@@ -1600,7 +1603,7 @@ export const conferences: Conference[] = [
     end: '',
     location: '',
     kind: '摘要',
-    note: '清华大学《重要国际会议目录》顶级 类；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
+    note: '清华大学《重要国际会议目录》A 类；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
     verified: '2026-12-10'
   },
   {
@@ -1654,7 +1657,7 @@ export const conferences: Conference[] = [
     end: '',
     location: '',
     kind: '摘要',
-    note: '清华大学《重要国际会议目录》顶级 类；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
+    note: '清华大学《重要国际会议目录》顶级；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
     verified: '2026-12-10'
   },
   {
@@ -1672,7 +1675,7 @@ export const conferences: Conference[] = [
     end: '',
     location: '',
     kind: '摘要',
-    note: '清华大学《重要国际会议目录》顶级 类；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
+    note: '清华大学《重要国际会议目录》顶级；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
     verified: '2026-12-10'
   },
   {
@@ -1733,7 +1736,7 @@ export const conferences: Conference[] = [
     abbr: 'JSM',
     name: 'Joint Statistical Meetings',
     year: 2027,
-    tier: 'A',
+    tier: '顶级',
     field: '数学与形式化',
     url: 'https://ww2.amstat.org/meetings/jsm.cfm',
     abstract: '',
@@ -1744,7 +1747,7 @@ export const conferences: Conference[] = [
     end: '',
     location: '',
     kind: '摘要',
-    note: '清华大学《重要国际会议目录》A 类；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
+    note: '清华大学《重要国际会议目录》顶级；官网可达，下一届会期与截稿尚未公布，公布后补日期。',
     verified: '2026-12-10'
   },
   {
