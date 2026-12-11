@@ -32,6 +32,30 @@ export const articleCategories = ['全部', '通用科研方法', '数学与计�
 
 export const articles: Article[] = [
   {
+    slug: 'alphafold-kinome',
+    title: 'AlphaFold Kinome：预测哪个激酶给哪个蛋白位点加磷酸，补上细胞信号的「接线图」',
+    originalTitle: 'AlphaFold Kinome: Mapping the internal wiring of the cell',
+    source: 'Google DeepMind',
+    category: '生命与医学',
+    date: '2026-12-10',
+    originalUrl: 'https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/',
+    authors: 'Google DeepMind（与 EMBL-EBI、Francis Crick 研究所 Paul Nurse 实验室合作）',
+    summary: '已知磷酸化位点中 95% 以上不知道由哪个激酶负责。新模型预测激酶与具体位点的对应关系：在人类未见过的位点上，对 372 个丝氨酸/苏氨酸激酶排序，真实激酶平均排进前 12，湿实验肽段筛选为前 33；在分裂酵母 109 个激酶中真实激酶中位排第 4，并经活细胞实验验证。1.5 亿多条预测随 AlphaFold 数据库免费开放（限非商业研究），覆盖人和 5 种模式生物。预印本，未经同行评议。',
+    image: ''
+  },
+  {
+    slug: '2612-17224',
+    title: 'MatterGen2：无机材料逆向设计从 20 个原子扩展到 100 个原子',
+    originalTitle: 'MatterGen2: Inverse design of inorganic materials with up to 100 atoms',
+    source: 'arXiv',
+    category: '物质与工程',
+    date: '2026-12-10',
+    originalUrl: 'https://arxiv.org/abs/2612.17224',
+    authors: 'Daniel Zügner, Andrew Fowler, Max Großmann 等 24 人（微软研究院 AI for Science）',
+    summary: '扩散模型生成最多 100 个原子的高对称晶体结构。相比 MatterGen，训练结构多 3.8 倍、参数多 10 倍，生成速度快近 70 倍；超过 20 个原子的生成结构平均 20% 同时满足稳定、唯一、新颖。以「宽带隙 + 高介电常数」为目标时，生成 260 个经第一性原理计算验证达标的结构，是直接筛训练数据的 9 倍。目前只有计算验证。预印本，未经同行评议。',
+    image: ''
+  },
+  {
     slug: '2612-15283',
     title: 'AI 智能体写出比 OpenMM 快 4 倍的 GPU 分子动力学引擎',
     originalTitle: 'AI agents write the fastest GPU molecular dynamics engine',
