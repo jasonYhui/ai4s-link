@@ -32,6 +32,18 @@ export const articleCategories = ['全部', '通用科研方法', '数学与计�
 
 export const articles: Article[] = [
   {
+    slug: 's41592-026-03392-4',
+    title: 'Prosit-PTM：没在训练里见过的蛋白修饰也能预测，磷酸化位点定位多找 36%',
+    originalTitle: 'Prosit-PTM learns the unseen through data augmentation for PTM discovery',
+    source: 'Nature Methods',
+    category: '生命与医学',
+    date: '2026-12-11',
+    originalUrl: 'https://www.nature.com/articles/s41592-026-03392-4',
+    authors: 'Wassim Gabriel、Bernhard Kuster、Mathias Wilhelm 等（慕尼黑工业大学，与 Thermo Fisher Scientific、JPT 合作）',
+    summary: '质谱蛋白质组学的深度学习模型通常只认训练里见过的翻译后修饰。团队把合成肽段库 ProteomeTools 扩到 97.7 万条、覆盖 22 种修饰-残基组合，再用化学信息编码和氨基酸替换增强扩到 364 种组合。对没见过的难修饰，保留时间预测准确率平均提高 30%、碎片离子强度提高 12%；磷酸化位点定位在 5% 错误定位率下比 MSFragger 多 36% 高置信匹配、比 DeepFLR 多 52%；重打分后高置信鉴定数提升 70%。已集成进多个开源工具，论文开放获取。',
+    image: ''
+  },
+  {
     slug: 'alphafold-kinome',
     title: 'AlphaFold Kinome：预测哪个激酶给哪个蛋白位点加磷酸，补上细胞信号的「接线图」',
     originalTitle: 'AlphaFold Kinome: Mapping the internal wiring of the cell',

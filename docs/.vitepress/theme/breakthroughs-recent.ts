@@ -20,6 +20,16 @@ export const recentCategories = ['全部', '生命与医学', '物质与工程',
 
 export const recentBreakthroughs: BreakthroughRecent[] = [
   {
+    date: '2026-12-09',
+    title: 'RaDaR：开源推理模型在随机对照试验中把医生罕见病诊断准确率提高 21.4 个百分点',
+    titleEn: 'A reasoning large language model for rare-disease diagnosis: a randomized AI physician-assistance trial',
+    summary: '清华大学与北京协和医院等团队的 320 亿参数推理模型，用 49,170 例公开病例和 104,666 例合成病例训练，在公开基准和 4 个外部验证集上超过包括 671B DeepSeek-R1 在内的受评开源模型。随机对照试验中，用 RaDaR 辅助的医生诊断准确率比只用网络搜索高 21.4 个百分点（49.4% 对 28.0%）；回顾性队列里 61.1% 的病例模型早于医生把最终诊断排进前五，平均提前 1.9 个月。权重、训练数据和代码开源（Apache-2.0），可本地部署。局限：试验用 50 个截断的既往病例、76 名志愿医生完成，不是真实接诊；用 RaDaR 的医生答错时更常高度自信（65.9% 对 27.1%）。',
+    category: '生命与医学',
+    impact: '突破',
+    journal: 'Nature Medicine',
+    url: 'https://www.nature.com/articles/s41591-026-04765-0'
+  },
+  {
     date: '2026-12-07',
     title: 'RFDpoly 与 NA-MPNN：从头设计从蛋白扩展到 RNA 与核蛋白复合物',
     titleEn: 'De novo design of RNA and nucleoprotein complexes',
