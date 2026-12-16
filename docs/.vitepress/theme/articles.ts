@@ -32,6 +32,18 @@ export const articleCategories = ['全部', '通用科研方法', '数学与计�
 
 export const articles: Article[] = [
   {
+    slug: 's42256-026-01341-6',
+    title: 'AI 从成对比较里学会专家的判断标准，给紧凑型粒子加速器调参',
+    originalTitle: 'User-aligned optimization of a compact particle accelerator',
+    source: 'Nature Machine Intelligence',
+    category: '物质与工程',
+    date: '2026-12-14',
+    originalUrl: 'https://www.nature.com/articles/s42256-026-01341-6',
+    authors: 'Christoph Eberle、Andreas Döpp 等（慕尼黑大学，与日本量子科学技术研究开发机构、理化学研究所 SPring-8 中心、大阪大学合作）',
+    summary: '自动调参通常要专家先写出目标函数，但手写的目标容易被优化器钻空子，也写不出专家的直觉。这项方法让专家只做少量「两次结果哪个更好」的比较，用贝叶斯偏好模型学出专家的判断标准，再交给一个考虑不确定性、不过度利用的贝叶斯优化器闭环调参。在 SPring-8 的激光尾波场加速实验中，学到的模型预测专家偏好的 AUC 为 0.831，两个常用手写目标分别只有 0.647 和 0.700，并把加速器自动调到符合专家偏好的电子能谱。方法不限于这个实验；代码、数据和预训练编码器权重在 Zenodo 开放，另有互动演示 BeamFinder。',
+    image: ''
+  },
+  {
     slug: 's41592-026-03392-4',
     title: 'Prosit-PTM：没在训练里见过的蛋白修饰也能预测，磷酸化位点定位多找 36%',
     originalTitle: 'Prosit-PTM learns the unseen through data augmentation for PTM discovery',
