@@ -32,6 +32,18 @@ export const articleCategories = ['全部', '通用科研方法', '数学与计�
 
 export const articles: Article[] = [
   {
+    slug: 'gemini-4-accelerating-science',
+    title: 'Gemini 4 在 Antigravity 里做科研：形式化验证的量子存储证明、更准的 AlphaFold 3 与 800 多个湿实验测试的酶',
+    originalTitle: 'How Gemini 4 is helping scientists accelerate their research',
+    source: 'Google DeepMind',
+    category: '通用科研方法',
+    date: '2026-12-15',
+    originalUrl: 'https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/',
+    authors: 'Google DeepMind Science 团队',
+    summary: 'DeepMind 公布一组用 Gemini 模型在 Google Antigravity 里做科研的案例。斯坦福物理学家 Patrick Hayden 与 Gemini 合作，给出一族能抵抗热扰动和微小缺陷的三维局域量子模型，并用 Lean 4 形式化验证了证明，说明被动三维量子存储在数学上可行（预印本，未经同行评议）。在 15 个 CASP17 目标上，Gemini 为 AlphaFold 3 整理进化序列，平均 TM-score 从 0.66 提到 0.84，接近实验精度的目标从 5 个增加到 10 个。团队还设计并湿实验测试了 800 多个酶，覆盖由易到难的三类反应，从工业用酶一直到植物固碳的 Rubisco。另外，10 个被引最多的开源模拟引擎里有 9 个提了速，已有 63 个 PR 合并进 CP2K、LAMMPS、GROMACS 等上游。学术和非营利研究者可以申请免费试用，已有 1 万多人加入。以上是官方博客的案例介绍，各项结果的细节以对应报告为准。',
+    image: ''
+  },
+  {
     slug: 's42256-026-01341-6',
     title: 'AI 从成对比较里学会专家的判断标准，给紧凑型粒子加速器调参',
     originalTitle: 'User-aligned optimization of a compact particle accelerator',
