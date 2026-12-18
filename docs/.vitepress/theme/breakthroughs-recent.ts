@@ -20,6 +20,26 @@ export const recentCategories = ['全部', '生命与医学', '物质与工程',
 
 export const recentBreakthroughs: BreakthroughRecent[] = [
   {
+    date: '2026-12-16',
+    title: 'IDPFold2：一个模型同时生成折叠区、无序区和多结构域蛋白的构象系综',
+    titleEn: 'Conformational ensemble prediction for multidomain proteins and complexes',
+    summary: '上海交通大学陈海峰团队与哥本哈根大学 Lindorff-Larsen 团队的生成模型，在流匹配框架里加入混合专家结构，把不同区域的残基分给不同专家网络，只用序列就能生成折叠域、无序区和多结构域蛋白的构象系综，并扩展到复合物。在 439 个有 SAXS 数据、659 个有 NMR 化学位移的蛋白上优于现有深度学习方法；用 4 块昇腾 910B 生成 1,000 个构象约 3.3 分钟。代码（MIT）、权重和训练数据开放。局限：只给独立的构象快照，没有动力学路径；CASP16 的 8 个系综目标里只有 3 个采样到参考构象；复合物结合模式多数情况下不如 AlphaFold3 和 Protenix。',
+    category: '生命与医学',
+    impact: '突破',
+    journal: 'Nature',
+    url: 'https://www.nature.com/articles/s41586-026-11440-4'
+  },
+  {
+    date: '2026-12-16',
+    title: 'ProteinSage：训练时引入结构先验、推理只用序列，在宏基因组里找到 6 个新的光驱动质子泵',
+    titleEn: 'From implicit learning to explicit structural constraints for efficient protein language modeling',
+    summary: '北京大学与百图生科（BioMap）的蛋白语言模型，预训练时用 AlphaFold 数据库预测的残基邻近关系指导遮盖和学习目标，推理时只需要序列。在结构相关和通用蛋白基准上，用少得多的数据和算力达到相当或更好的成绩。团队用它筛查约 2 亿条宏基因组序列中的多次跨膜蛋白，挑出 6 个此前没被表征的视紫红质样蛋白，实验证实都是光驱动质子泵；作者估算同样规模如果先逐条做 AlphaFold2 结构预测，约需单卡 380 年。代码 Apache-2.0，650M 权重在 Hugging Face（CC BY-NC 4.0，仅限非商业）。',
+    category: '生命与医学',
+    impact: '重要进展',
+    journal: 'NMI',
+    url: 'https://www.nature.com/articles/s42256-026-01344-3'
+  },
+  {
     date: '2026-12-09',
     title: 'RaDaR：开源推理模型在随机对照试验中把医生罕见病诊断准确率提高 21.4 个百分点',
     titleEn: 'A reasoning large language model for rare-disease diagnosis: a randomized AI physician-assistance trial',
