@@ -2525,4 +2525,21 @@ export const moreSkills: SkillRepoMore[] = [
     descZh: '研术台（YanShu）是面向 CS 研究者的科研方法工作台，在线生成中英文 Prompt。插件含十个 Codex 子 Skill，覆盖选题、论文初稿、引文核查、全文重构、科研绘图、审稿与返修审查。生成结果仍需人工核查。',
     descEn: ''
   },
+  {
+    slug: 'sk-google-deepmind-science-skills',
+    name: 'science-skills',
+    repo: 'google-deepmind/science-skills',
+    summary: 'DeepMind 科研技能合集，直连 30 多个科研库',
+    category: '生命与医学',
+    source: 'GitHub',
+    covers: [],
+    excerpt: '',
+    stars: 3871,
+    forks: 439,
+    pushed: '2026-11-10',
+    license: 'Apache-2.0',
+    caveat: '需要 uv；AlphaGenome 必须配 API 密钥，ClinVar、OpenAlex 配密钥额度更高；各数据源另有许可条款，见仓库 SKILL_LICENSES.md。',
+    descZh: 'Google DeepMind 组织下的 Agent 技能合集，覆盖基因组学、结构生物学、文献检索等任务，可调用 AlphaGenome、AlphaFold 数据库、UniProt 等 30 多个科研数据库和工具，目前约 40 个技能。官方推荐在 Google Antigravity 里启用 Science 插件使用，也可以用 npx skills add google-deepmind/science-skills 装到其他 Agent。README 注明不是 Google 官方产品。',
+    descEn: 'GDM Science Skills to speed up agentic scientific workflows with better grounding and higher token efficiency. Integrate insights from AlphaGenome, AFDB, UniProt and 30+ other databases and tools.'
+  },
 ]

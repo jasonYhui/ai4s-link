@@ -32,6 +32,30 @@ export const articleCategories = ['全部', '通用科研方法', '数学与计�
 
 export const articles: Article[] = [
   {
+    slug: 's41594-026-01943-z',
+    title: 'ProteinChat：输入蛋白序列、用日常语言提问，让大模型描述蛋白功能',
+    originalTitle: 'Multimodal large language model enables protein function prediction',
+    source: 'Nature Structural & Molecular Biology',
+    category: '生命与医学',
+    date: '2026-12-17',
+    originalUrl: 'https://www.nature.com/articles/s41594-026-01943-z',
+    authors: 'Han Guo、Pengtao Xie 等（加州大学圣迭戈分校，与 Scripps 研究所、马普生化所等合作）',
+    summary: '已有的蛋白功能预测方法大多只给离散类别，而且每个任务要单独训练一个模型。ProteinChat 是多模态大语言模型：输入氨基酸序列，用自然语言提问，它生成一段描述功能的文字，并支持多轮追问。训练数据是从 Swiss-Prot 整理的 150 多万组「蛋白、提问、回答」三元组；在专家人工评估和自动指标上都优于多种现有方法。数据和代码存于 Zenodo。作者提醒，模型可能给出听起来可信但错误的答案，预测要靠实验确认；目前只用序列，还没有加入结构信息。',
+    image: ''
+  },
+  {
+    slug: 's41586-026-11398-3',
+    title: 'FlexID：用蛋白语言模型改造出「零半径」邻近标记酶，只标记真正接触到的蛋白',
+    originalTitle: 'Computational design of a zero-radius proximity labelling enzyme',
+    source: 'Nature',
+    category: '生命与医学',
+    date: '2026-12-16',
+    originalUrl: 'https://www.nature.com/articles/s41586-026-11398-3',
+    authors: 'Shizhong A. Dai、Wei Qin、Alice Y. Ting 等（斯坦福大学，与 Arc 研究所、Broad 研究所等合作）',
+    summary: 'TurboID、APEX2 等邻近标记酶会释放活性中间体，标记 0–100 纳米范围内的蛋白，空间分辨率有限。团队以大肠杆菌硫辛酸连接酶 LplA 为起点，用 ESM-1b / ESM-1v 蛋白语言模型找出提升活性和稳定性的突变，组合成 FlexID：它只标记直接接触到的蛋白，空间特异性更高。可以用多种非生物素小分子探针，几分钟就能完成标记，不需要 APEX2 那样的有毒 H₂O₂。已用于活体小鼠脑内标记、细胞器蛋白组图谱、分子胶靶点鉴定和药物调控蛋白互作的高通量筛选。论文开放获取。',
+    image: ''
+  },
+  {
     slug: 'gemini-4-accelerating-science',
     title: 'Gemini 4 在 Antigravity 里做科研：形式化验证的量子存储证明、更准的 AlphaFold 3 与 800 多个湿实验测试的酶',
     originalTitle: 'How Gemini 4 is helping scientists accelerate their research',
