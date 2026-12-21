@@ -2542,4 +2542,21 @@ export const moreSkills: SkillRepoMore[] = [
     descZh: 'Google DeepMind 组织下的 Agent 技能合集，覆盖基因组学、结构生物学、文献检索等任务，可调用 AlphaGenome、AlphaFold 数据库、UniProt 等 30 多个科研数据库和工具，目前约 40 个技能。官方推荐在 Google Antigravity 里启用 Science 插件使用，也可以用 npx skills add google-deepmind/science-skills 装到其他 Agent。README 注明不是 Google 官方产品。',
     descEn: 'GDM Science Skills to speed up agentic scientific workflows with better grounding and higher token efficiency. Integrate insights from AlphaGenome, AFDB, UniProt and 30+ other databases and tools.'
   },
+  {
+    slug: 'sk-ruiding-uchicago-dash',
+    name: 'DASH',
+    repo: 'ruiding-uchicago/DASH',
+    summary: '酸性析氧电催化剂的机器学习发现流程',
+    category: '物质与工程',
+    source: 'GitHub',
+    covers: [],
+    excerpt: '',
+    stars: 36,
+    forks: 5,
+    pushed: '2026-12-19',
+    license: 'MIT',
+    caveat: '需要 Python 环境，按阶段装可选依赖（DFT 阶段要 pymatgen、TensorFlow 等）；默认是快速网格，按论文原设置完整复现要在多核机器上跑数小时；使用时请引用 Science Advances 原文。',
+    descZh: '芝加哥大学 Rui Ding 等人把 2025 年 Science Advances 论文的酸性析氧（OER）电催化剂发现流程改写成 Agent Skill：文献数据挖掘、11 个模型组成的委员会配合遗传算法做主动学习、DFT 代理模型的领域自适应。原研究经五轮实验，最佳样品在 10 mA/cm² 下的过电位从 209 mV 降到 154 mV，找到 Ru-Mn-Ca-Pr 氧化物催化剂。仓库自带三张数据表（约 0.6 MB），代码 MIT、数据 CC0。',
+    descEn: ''
+  },
 ]
