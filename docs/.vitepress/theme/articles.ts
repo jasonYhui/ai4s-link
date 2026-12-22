@@ -32,6 +32,18 @@ export const articleCategories = ['全部', '通用科研方法', '数学与计�
 
 export const articles: Article[] = [
   {
+    slug: '2612-27676',
+    title: 'ComplexMPNN：一个模型同时设计蛋白、RNA 和 DNA 序列',
+    originalTitle: 'Scalable and universal biomolecular inverse folding with ComplexMPNN',
+    source: 'arXiv',
+    category: '生命与医学',
+    date: '2026-12-17',
+    originalUrl: 'https://arxiv.org/abs/2612.27676',
+    authors: 'Yijie Zhang, Pengcheng Li, Yanyi Wang 等 18 人（麦吉尔大学、北京大学、清华大学、腾讯等）',
+    summary: '逆向折叠是按目标结构反推能折叠成它的序列。ComplexMPNN 把蛋白、RNA、DNA 的逆向折叠放进同一个模型：给定复合物结构，可以单独或同时设计其中任意几条链，也能补全只给了一部分的序列，结构里的配体和金属离子会作为化学环境一起考虑。在单体和复合物基准上序列恢复率和重折叠表现都有提升；长蛋白（300–1000 个残基）用 AlphaFold3 重折叠，成功率 32.0%，PiFold 为 22.2%。湿实验做了两类：20 个微生物视紫红质设计里 5 个表达后出现色素，部分锌指蛋白设计在凝胶迁移实验中结合了目标 DNA。代码和权重 MIT 开源（OpenRaiser/ComplexMPNN）。预印本，未经同行评议，实验验证只覆盖这两类体系。',
+    image: ''
+  },
+  {
     slug: 's41594-026-01943-z',
     title: 'ProteinChat：输入蛋白序列、用日常语言提问，让大模型描述蛋白功能',
     originalTitle: 'Multimodal large language model enables protein function prediction',
