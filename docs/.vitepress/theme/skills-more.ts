@@ -2559,4 +2559,21 @@ export const moreSkills: SkillRepoMore[] = [
     descZh: '芝加哥大学 Rui Ding 等人把 2025 年 Science Advances 论文的酸性析氧（OER）电催化剂发现流程改写成 Agent Skill：文献数据挖掘、11 个模型组成的委员会配合遗传算法做主动学习、DFT 代理模型的领域自适应。原研究经五轮实验，最佳样品在 10 mA/cm² 下的过电位从 209 mV 降到 154 mV，找到 Ru-Mn-Ca-Pr 氧化物催化剂。仓库自带三张数据表（约 0.6 MB），代码 MIT、数据 CC0。',
     descEn: ''
   },
+  {
+    slug: 'sk-petroni-lab-librarian',
+    name: 'librarian',
+    repo: 'petroni-lab/librarian',
+    summary: 'EMBL 生命科学文献检索技能，返回带引用的证据段落',
+    category: '生命与医学',
+    source: 'GitHub',
+    covers: [],
+    excerpt: '',
+    stars: 54,
+    forks: 3,
+    pushed: '2026-12-22',
+    license: 'MIT',
+    caveat: '只检索 Europe PMC，付费墙论文只能看到摘要；只读文字，不看图片；规划检索式靠模型，较弱的模型效果明显变差。首次运行会用 uv 自动装 Python 依赖。不要用 pip 按名字装 librarian，PyPI 上同名包是无关的纸牌游戏库。',
+    descZh: 'EMBL 团队的生命科学文献检索技能：用自然语言提问，由 Agent 自己的模型写 Europe PMC 检索式、读文献、挑出回答问题的句子，返回带出处的证据段落，不用自建向量索引。可作为插件装进 Claude Code、Codex，也能接 Antigravity、opencode，用 Agent 自带的模型额度，不需要另配 API 密钥。配套论文已被 ICLR 2027 接收：ScholarQABench 引用 F1 比 BM25 高 6.0–8.7 分，在声明核验任务上与专家共识的一致度比 PubMed 加 Semantic Scholar 检索高 15 个百分点。',
+    descEn: 'The life-sciences knowledge layer for AI agents'
+  },
 ]
