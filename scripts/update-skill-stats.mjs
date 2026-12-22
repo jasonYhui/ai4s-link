@@ -1,7 +1,7 @@
 // 刷新 Skill 目录里每个仓库的 star、fork 和最近推送日期。
 // 用法：node scripts/update-skill-stats.mjs   （有 GH_TOKEN 环境变量时用它，避免被限流）
 // 只改 skills.ts / skills-more.ts 里已有条目的这三个数字，以及 skills-meta.ts 里的核对日期。
-// 仓库查不到或已归档的条目不改，列在最后（有 GITHUB_OUTPUT 时写到 problems）。
+// 仓库查不到、已归档或改名的列在最后（有 GITHUB_OUTPUT 时写到 problems）；caveat 里已写明「仓库已归档」的不再重复报。
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs'
 
 const DIR = 'docs/.vitepress/theme/'
@@ -25,7 +25,7 @@ for (const file of FILES) {
     if (res.status === 403 || res.status === 429) throw new Error(`被 GitHub 限流（HTTP ${res.status}），这次不更新`)
     if (!res.ok) { problems.push(`- \`${repo}\`：查不到（HTTP ${res.status}），可能已删除或改名`); continue }
     const r = await res.json()
-    if (r.archived) problems.push(`- \`${repo}\`：仓库已归档，不再维护`)
+    if (r.archived && !/\bcaveat: '[^'\n]*仓库已归档/.test(parts[i])) problems.push(`- \`${repo}\`：仓库已归档，不再维护`)
     if (r.full_name.toLowerCase() !== repo.toLowerCase()) problems.push(`- \`${repo}\`：已改名为 \`${r.full_name}\``)
     const before = parts[i]
     parts[i] = parts[i]
