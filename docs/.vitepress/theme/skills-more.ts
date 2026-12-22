@@ -1202,7 +1202,7 @@ export const moreSkills: SkillRepoMore[] = [
   {
     slug: 'sk-opencesium-supergis-skills',
     name: 'SuperGIS-Skills',
-    repo: 'OpenCesium/SuperGIS-Skills',
+    repo: 'Geosophon/SuperGIS-Skills',
     summary: '网络地图与地理可视化技能',
     category: '地球与环境',
     source: 'GitHub',
@@ -1211,7 +1211,7 @@ export const moreSkills: SkillRepoMore[] = [
     stars: 45,
     forks: 5,
     pushed: '2026-12-04',
-    license: '未标注',
+    license: 'MIT',
     caveat: '',
     descZh: '网络地图与地理可视化技能：一个技能打通 21 个库、6262 个官方示例，每个示例都按你点名的那套库完整写就。',
     descEn: 'Agent skill for web maps and geospatial visualization. One skill, 21 libraries, 6,262 official examples, each written in full for the library you name.'
@@ -1416,7 +1416,7 @@ export const moreSkills: SkillRepoMore[] = [
     forks: 291,
     pushed: '2026-08-15',
     license: 'MIT',
-    caveat: '',
+    caveat: '仓库已归档，作者不再更新和修错；README 说技能的组织方式仍然有效，建议自行 fork 后按需修改。',
     descZh: '一套 SKILLS.md，用 Claude Code 这类 agent 做生物信息分析。',
     descEn: 'a set of SKILLS.md for doing bioinformatics with agents like claude code'
   },
@@ -1711,20 +1711,20 @@ export const moreSkills: SkillRepoMore[] = [
   },
   {
     slug: 'sk-nextflow-io-agent-skills',
-    name: 'agent-skills',
-    repo: 'nextflow-io/agent-skills',
+    name: 'nextflow-plugin',
+    repo: 'seqeralabs/nextflow-plugin',
     summary: 'Nextflow 流程构建与运行技能',
     category: '生命与医学',
     source: 'GitHub',
     covers: [],
     excerpt: '',
-    stars: 26,
-    forks: 1,
-    pushed: '2026-10-29',
+    stars: 15,
+    forks: 3,
+    pushed: '2026-12-17',
     license: 'Apache-2.0',
-    caveat: '',
-    descZh: '构建与运行 Nextflow 流程的 agent 技能。',
-    descEn: 'Agent skills for building and running Nextflow pipelines.'
+    caveat: '接替已归档的 nextflow-io/agent-skills，装过旧插件的要先卸载；用到 Nextflow Platform 的技能要登录 Seqera 账号，只处理本地文件的不用。',
+    descZh: '构建、迁移、测试、调试和运行 Nextflow 流程的插件，含 28 个技能，并接入 Seqera 的 MCP 服务。可装进 Claude Code 和 Codex，也可以用 npx skills add seqeralabs/nextflow-plugin 只装技能。',
+    descEn: 'Build, migrate, test, debug, and run Nextflow pipelines with AI assistants, Nextflow Platform, Wave, and nf-core.'
   },
   {
     slug: 'sk-huifer-drug-discovery-skills',
@@ -2494,7 +2494,7 @@ export const moreSkills: SkillRepoMore[] = [
   {
     slug: 'sk-ivan666jjj-classical-chinese-skills',
     name: 'classical-chinese-skills',
-    repo: 'Ivan666jjj/classical-chinese-skills',
+    repo: 'han-dh/classical-chinese-skills',
     summary: '汉语言文学技能：文言写作、说文解字、诗词格律、古籍句读',
     category: '人文与艺术',
     source: 'GitHub',
