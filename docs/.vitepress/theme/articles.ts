@@ -32,6 +32,30 @@ export const articleCategories = ['全部', '通用科研方法', '数学与计�
 
 export const articles: Article[] = [
   {
+    slug: 's42256-026-01366-x',
+    title: 'FLARE：把质谱峰和分子亚结构逐一对齐，代谢物鉴定更准',
+    originalTitle: 'FLARE enables fine-grained alignment of spectral and molecular representations for enhanced metabolite annotation',
+    source: 'Nature Machine Intelligence',
+    category: '生命与医学',
+    date: '2026-12-22',
+    originalUrl: 'https://www.nature.com/articles/s42256-026-01366-x',
+    authors: 'Yan Zhou Chen, Blake R. Rushing, Soha Hassoun（塔夫茨大学、北卡罗来纳大学教堂山分校）',
+    summary: '用串联质谱鉴定代谢物，常常卡在参考谱库太小。以往的对齐模型只比较整张谱图和整个分子，FLARE 用对比学习把每个谱峰和分子里的原子双向对齐，再算匹配分，能直接查看哪个峰对应哪块亚结构。在 MassSpecGym 基准上，已知分子式时首位命中率 43.15%，MVP 为 26.37%、MIST 为 14.64%；在分子式完全相同的候选里挑选更难，首位命中率 22.66%，MVP 为 11.10%。作者还用乳腺癌病人来源的移植瘤做了案例，找出区分转移与非转移肿瘤的谱图特征。代码、预训练模型和可视化工具在 Hugging Face（HassounLab/FLARE）公开。',
+    image: ''
+  },
+  {
+    slug: 's42256-026-01352-3',
+    title: 'DynaHelix：从结构预测模型的中间特征里找出多种结合模式',
+    originalTitle: 'Unlocking diverse molecular binding modes using latent feature sampling',
+    source: 'Nature Machine Intelligence',
+    category: '生命与医学',
+    date: '2026-12-22',
+    originalUrl: 'https://www.nature.com/articles/s42256-026-01352-3',
+    authors: 'Houtim Lai, Peng Zhou, Huaxian Jia 等 8 人（腾讯、湖南大学等）',
+    summary: 'AlphaFold3 一类模型预测复合物时，反复采样也容易停在同一个结合界面。DynaHelix 发现模型中间的成对特征里已经藏着多个候选界面，于是把它们找出来，转成几何约束，引导扩散模块逐个生成。在 FoldBench 和 CASP15/16 靶点上，抗体–抗原、蛋白–蛋白、蛋白–双链 DNA 复合物的整体表现优于 Protenix、Chai-1、Boltz-1，论文称采样量可减少约一个数量级。局限是挑选还跟不上采样：CASP 靶点上所有样本里最好的 DockQ 平均 0.663，模型自己排第一的只有 0.444。代码在 GitHub（Tencent/DynaHelix）开源，除第三方组件外为 Apache-2.0。',
+    image: ''
+  },
+  {
     slug: '2612-27676',
     title: 'ComplexMPNN：一个模型同时设计蛋白、RNA 和 DNA 序列',
     originalTitle: 'Scalable and universal biomolecular inverse folding with ComplexMPNN',
