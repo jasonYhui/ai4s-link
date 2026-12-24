@@ -56,6 +56,18 @@ export const articles: Article[] = [
     image: ''
   },
   {
+    slug: '2612-33788',
+    title: 'SARP：把搜索找到的好设计教给蛋白生成模型，酶设计计算成功数提升近 4 倍',
+    originalTitle: 'Online Search-Augmented Reinforcement Post-Training for All-Atom Protein Design',
+    source: 'arXiv',
+    category: '生命与医学',
+    date: '2026-12-21',
+    originalUrl: 'https://arxiv.org/abs/2612.33788',
+    authors: 'Yanjing Li, Shayaan Uddin, Kieran Didi 等 10 人（华盛顿大学蛋白设计研究所 David Baker 团队、英伟达、牛津大学等）',
+    summary: '生成蛋白时边生成边搜索能得到更好的设计，但每次都要重新搜。SARP 在训练阶段把搜索找到的高分结构连同强化学习一起教给全原子生成模型，之后普通采样就能受益。五个酶设计目标上，每 100 个设计里互不重复的成功数从预训练模型的 11.2 个升到 42.2 个，只用强化学习的 DGPO 为 35.6 个；小分子结合物的结合能最多降低 14.6 个 Rosetta 能量单位；DNA 结合蛋白的通过率从 3.33% 升到 8.33%。小分子和酶两类任务用没参与训练的 AlphaFold3 复核，结果支持这些提升。成功与否都由计算指标判定，没有湿实验，作者也提醒未必能预测真实实验表现。预印本，OpenReview 上仍显示审稿中。',
+    image: ''
+  },
+  {
     slug: '2612-27676',
     title: 'ComplexMPNN：一个模型同时设计蛋白、RNA 和 DNA 序列',
     originalTitle: 'Scalable and universal biomolecular inverse folding with ComplexMPNN',
