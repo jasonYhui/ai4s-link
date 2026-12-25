@@ -20,6 +20,26 @@ export const recentCategories = ['全部', '生命与医学', '物质与工程',
 
 export const recentBreakthroughs: BreakthroughRecent[] = [
   {
+    date: '2026-12-24',
+    title: '从头设计的蛋白引导骨矿物质生长，并把它限制在环、管、片状结构里',
+    titleEn: 'Templating and confining calcium phosphate mineralization within designed protein assemblies',
+    summary: '华盛顿大学 David Baker 团队用 RFdiffusion、ProteinMPNN 等工具，设计出内壁与羟基磷灰石（骨和牙的主要矿物）特定晶面化学互补的蛋白，再拼成寡聚体、纳米管和二维阵列，让矿物在预定空腔里生长，形状由蛋白结构决定。冷冻电镜结构与设计模型的单体偏差约 1.1 Å；矿化后纳米管的杨氏模量从约 5.1 MPa 升到 16.8 MPa；加入人干细胞来源的牙类器官后，矿物沉积在成釉细胞顶端一侧。设计脚本、结构和序列在 Zenodo 与 GitHub（tracyyu2/hap_mineralization）公开。局限：都是纳米尺度的体外实验，离骨和牙的修复还远。',
+    category: '物质与工程',
+    impact: '重要进展',
+    journal: 'Science',
+    url: 'https://www.science.org/doi/10.1126/science.aef2946'
+  },
+  {
+    date: '2026-12-24',
+    title: '从头设计的蛋白模板引导氧化锌和赤铁矿生长，这类金属氧化物不见于生物体系',
+    titleEn: 'Programmed mineralization of metal oxides by de novo–designed protein templates',
+    summary: 'David Baker 团队的姊妹论文，把计算设计和筛选结合起来，寻找能引导特定金属氧化物生长的蛋白界面。找到两种界面，能在通常生成磁铁矿的条件下促成赤铁矿；另有三种界面能促使氧化锌成核，而同样条件下传统的氧化锌结合肽和对照蛋白都不起作用。把氧化锌界面排在蛋白纳米笼内壁后，冷冻电镜在界面旁看到了很可能是氧化锌的原子密度。作者认为，除了静电作用，蛋白可能还靠排列离子和水分子来引导矿化。这为做蛋白与半导体氧化物的杂化材料提供了一条路，目前还没有做成器件。',
+    category: '物质与工程',
+    impact: '重要进展',
+    journal: 'Science',
+    url: 'https://www.science.org/doi/10.1126/science.aef4193'
+  },
+  {
     date: '2026-12-16',
     title: 'IDPFold2：一个模型同时生成折叠区、无序区和多结构域蛋白的构象系综',
     titleEn: 'Conformational ensemble prediction for multidomain proteins and complexes',
