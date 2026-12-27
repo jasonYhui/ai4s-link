@@ -2576,4 +2576,21 @@ export const moreSkills: SkillRepoMore[] = [
     descZh: 'EMBL 团队的生命科学文献检索技能：用自然语言提问，由 Agent 自己的模型写 Europe PMC 检索式、读文献、挑出回答问题的句子，返回带出处的证据段落，不用自建向量索引。可作为插件装进 Claude Code、Codex，也能接 Antigravity、opencode，用 Agent 自带的模型额度，不需要另配 API 密钥。配套论文已被 ICLR 2027 接收：ScholarQABench 引用 F1 比 BM25 高 6.0–8.7 分，在声明核验任务上与专家共识的一致度比 PubMed 加 Semantic Scholar 检索高 15 个百分点。',
     descEn: 'The life-sciences knowledge layer for AI agents'
   },
+  {
+    slug: 'sk-jlsteenwyk-iris',
+    name: 'iris',
+    repo: 'JLSteenwyk/iris',
+    summary: '17 个科研绘图技能，从数据表画到论文配图',
+    category: '通用科研方法',
+    source: 'GitHub',
+    covers: [],
+    excerpt: '',
+    stars: 291,
+    forks: 10,
+    pushed: '2026-12-22',
+    license: 'MIT',
+    caveat: 'Python 出图需要 3.12 以上，R 的依赖要另装；期刊格式检查只管尺寸、字体、分辨率等技术项，Cell 的配置还是暂定版，投稿前仍要对照期刊最新要求；README 说明示例图没有做过读者理解测试或编辑审核。',
+    descZh: '一套科研可视化技能：主技能 iris 从数据表画论文配图，另外 16 个分别管色盲友好、科学插图、图形摘要、信息图、多面板排版、审图改图和投稿前检查等。支持 Claude Code、Codex 和 OpenCode，可用 npx skills@latest add JLSteenwyk/iris 安装，也能只装其中一个。附 22 个可编辑示例项目，以及 Cell、Nature、Science 三篇论文原图的重绘对照。旧名 Scientific Visualization Skills。',
+    descEn: 'Iris · The art of scientific visualization. 17 open-source agent skills for Claude Code, Codex and OpenCode to plot data, illustrate scientific figures, design graphical abstracts and infographics, and check color accessibility.'
+  },
 ]
