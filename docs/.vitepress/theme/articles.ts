@@ -56,6 +56,18 @@ export const articles: Article[] = [
     image: ''
   },
   {
+    slug: 's41592-026-03390-6',
+    title: 'TARDIS-EM：自动分割电镜图像里的膜和纤维，标注从几个月缩短到几分钟',
+    originalTitle: 'Accurate and fast segmentation of filaments and membranes in micrographs and tomograms with TARDIS-EM',
+    source: 'Nature Methods',
+    category: '生命与医学',
+    date: '2026-12-21',
+    originalUrl: 'https://www.nature.com/articles/s41592-026-03390-6',
+    authors: 'Robert Kiewisz, Gunar Fabig, William Conway 等 16 人（纽约结构生物学中心、德累斯顿工业大学等）',
+    summary: '在电镜图像里逐条勾出膜和微管，以往常要人工标几个月。TARDIS-EM 用几何 Transformer 自动完成，不只标出哪里有结构，还能把每一条、每一片区分开，冷冻和塑料包埋样品、二维图像和三维断层图都能处理。团队用它标注了陈-扎克伯格影像研究所数据门户里 1.3 万多张断层图，结果已公开；还用来分析动粒与微管的连接、病毒与膜的相互作用。论文称它是目前唯一能准确区分这些结构个体的方法。代码 MIT 开源（SMLC-NYSBC/TARDIS），带预训练模型和 napari 插件；肌动蛋白丝分割还是测试版。',
+    image: ''
+  },
+  {
     slug: '2612-33788',
     title: 'SARP：把搜索找到的好设计教给蛋白生成模型，酶设计计算成功数提升近 4 倍',
     originalTitle: 'Online Search-Augmented Reinforcement Post-Training for All-Atom Protein Design',
