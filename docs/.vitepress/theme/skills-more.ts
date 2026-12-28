@@ -1184,20 +1184,20 @@ export const moreSkills: SkillRepoMore[] = [
   },
   {
     slug: 'sk-abdelaalimouid-qgis-agent',
-    name: 'qgis-agent',
-    repo: 'abdelaalimouid/qgis-agent',
-    summary: 'QGIS 与遥感的规划执行技能',
+    name: 'tellgis',
+    repo: 'abdelaalimouid/tellgis',
+    summary: '用自然语言让 Agent 做 QGIS 制图，并检查常见错误',
     category: '地球与环境',
     source: 'GitHub',
     covers: [],
     excerpt: '',
-    stars: 75,
+    stars: 76,
     forks: 3,
-    pushed: '2026-12-27',
+    pushed: '2026-12-28',
     license: 'MIT',
-    caveat: '',
-    descZh: '面向 QGIS 与遥感的 Claude Code 技能：先规划，再出编号的 PyQGIS 脚本，验证结果并给出事实性工作报告（Sentinel-2、NDVI 等）。',
-    descEn: 'Claude Code skill for QGIS and remote sensing: plan first, numbered PyQGIS scripts, verified results, factual work report. Sentinel-2, NDVI, classes, areas, maps.'
+    caveat: '需要本机装有 QGIS 3 或 4，以及能执行命令的 Agent（Claude Code、Codex 等），网页聊天用不了。检查只覆盖已知的错误类型，通过检查不等于地图一定正确。',
+    descZh: '原名 qgis-agent。用一句话说明要什么图，Agent 先列步骤等你确认，再用 QGIS 自带工具执行，每步留下编号脚本，最后检查坐标系、单位、计数、面积、缺失数据等不会报错的问题，并附简短报告。也能查找和下载 Sentinel-2 影像。可用 npx skills add abdelaalimouid/tellgis 安装。',
+    descEn: 'Ask for the map. Get one you can trust. An AI agent does your QGIS work from a plain request and checks it for silent mistakes. Claude Code, Codex.'
   },
   {
     slug: 'sk-opencesium-supergis-skills',
@@ -2592,5 +2592,22 @@ export const moreSkills: SkillRepoMore[] = [
     caveat: 'Python 出图需要 3.12 以上，R 的依赖要另装；期刊格式检查只管尺寸、字体、分辨率等技术项，Cell 的配置还是暂定版，投稿前仍要对照期刊最新要求；README 说明示例图没有做过读者理解测试或编辑审核。',
     descZh: '一套科研可视化技能：主技能 iris 从数据表画论文配图，另外 16 个分别管色盲友好、科学插图、图形摘要、信息图、多面板排版、审图改图和投稿前检查等。支持 Claude Code、Codex 和 OpenCode，可用 npx skills@latest add JLSteenwyk/iris 安装，也能只装其中一个。附 22 个可编辑示例项目，以及 Cell、Nature、Science 三篇论文原图的重绘对照。旧名 Scientific Visualization Skills。',
     descEn: 'Iris · The art of scientific visualization. 17 open-source agent skills for Claude Code, Codex and OpenCode to plot data, illustrate scientific figures, design graphical abstracts and infographics, and check color accessibility.'
+  },
+  {
+    slug: 'sk-oxpig-specdeck',
+    name: 'SpecDeck',
+    repo: 'oxpig/SpecDeck',
+    summary: '让 Agent 分析核磁、质谱原始数据，每条结论可追溯到谱图信号',
+    category: '物质与工程',
+    source: 'GitHub',
+    covers: [],
+    excerpt: '',
+    stars: 50,
+    forks: 5,
+    pushed: '2026-10-31',
+    license: 'BSD-3-Clause',
+    caveat: 'Agent 读到的数据会发到 OpenAI 或 Anthropic 的服务器，涉密或未发表的数据先确认单位规定。结构解析会出错，要对照谱图人工核对；效果取决于所用模型，论文测试用的是 Opus 5.5 和 Astra 6.2。',
+    descZh: '牛津大学团队的化学谱图分析工作台，以插件形式装进 Codex 或 Claude Code：把原始数据交给 Agent，它解析结构、归属信号，生成可交互的报告，点一个信号或原子就能看到对应证据，也能圈出一段谱图继续追问。配套预印本（arXiv 2612.13505，未经同行评议）用 593 组未发表的原始实验数据测试；在 66 个样品的核磁结构解析中，作者先根据 Agent 的发现更正了 7 个样品的预期结构，之后认可 Opus 5.5 给出的 63 个、Astra 6.2 给出的 58 个。安装时对 Agent 说「Install SpecDeck from https://github.com/oxpig/SpecDeck」，再重启应用。',
+    descEn: 'SpecDeck: vendor-independent experimental data viewing, auditable molecular evidence, and PDF reporting.'
   },
 ]

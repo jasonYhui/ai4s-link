@@ -21,6 +21,16 @@ export const recentCategories = ['全部', '生命与医学', '物质与工程',
 export const recentBreakthroughs: BreakthroughRecent[] = [
   {
     date: '2026-12-24',
+    title: 'dEVA：不用天然模板从头设计出双锌金属酶，水解磷酸酯的速率增强与天然磷酸酯酶相当',
+    titleEn: 'Zero-shot de novo design of a metalloenzyme',
+    summary: '斯坦福大学 Po-Ssu Huang 团队与洛桑联邦理工学院（EPFL）等合作，用遗传算法同时优化两个目标：序列与骨架是否匹配（LigandMPNN）、位点上能否留住催化金属（Metal3D-Cat），不预设催化基序，也不用天然模板和进化信息。得到的双锌酶 desB 能水解磷酸单酯和磷酸二酯，速率增强最高达 3×10¹³ 倍，与已表征的天然磷酸酯酶相当；2.29 Å 晶体结构（PDB 36BS）证实了 TIM 桶折叠和双锌位点。代码 MIT 开源（ProteinDesignLab/dEVA，后续维护在 gelnesr/dEVA），可换成别的打分目标。局限：活性用模型底物测得，活性口袋开放、对底物不挑剔，还不是专一的酶；同一方法另外设计的 8 个锌结合蛋白，多数亲和力较弱。',
+    category: '生命与医学',
+    impact: '突破',
+    journal: 'Science',
+    url: 'https://www.science.org/doi/10.1126/science.aej3009'
+  },
+  {
+    date: '2026-12-24',
     title: '从头设计的蛋白引导骨矿物质生长，并把它限制在环、管、片状结构里',
     titleEn: 'Templating and confining calcium phosphate mineralization within designed protein assemblies',
     summary: '华盛顿大学 David Baker 团队用 RFdiffusion、ProteinMPNN 等工具，设计出内壁与羟基磷灰石（骨和牙的主要矿物）特定晶面化学互补的蛋白，再拼成寡聚体、纳米管和二维阵列，让矿物在预定空腔里生长，形状由蛋白结构决定。冷冻电镜结构与设计模型的单体偏差约 1.1 Å；矿化后纳米管的杨氏模量从约 5.1 MPa 升到 16.8 MPa；加入人干细胞来源的牙类器官后，矿物沉积在成釉细胞顶端一侧。设计脚本、结构和序列在 Zenodo 与 GitHub（tracyyu2/hap_mineralization）公开。局限：都是纳米尺度的体外实验，离骨和牙的修复还远。',
