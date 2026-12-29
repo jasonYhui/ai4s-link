@@ -32,6 +32,18 @@ export const articleCategories = ['全部', '通用科研方法', '数学与计�
 
 export const articles: Article[] = [
   {
+    slug: '2612-44685',
+    title: 'ShiftMind：让推理模型核对专业模型的候选，从核磁数据推断分子结构',
+    originalTitle: 'ShiftMind: Dual-System Reinforcement Learning for NMR Structure Elucidation',
+    source: 'arXiv',
+    category: '物质与工程',
+    date: '2026-12-28',
+    originalUrl: 'https://arxiv.org/abs/2612.44685',
+    authors: 'Jiarun Liu, Yutang Ge, Xueqing Chen 等 31 人（深势科技）',
+    summary: '根据核磁共振（NMR）数据推断分子结构，专业模型常把正确答案排在后面。ShiftMind 让一个参数冻结的专业模型先给候选，再由推理语言模型逐个核对、修改，也可以自己提出新结构；强化学习时，专业模型首选出错而它答对的，额外加分。在 Spectune-524 和 FairNMR-500（给出分子式）两套题上，176B 版本首选正确率为 91.41% 和 90.20%，专业模型单独用是 74.62% 和 75.80%。与通用模型的差距不大：GPT-6.3-Astra 不用核磁工具，两套题合计 89.25%，ShiftMind 用工具为 90.82%。局限：题目用的是整理好的峰表，不是原始谱图；训练集排除了测试分子，但可能有结构相近的分子。论文没有给出代码和权重的下载地址。预印本，未经同行评议。',
+    image: ''
+  },
+  {
     slug: 's42256-026-01366-x',
     title: 'FLARE：把质谱峰和分子亚结构逐一对齐，代谢物鉴定更准',
     originalTitle: 'FLARE enables fine-grained alignment of spectral and molecular representations for enhanced metabolite annotation',
