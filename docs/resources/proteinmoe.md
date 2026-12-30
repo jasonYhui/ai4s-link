@@ -18,7 +18,7 @@ steps:
   - label: 安装工具包
     text: 按 <a href="https://github.com/genbio-ai/ModelGenerator" target="_blank" rel="noopener">ModelGenerator</a> 的说明安装，基本命令是 <code>pip install modelgenerator</code>，另有两个依赖要从 GitHub 装
   - label: 提取特征
-    text: 在 Python 里用 <code>Embed.from_config({"model.backbone":&nbsp;"aido_protein_16b"})</code> 加载，输入氨基酸序列，输出每个残基的向量
+    text: 在 Python 里用 <code>Embed.from_config({"model.backbone":"aido_protein_16b"})</code> 加载，输入氨基酸序列，输出每个残基的向量
   - label: 微调
     text: 用 <code>mgen fit</code> 在自己的数据上训练，<code>--model.backbone</code> 填 <code>aido_protein_16b</code>，支持序列分类、残基分类和回归
 ---
