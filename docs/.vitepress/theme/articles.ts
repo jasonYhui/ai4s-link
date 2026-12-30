@@ -140,6 +140,18 @@ export const articles: Article[] = [
     image: ''
   },
   {
+    slug: 's41592-026-03364-8',
+    title: 'CodonPrime：换用同义密码子设计向导 RNA，先导编辑效率平均提高 11.4 倍',
+    originalTitle: 'Massively parallel analysis of coding mutations with CodonPrime',
+    source: 'Nature Methods',
+    category: '生命与医学',
+    date: '2026-12-14',
+    originalUrl: 'https://www.nature.com/articles/s41592-026-03364-8',
+    authors: 'Xiaoyu Zhao, Isabella Panagiotou, Rachel Collier 等 17 人（加州大学圣地亚哥分校、麻省理工学院等）',
+    summary: '先导编辑要靠向导 RNA（pegRNA）把突变写进基因组，有些位置的序列不利于设计，效率很低。同一个氨基酸可以由多种密码子编码，CodonPrime 利用这一点，换用同义密码子或在附近加同义改动，让可选的 pegRNA 变多。团队做了 21,437 条 pegRNA 的文库，覆盖 298 个癌症相关基因的 2,535 个氨基酸替换；在两种设计都有的 1,015 个替换上，编辑效率平均是常规设计的 11.4 倍，能成功写入的替换多了 50% 以上。约 10% 的突变会促进细胞生长，其中 30 个是以前没有描述过、可能致癌的突变。团队还训练了预测编辑效率的 Transformer 模型 CodonPrimeTX。局限：主要筛选只在 HEK293T 细胞里做，部分突变在 A549 细胞里用碱基编辑验证；对剪接的影响只有模型预测。工具包在 GitHub（idekerlab/codonprime-toolkit），代码和权重都仅限非商业用途。',
+    image: ''
+  },
+  {
     slug: 's42256-026-01341-6',
     title: 'AI 从成对比较里学会专家的判断标准，给紧凑型粒子加速器调参',
     originalTitle: 'User-aligned optimization of a compact particle accelerator',
