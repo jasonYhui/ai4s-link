@@ -32,6 +32,18 @@ export const articleCategories = ['全部', '通用科研方法', '数学与计�
 
 export const articles: Article[] = [
   {
+    slug: 'biorxiv-2026-12-25-776787',
+    title: 'TandEM：用冷冻电镜密度图引导 AlphaFold 3，搭对更多大型复合物',
+    originalTitle: 'Cryo-EM maps steer AlphaFold 3 towards accurate models of large assemblies',
+    source: 'bioRxiv',
+    category: '生命与医学',
+    date: '2026-12-30',
+    originalUrl: 'https://www.biorxiv.org/content/10.64898/2026.12.25.776787v1',
+    authors: 'Johannes Dopfer, Karen Palacio-Rodriguez, Jan Philipp Kreysing, Martin Beck, Gerhard Hummer（马普生物物理研究所等）',
+    summary: 'AlphaFold 3 预测单条链很准，但常把大型复合物里各条链的位置摆错。TandEM 不重新训练模型：先把预测结构切成刚性片段，对接进冷冻电镜密度图，再让 AlphaFold 3 在密度图引导下补全，最后选出与图最吻合的模型。在 108 个与开发数据不同家族的蛋白复合物上，它做对 80 个，AlphaFold 3 排名第一的模型做对 50 个，原本做对的一个没丢；7 条链以上的复合物是 27 个中的 21 个对 12 个。每次运行中位耗时 1.6 GPU 小时，另需约 1.6 小时 CPU 计算。与用密度图训练的 CryoZeta 相比（75 个）优势不大；含核酸的 48 个复合物上 CryoZeta 更好，做对 23 个，TandEM 为 10 个。4.5–8 Å 的 12 张低分辨率图只做对 5 张，AlphaFold 3 从未采样到的构象也可能漏掉。论文没有给出代码地址。预印本，未经同行评议。',
+    image: ''
+  },
+  {
     slug: '2612-44685',
     title: 'ShiftMind：让推理模型核对专业模型的候选，从核磁数据推断分子结构',
     originalTitle: 'ShiftMind: Dual-System Reinforcement Learning for NMR Structure Elucidation',
@@ -41,6 +53,18 @@ export const articles: Article[] = [
     originalUrl: 'https://arxiv.org/abs/2612.44685',
     authors: 'Jiarun Liu, Yutang Ge, Xueqing Chen 等 31 人（深势科技）',
     summary: '根据核磁共振（NMR）数据推断分子结构，专业模型常把正确答案排在后面。ShiftMind 让一个参数冻结的专业模型先给候选，再由推理语言模型逐个核对、修改，也可以自己提出新结构；强化学习时，专业模型首选出错而它答对的，额外加分。在 Spectune-524 和 FairNMR-500（给出分子式）两套题上，176B 版本首选正确率为 91.41% 和 90.20%，专业模型单独用是 74.62% 和 75.80%。与通用模型的差距不大：GPT-6.3-Astra 不用核磁工具，两套题合计 89.25%，ShiftMind 用工具为 90.82%。局限：题目用的是整理好的峰表，不是原始谱图；训练集排除了测试分子，但可能有结构相近的分子。论文没有给出代码和权重的下载地址。预印本，未经同行评议。',
+    image: ''
+  },
+  {
+    slug: 'biorxiv-2026-12-22-775900',
+    title: 'SwitchCraft：设计遇到特定小分子或离子才改变功能的蛋白',
+    originalTitle: 'Design of controllable protein function with SwitchCraft',
+    source: 'bioRxiv',
+    category: '生命与医学',
+    date: '2026-12-28',
+    originalUrl: 'https://www.biorxiv.org/content/10.64898/2026.12.22.775900v1',
+    authors: 'Mihir Bafna, Bowen Jing, Y. Jessie Zhang, Bonnie Berger 等 10 人（麻省理工学院、得克萨斯大学奥斯汀分校等）',
+    summary: 'SwitchCraft 把蛋白在有、无配体时各该是什么结构写成损失函数，借助结构预测模型 Boltz-1 对同一条序列联合优化，设计出受配体控制的蛋白。三组实验各测了不到 15 个设计：13 个 PD-L1 结合蛋白中有 2 个只在有锌离子时结合，测得的最强亲和力为 746 nM（锌离子 50 µM）；11 个 T4 溶菌酶变体中有 1 个随钙离子浓度升高而失活；10 个 ATP 或 SAM 荧光传感器中有 3 个响应，其中 2 个 ATP 传感器用的是同一个开关。离实用还有距离：溶菌酶变体的测活浓度是 500 µM，野生型只用 1 µM，钙离子也要到 25 mM 活性才降到约三分之一；纯化后测试的两个传感器，荧光变化只有约 16% 和 17%。方法也不模拟开关切换的过程和速度。代码在 GitHub（bjing2016/switchcraft）以 MIT 许可证开源，README 说明目前只用于复现计算部分；计算框架此前已发表于 ICML 2026。预印本，未经同行评议。',
     image: ''
   },
   {
