@@ -32,6 +32,18 @@ export const articleCategories = ['全部', '通用科研方法', '数学与计�
 
 export const articles: Article[] = [
   {
+    slug: '2612-50434',
+    title: 'MatRL：用强化学习训练 4B 模型，边查边算找新的无机晶体',
+    originalTitle: 'The Materials Scientist Agent: Reinforcement Learning for Crystal Discovery',
+    source: 'arXiv',
+    category: '物质与工程',
+    date: '2026-12-31',
+    originalUrl: 'https://arxiv.org/abs/2612.50434',
+    authors: 'Alfonso Amayuelas, Andy Xu, Shuyi Jia, Stephen D. Wilson, William Yang Wang（加州大学圣芭芭拉分校、佐治亚理工学院等）',
+    summary: '把找新晶体做成多轮任务：一个 4B 语言模型查已知材料、提出结构、检查新颖性、计算稳定性，再决定改还是交。它先学 Gemini 3.1 Pro 的示范，再做强化学习，重复提交同一种结构会被扣分。给定元素或化学式时，稳定（凸包上方 0.1 eV/atom 以内）、不重复且新颖的结构占比从 11.4% 升到 20.5%，接近 Gemini 3.1 Pro 的 21.2%。提升主要来自一次任务里算得更多：只做示范训练的模型如果多试几次再挑最好的，也能追平。找 3 eV 以上宽带隙材料，每千次提交得到 23–25 个，晶体生成模型 PLaID++ 是 3 个，但后者一次成稿、不能反复计算。不给任何条件时它爱重复，占比只有 3.0%，低于 PLaID++ 的 7.7%。稳定性由机器学习势函数判断，用 DFT 抽查 24 个，23 个在 0.1 eV/atom 以内，尚无实验合成。代码（GitHub：amayuelas/mat-rl，MIT）、4B 模型权重和训练数据已公开。论文标注已被 ICLR 2027 接收。',
+    image: ''
+  },
+  {
     slug: 'biorxiv-2026-12-25-776787',
     title: 'TandEM：用冷冻电镜密度图引导 AlphaFold 3，搭对更多大型复合物',
     originalTitle: 'Cryo-EM maps steer AlphaFold 3 towards accurate models of large assemblies',
