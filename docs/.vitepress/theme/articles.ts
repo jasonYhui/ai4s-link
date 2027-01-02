@@ -32,6 +32,18 @@ export const articleCategories = ['全部', '通用科研方法', '数学与计�
 
 export const articles: Article[] = [
   {
+    slug: 'newton-2026-100788',
+    title: '用强化学习给高温超导薄膜排布缺陷，模拟中临界电流更高',
+    originalTitle: 'Reinforcement learning-guided optimization of critical current in high-temperature superconductors',
+    source: 'Newton',
+    category: '物质与工程',
+    date: '2026-12-31',
+    originalUrl: 'https://doi.org/10.1016/j.newton.2026.100788',
+    authors: 'Mouyang Cheng, Qiwei Wan, Bowen Yu, Eunbi Rha, Michael J. Landry, Mingda Li（麻省理工学院）',
+    summary: '超导体里的微小缺陷能钉住磁通涡旋，让材料承载更大的电流，但缺陷放多少、放在哪里，组合多到试不完。麻省理工团队让强化学习智能体在薄膜上移动、添加或删除缺陷，以模拟算出的临界电流密度为奖励，并训练一个小模型代替大部分模拟来加速。优化后的排布达到理论上限（退配对极限）的约 60%，比没有缺陷的薄膜高约 40%（预印本数字，麻省理工新闻稿称期刊版接近 50%）。文中的「15 倍」是与很差的随机排布相比，不是与现有超导材料相比。结果全部来自模拟，还没有做实验：模型是二维薄膜，缺陷只有大小一致的圆形夹杂，没有考虑涡旋沿厚度方向弯曲等三维效应。代码在 GitHub（helios0307/RL-optimization-of-Jc）以 MIT 许可证开源，预印本见 arXiv 2510.22424。',
+    image: ''
+  },
+  {
     slug: '2612-50434',
     title: 'MatRL：用强化学习训练 4B 模型，边查边算找新的无机晶体',
     originalTitle: 'The Materials Scientist Agent: Reinforcement Learning for Crystal Discovery',
